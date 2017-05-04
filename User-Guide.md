@@ -26,7 +26,7 @@ The library provides a few named subroutines for convenience.
 | Return   | Return a value from a transaction (note: last return wins)       |
 
 ## Operations
-The language directly supports all of the [ ```Operations``` that are defined on ```Transactions```](Implementation). In addition, the language provides convenient syntactic sugar for expressing certain operations and supplementary numeric operations. The various operations that the language supports are enumerated in the following table.
+The language directly supports all of the [ ```Operations``` that are defined on ```Transactions```](Implementation). In addition, the language provides convenient syntactic sugar for expressing certain operations, supplementary numeric operations, and implicit conversions to literal values. The various operations that the language supports are enumerated in the following table.
 
 | Operation                | Description                                                                    |
 |:-------------------------|:-------------------------------------------------------------------------------|
