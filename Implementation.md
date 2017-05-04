@@ -10,17 +10,9 @@
 | cons     |   2   | Sequentially evaluate arguments.                       |
 | branch   |   3   | Jump to third if first is empty, and second otherwise. |
 | purge    |   1   | Delete a list of keys delimited by ListDelimiter.      |
-
-## String Operations
-| Operator | Arity | Description                                            |
-|:---------|:-----:|:-------------------------------------------------------|
 | length   |   1   | Number of characters in the argument.                  |
 | slice    |   3   | Substring of the first argument bounded by the others. |
 | concat   |   2   | Concatenation of the two arguments.                    |
-
-## Numeric Operations
-| Operator | Arity | Description                                            |
-|:---------|:-----:|:-------------------------------------------------------|
 | add      |   2   | Sum of the two arguments.                              |
 | sub      |   2   | Difference of the two arguments.                       |
 | mul      |   2   | Product of the two arguments.                          |
@@ -31,10 +23,6 @@
 | sin      |   1   | Sine of the argument.                                  |
 | cos      |   1   | Cosine of the argument.                                |
 | floor    |   1   | Largest integer less than the argument.                |
-
-## Logical Operations
-| Operator | Arity | Description                                            |
-|:---------|:-----:|:-------------------------------------------------------|
 | equal    |   2   | Checks that the two arguments are equal.               |
 | matches  |   2   | Regular expression of second argument matches first.   |
 | and      |   2   | Checks that both arguments are non-empty.              |
