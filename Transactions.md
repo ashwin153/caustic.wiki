@@ -1,5 +1,4 @@
-# Transactions
-```Transactions``` are [abstract-syntax trees](https://en.wikipedia.org/wiki/Abstract_syntax_tree) that are composed of ```Operations``` performed on ```Literals```. Without loss of generality, we may assume that all ``Literals``` are character strings because all digital information can be encoded as a string of ones of zeroes. The following tables describe the various ```Operations``` that are supported by the runtime.
+```Transactions``` are [abstract-syntax trees](https://en.wikipedia.org/wiki/Abstract_syntax_tree) that are composed of ```Operations``` performed on ```Literals```. Without loss of generality, we may assume that all ```Literals``` are character strings because all digital information can be encoded as a string of ones of zeroes. The following tables describe the various ```Operations``` that are supported by the runtime.
 
 ## Core Operations
 | Operator | Arity | Description                                            |
@@ -7,6 +6,9 @@
 | read     |   1   | Lookup the version and value of a key.                 |
 | write    |   2   | Update the version and value of a key.                 |
 | literal  |   1   | Converts the argument to a literal value.              |
+| cons     |   2   | Sequentially evaluate arguments.                       |
+| branch   |   3   | Jump to third if first is empty, and second otherwise. |
+| purge    |   1   | Delete a list of keys delimited by ListDelimiter.      |
 
 ## String Operations
 | Operator | Arity | Description                                            |
@@ -38,10 +40,3 @@
 | not      |   1   | Opposite of the argument.                              |
 | or       |   2   | Checks that either argument is non-empty.              |
 | less     |   2   | Checks that the first argument is less than the other. |
-
-## Advanced Operations
-| Operator | Arity | Description                                            |
-|:---------|:-----:|:-------------------------------------------------------|
-| cons     |   2   | Sequentially evaluate arguments.                       |
-| branch   |   3   | Jump to third if first is empty, and second otherwise. |
-| purge    |   1   | Delete a list of keys delimited by ListDelimiter.      |
