@@ -1,13 +1,22 @@
 
 ## User Guide
-
+### Core Operations
 | Operator | Arity | Description                                            |
 |:---------|:-----:|:-------------------------------------------------------|
 | read     |   1   | Lookup the version and value of a key.                 |
 | write    |   2   | Update the version and value of a key.                 |
-| cons     |   2   | Sequentially evaluate arguments.                       |
-| purge    |   1   | Delete a list of keys delimited by ListDelimiter.      |
 | literal  |   1   | Converts the argument to a literal value.              |
+
+### String Operations
+| Operator | Arity | Description                                            |
+|:---------|:-----:|:-------------------------------------------------------|
+| length   |   1   | Number of characters in the argument.                  |
+| slice    |   3   | Substring of the first argument bounded by the others. |
+| concat   |   2   | Concatenation of the two arguments.                    |
+
+### Numeric Operations
+| Operator | Arity | Description                                            |
+|:---------|:-----:|:-------------------------------------------------------|
 | add      |   2   | Sum of the two arguments.                              |
 | sub      |   2   | Difference of the two arguments.                       |
 | mul      |   2   | Product of the two arguments.                          |
@@ -18,9 +27,10 @@
 | sin      |   1   | Sine of the argument.                                  |
 | cos      |   1   | Cosine of the argument.                                |
 | floor    |   1   | Largest integer less than the argument.                |
-| length   |   1   | Number of characters in the argument.                  |
-| slice    |   3   | Substring of the first argument bounded by the others. |
-| concat   |   2   | Concatenation of the two arguments.                    |
+
+### Logical Operations
+| Operator | Arity | Description                                            |
+|:---------|:-----:|:-------------------------------------------------------|
 | branch   |   3   | Jump to third if first is empty, and second otherwise. |
 | equal    |   2   | Checks that the two arguments are equal.               |
 | matches  |   2   | Regular expression of second argument matches first.   |
@@ -29,3 +39,9 @@
 | or       |   2   | Checks that either argument is non-empty.              |
 | less     |   2   | Checks that the first argument is less than the other. |
 | exists   |   1   | Checks that the key exists.                            |
+
+### Advanced Operations
+| Operator | Arity | Description                                            |
+|:---------|:-----:|:-------------------------------------------------------|
+| cons     |   2   | Sequentially evaluate arguments.                       |
+| purge    |   1   | Delete a list of keys delimited by ListDelimiter.      |
