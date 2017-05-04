@@ -1,5 +1,5 @@
-# Operations
-The following tables describe the operators that are directly supported by the Schema Runtime. These operations are extremely low-level primitives. Applications will rarely need to call these methods directly; however, all high-level abstractions eventually compile down to these primitive operations.
+# Transactions
+```Transactions``` are [abstract-syntax trees](https://en.wikipedia.org/wiki/Abstract_syntax_tree) that are composed of ```Operations``` performed on ```Literals```. Without loss of generality, we may assume that all ``Literals``` are character strings because all digital information can be encoded as a string of ones of zeroes. The following tables describe the various ```Operations``` that are supported by the runtime.
 
 ## Core Operations
 | Operator | Arity | Description                                            |
