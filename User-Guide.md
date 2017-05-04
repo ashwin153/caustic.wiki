@@ -30,12 +30,6 @@ The language directly supports all of the [ ```Operations``` that are defined on
 
 | Operation                | Description                                                                    |
 |:-------------------------|:-------------------------------------------------------------------------------|
-| ```x + y```              | Equivalent to ```add(x, y)```                                                  |
-| ```x - y```              | Equivalent to ```sub(x, y)```                                                  |
-| ```x * y```              | Equivalent to ```mul(x, y)```                                                  |
-| ```x / y```              | Equivalent to ```div(x, y)```                                                  |
-| ```x % y```              | Equivalent to ```mod(x, y)```                                                  |
-| ```-x```                 | Equivalent to ```sub(0, x)```                                                  |
 | ```x ++ y```             | Equivalent to ```concat(x, y)```                                               |
 | ```exists(x)```          | Equivalent to ```not(equal(read(x), ""))```                                    |
 | ```x.charAt(y)```        | Equivalent to ```slice(x, y, y + 1)```                                         |
@@ -55,6 +49,12 @@ The language directly supports all of the [ ```Operations``` that are defined on
 | ```x && y```             | Equivalent to ```and(x, y)```                                                  |
 | ```x \|\| y```           | Equivalent to ```or(x, y)```                                                   |
 | ```!x```                 | Equivalent to ```not(x)```                                                     |
+| ```x + y```              | Equivalent to ```add(x, y)```                                                  |
+| ```x - y```              | Equivalent to ```sub(x, y)```                                                  |
+| ```x * y```              | Equivalent to ```mul(x, y)```                                                  |
+| ```x / y```              | Equivalent to ```div(x, y)```                                                  |
+| ```x % y```              | Equivalent to ```mod(x, y)```                                                  |
+| ```-x```                 | Equivalent to ```sub(0, x)```                                                  |
 | ```E```                  | Equivalent to ```literal(2.7182818284590452354)```                             |
 | ```Pi```                 | Equivalent to ```literal(3.14159265358979323846)```                            |
 | ```abs(x)```             | Equivalent to ```branch(less(x, 0), sub(0, x), x)```                           |
