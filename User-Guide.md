@@ -1,7 +1,7 @@
 # Language
 Because manually constructing ```Transactions``` from the various primitive ```Operations``` is tedious and cumbersome, the library provides a more convenient [dynamically-typed](https://en.wikipedia.org/wiki/Dynamic_programming_language), and Turing complete language for generating and executing ```Transactions```.
 
-## Proxies
+## Proxy
 A ```Proxy``` is the dynamically-typed primitive on which the language is built. A ```Proxy``` may be an object, a field, a reference, or an array. Exactly which of the four it is depends entirely on the way that it is used. The following table highlights how operations on ```Proxies```, ```x``` and ```y```, are interpreted by the language. Any ```Proxy``` is implicitly convertible into a ```Transaction```. Therefore, any ```Operation``` that can be performed on a ```Transaction``` can also be performed on a ```Proxy```.
 
 | Operation           | Interpretation                                                                        |
