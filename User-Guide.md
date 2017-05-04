@@ -53,11 +53,11 @@ The language directly supports all of the [ ```Operations``` that are defined on
 | ```x max y```            | Equivalent to ```branch(less(x, y), y, x)```.                                  |
 | ```x min y```            | Equivalent to ```branch(less(x, y), x, y)```.                                  |
 | ```x && y```             | Equivalent to ```and(x, y)```.                                                 |
-| ```x \|\| y```             | Equivalent to ```or(x, y)```.                                                  |
+| ```x \|\| y```           | Equivalent to ```or(x, y)```.                                                  |
 | ```!x```                 | Equivalent to ```not(x)```.                                                    |
 | ```E```                  | Equivalent to ```literal(2.7182818284590452354)```.                            |
 | ```Pi```                 | Equivalent to ```literal(3.14159265358979323846)```.                           |
-| ```abs(x)```             | Equivalent to ```branch(less(x, Literal.Zero), sub(Literal.Zero, x), x)```.    |
+| ```abs(x)```             | Equivalent to ```branch(less(x, 0), sub(0, x), x)```.                          |
 | ```tan(x)```             | Equivalent to ```div(sin(x), cos(x))```.                                       |
 | ```cot(x)```             | Equivalent to ```div(cos(x), sin(x))```.                                       |
 | ```sec(x)```             | Equivalent to ```div(1, cos(x))```.                                            |
