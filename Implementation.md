@@ -1,4 +1,5 @@
-```Transactions``` are [abstract-syntax trees](https://en.wikipedia.org/wiki/Abstract_syntax_tree) that are composed of ```Operations``` performed on ```Literals```. Without loss of generality, we may assume that all ```Literals``` are character strings because all digital information can be encoded as a string of ones of zeroes. The following tables describe the various ```Operations``` that are supported by the runtime.
+# Transactions
+```Transactions``` are [abstract-syntax trees](https://en.wikipedia.org/wiki/Abstract_syntax_tree) that are composed of ```Operations``` performed on ```Literals```. Without loss of generality, we may assume that all ```Literals``` are character strings because all digital information can be encoded as a string of ones of zeroes. The following tables describe the various ```Operations``` that are supported by the runtime. 
 
 ## Core Operations
 | Operator | Arity | Description                                            |
@@ -40,3 +41,8 @@
 | not      |   1   | Opposite of the argument.                              |
 | or       |   2   | Checks that either argument is non-empty.              |
 | less     |   2   | Checks that the first argument is less than the other. |
+
+# Execution
+```Databases``` execute a ```Transaction``` by repeatedly partially evaluating a transaction until it reduces to a ```Literal```. Because all ```Operations``` with ```Literal``` arguments can be reduced to a ```Literal``` and all ```Transactions``` are composed of ```Operations``` and ```Literals```, all ```Transactions``` are eventually reducible to a ```Literal```. For example, ```mul(read("x"), add(literal("1"), literal("2)))``` reduces to the literal value of the key "x" multiplied by 3.
+
+In order to guarantee transactional consistency, ```Databases``` maintain a revision number for each key that is persisted alongside its value. ```Databases``` track the revision number of all keys that are ```read``` by a ```Transaction``` during execution, and conditionally perform all ```write``` operations in the ```Transaction``` if and only if these revision numbers remain unchanged. This is known as [Multiversion Concurrency Control](https://en.wikipedia.org/wiki/Multiversion_concurrency_control) and enables the lock-free, consistent execution of concurrent transactions.
