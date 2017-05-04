@@ -53,7 +53,7 @@ The language directly supports all of the [ ```Operations``` that are defined on
 | ```x max y```            | Equivalent to ```branch(less(x, y), y, x)```.                                  |
 | ```x min y```            | Equivalent to ```branch(less(x, y), x, y)```.                                  |
 | ```x && y```             | Equivalent to ```and(x, y)```.                                                 |
-| ```x || y```             | Equivalent to ```or(x, y)```.                                                  |
+| ```x \|\| y```             | Equivalent to ```or(x, y)```.                                                  |
 | ```!x```                 | Equivalent to ```not(x)```.                                                    |
 | ```E```                  | Equivalent to ```literal(2.7182818284590452354)```.                            |
 | ```Pi```                 | Equivalent to ```literal(3.14159265358979323846)```.                           |
