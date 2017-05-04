@@ -71,4 +71,4 @@ The language directly supports all of the [ ```Operations``` that are defined on
 | ```coth(x)```            | Equivalent to ```div(cosh(x), sinh(x))```.                                     |
 | ```sech(x)```            | Equivalent to ```div(1, cosh(x))```.                                           |
 | ```csch(x)```            | Equivalent to ```div(1, sinh(x))```.                                           |
-| ```round(x)```           | Equivalent to ```branch(x - floor(x) < 0.5), floor(x), ceil(x))```.            |
+| ```round(x)```           | Equivalent to ```floor(x) + branch(x - floor(x) < 0.5), 0, 1)```.              |
