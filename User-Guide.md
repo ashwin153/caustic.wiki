@@ -72,3 +72,7 @@ The language directly supports all of the [ ```Operations``` that are defined on
 | ```sech(x)```            | Equivalent to ```div(1, cosh(x))```                                            |
 | ```csch(x)```            | Equivalent to ```div(1, sinh(x))```                                            |
 | ```round(x)```           | Equivalent to ```floor(x) + branch(x - floor(x) < 0.5), 0, 1)```               |
+| ```0```                  | Equivalent to ```literal(0)```                                                 |
+| ```"foo"```              | Equivalent to ```literal(foo)```                                               |
+| ```true```               | Equivalent to ```literal(1)```                                                 |
+| ```false```              | Equivalent to ```literal(0)```                                                 |
