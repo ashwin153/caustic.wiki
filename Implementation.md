@@ -1,7 +1,6 @@
 # Transactions
-```Transactions``` are [abstract-syntax trees](https://en.wikipedia.org/wiki/Abstract_syntax_tree) that are composed of ```Operations``` performed on ```Literals```. Without loss of generality, we may assume that all ```Literals``` are character strings because all digital information can be encoded as a string of ones of zeroes. The following tables describe the various ```Operations``` that are supported by the runtime. 
+```Transactions``` are [abstract-syntax trees](https://en.wikipedia.org/wiki/Abstract_syntax_tree) that are composed of ```Operations``` performed on ```Literals```. Without loss of generality, we may assume that all ```Literals``` are character strings because all digital information can be encoded as a string of ones of zeroes. The following table describes the various ```Operations``` that are supported by the runtime. 
 
-## Core Operations
 | Operator | Arity | Description                                            |
 |:---------|:-----:|:-------------------------------------------------------|
 | read     |   1   | Lookup the version and value of a key.                 |
