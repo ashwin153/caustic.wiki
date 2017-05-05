@@ -5,7 +5,6 @@
 |:---------|:-----:|:-------------------------------------------------------|
 | read     |   1   | Lookup the version and value of a key.                 |
 | write    |   2   | Update the version and value of a key.                 |
-| literal  |   1   | Converts the argument to a literal value.              |
 | cons     |   2   | Sequentially evaluate arguments.                       |
 | branch   |   3   | Jump to third if first is empty, and second otherwise. |
 | purge    |   1   | Delete a list of keys delimited by ListDelimiter.      |
