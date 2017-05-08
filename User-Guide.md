@@ -15,7 +15,7 @@ A ```Proxy``` is the dynamically-typed primitive on which the language is built.
 | ```x(3) = y```      | Updates the third item in array ```x``` to point to object ```y```                    |
 
 ## Subroutines
-The library provides a few named subroutines for convenience.
+The library provides a few named subroutines for convenience. Note: Prefer a ```For``` block to a ```While``` block, especially in cases where  ```read``` or ```write``` operations use a mutable local variable (e.g. loop index) as part of their key because otherwise each iteration would require an additional ```get``` request to be performed on the underlying database.
 
 | Function | Description                                                      |
 |:---------|:-----------------------------------------------------------------|
@@ -24,6 +24,8 @@ The library provides a few named subroutines for convenience.
 | Delete   | Deletes the specified ```Proxy``` object and its various fields  |
 | If/Else  | Conditionally branch based on the result of some comparison      |
 | Return   | Return a value from a transaction (note: last return wins)       |
+| While    | Repeats a block while a condition is satisfied.                  |
+| For      | Loops an index over a range while performing a block.            |
 
 ## Operations
 The language directly supports all of the [ ```Operations``` that are defined on ```Transactions```](Implementation). In addition, the language provides convenient syntactic sugar for expressing certain operations, supplementary numeric operations, and implicit conversions to literal values. The various operations that the language supports are enumerated in the following table.
