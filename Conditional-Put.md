@@ -8,8 +8,7 @@ Schema works on any key-value store that implements the ```Database``` trait, wh
 | Shared Log             | [Tango][5], [vCorfu][6]       |
 | Paxos                  | [Calvin][7]                   |
 
-
-[1]: https://dev.mysql.com/doc/refman/5.7/en/xa.html)
+[1]: https://dev.mysql.com/doc/refman/5.7/en/xa.html
 [2]: http://stackoverflow.com/a/1463943/1447029
 [3]: https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf
 [4]: http://cloudgroup.neu.edu.cn/papers/model/incrprocess_osdi_2010.pdf
