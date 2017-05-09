@@ -49,6 +49,9 @@ Implementation of the ```put``` operation is not trivial, particularly in a dist
 - **Shared Log**: [Tango][5], [vCorfu][6]
 - **Paxos**: [Calvin][7], [Cassandra][8]
 
+### NP-Hardness
+Show a reduction to finding an acyclic orientation of a disjunctive graph by rephrasing the problem as a special case of the [Non-Preemptive Job Shop Scheduling Problem][11], which the [Gallai–Hasse–Roy–Vitaver Theorem][12] proves to be NP-hard.
+
 [1]: https://dev.mysql.com/doc/refman/5.7/en/xa.html
 [2]: http://stackoverflow.com/a/1463943/1447029
 [3]: https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf
@@ -59,3 +62,5 @@ Implementation of the ```put``` operation is not trivial, particularly in a dist
 [8]: https://www.datastax.com/dev/blog/lightweight-transactions-in-cassandra-2-0
 [9]: https://en.wikipedia.org/wiki/Network_Time_Protocol
 [10]: https://en.wikipedia.org/wiki/Marzullo%27s_algorithm
+[11]: https://en.wikipedia.org/wiki/Job_shop_scheduling
+[12]: https://en.wikipedia.org/wiki/Gallai%E2%80%93Hasse%E2%80%93Roy%E2%80%93Vitaver_theorem
