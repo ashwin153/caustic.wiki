@@ -50,7 +50,9 @@ Implementation of the ```put``` operation is particularly challenging in a distr
 - **Paxos**: [Calvin][7], [Cassandra][8]
 
 ### NP-Hardness
-A conditional put operation *U* conflicts with *V* if either operation depends on a key that the other changes or if they both change the same key. Construct a disjunctive graph *G* in which vertices are put operations and undirected edges connect conflicting operations. The schedule of put operations with minimal makespan (shortest time to complete all put operations), can be found by [finding an acyclic orientation of *G* with the minimal longest path][11]. Because all edges of *G* are initially undirected by construction, finding the acyclic orientation with the minimal longest path is equivalent to finding an optimal graph coloring of *G* by the [Gallai–Hasse–Roy–Vitaver Theorem][12]. Because [graph coloring is NP-Complete][13], the conditional put operation must be NP-Hard.
+**Problem**: A conditional put operation *U* conflicts with *V* if either operation depends on a key that the other changes or if they both change the same key. Given a set of potentially conflicting put operations, find the schedule of operations with minimal [makespan][14].
+
+Construct a disjunctive graph *G* in which vertices are put operations and undirected edges connect conflicting operations. The schedule of put operations with minimal makespan (shortest time to complete all put operations), can be found by [finding an acyclic orientation of *G* with the minimal longest path][11]. Because all edges of *G* are initially undirected by construction, finding the acyclic orientation with the minimal longest path is equivalent to finding an optimal graph coloring of *G* by the [Gallai–Hasse–Roy–Vitaver Theorem][12]. Because [graph coloring is NP-Complete][13], the conditional put operation must be NP-Hard.
 
 ### Fault Tolerance
 Distributed databases are typically implemented as two-layer systems in which stateless *coordinators* orchestrate queries over stateful, replicated *storage nodes*. Implementations of the conditional put operation must be resilient to arbitrary coordinator failures and failures to a minority of replicas for any key in order to guarantee the availability of the system.
@@ -68,3 +70,4 @@ Distributed databases are typically implemented as two-layer systems in which st
 [11]: https://en.wikipedia.org/wiki/Disjunctive_graph
 [12]: https://en.wikipedia.org/wiki/Gallai%E2%80%93Hasse%E2%80%93Roy%E2%80%93Vitaver_theorem
 [13]: https://en.wikipedia.org/wiki/Graph_coloring#Computational_complexity
+[14]: https://en.wikipedia.org/wiki/Makespan
