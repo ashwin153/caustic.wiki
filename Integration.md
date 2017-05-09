@@ -42,7 +42,7 @@ SELECT version, value FROM table WHERE key IN (k0, ..., kn)
 ```
 
 ## Conditional Put
-Implementation of the ```put``` operation is not trivial, particularly a distributed database because it requires some form of coordination between the various nodes involved in the execution of a transaction. Distributed databases generally use four different techniques to implement conditional put. Each technique has its own advantages and disadvantages. For example, time-based methods enable strongly consistent snapshots (view of data at a *specific point in time* which prevents [write-skew anomalies](https://en.wikipedia.org/wiki/Snapshot_isolation#Definition); however, they require extremely precise clocks or some other form of time-synchronization ([NTP][9], [Marzullo's Algorithm][10], etc.) to mitigate the impact of clock drift across the database cluster.
+Implementation of the ```put``` operation is not trivial, particularly in a distributed database because it requires some form of coordination between the various nodes involved in the execution of a transaction. Distributed databases generally use four different techniques to implement conditional put. Each technique has its own advantages and disadvantages. For example, time-based methods enable strongly consistent snapshots (view of data at a *specific point in time* which prevents [write-skew anomalies](https://en.wikipedia.org/wiki/Snapshot_isolation#Definition); however, they require extremely precise clocks or some other form of time-synchronization ([NTP][9], [Marzullo's Algorithm][10], etc.) to mitigate the impact of clock drift across the database cluster.
 
 - **Two-Phase Commit (2PC)**: [MySQL][1], [Oracle][2]
 - **Time**: [Spanner][3], [Percolator][4]
