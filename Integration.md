@@ -35,7 +35,11 @@ trait Database {
 }
 ```
 ## Get
-Implementation of the ```get``` operation is relatively straightforward. It is equivalent to ```sql SELECT version, value FROM table WHERE key IN (k0, ..., kn)``` in a SQL database and is a fundamental operation on any database.
+Implementation of the ```get``` operation is relatively straightforward. It is equivalent to the following query in any SQL database and is a fundamental operation on any database.
+
+```sql 
+SELECT version, value FROM table WHERE key IN (k0, ..., kn)
+```
 
 ## Conditional Put
 Implementation of the ```put``` operation is not trivial, particularly a distributed database because it requires some form of coordination between the various nodes involved in the execution of a transaction. Distributed databases generally use four different techniques to implement conditional put. Each technique has its own advantages and disadvantages. For example, time-based methods enable strongly consistent snapshots (view of data at a *specific point in time* which prevents [write-skew anomalies](https://en.wikipedia.org/wiki/Snapshot_isolation#Definition); however, they require extremely precise clocks or some other form of time-synchronization ([NTP][9], [Marzullo's Algorithm][10], etc.) to mitigate the impact of clock drift across the database cluster.
