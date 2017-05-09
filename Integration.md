@@ -54,6 +54,8 @@ Implementation of the ```put``` operation is particularly challenging in a distr
 
 **Proof:** Construct a disjunctive graph *G* in which vertices are put operations and undirected edges connect conflicting operations. The schedule of put operations with minimal makespan, can be found by [finding an acyclic orientation of *G* with the minimal longest path][11]. Because all edges of *G* are initially undirected by construction, finding the acyclic orientation with the minimal longest path is equivalent to finding an optimal graph coloring of *G* by the [Gallai–Hasse–Roy–Vitaver Theorem][12]. Because [graph coloring is NP-Complete][13], the conditional put operation must be NP-Hard.
 
+Because finding the optimal schedule of operations is computationally hard, implementations of conditional put typically search for *any* valid schedule of operations.
+
 ### Fault Tolerance
 Distributed databases are typically implemented as two-layer systems in which stateless *coordinators* orchestrate queries over stateful, replicated *storage nodes*. Implementations of the conditional put operation must be resilient to arbitrary coordinator failures and failures to a minority of replicas for any key in order to guarantee the availability of the system.
 
