@@ -41,7 +41,7 @@ Implementation of the ```put``` operation is particularly challenging for a dist
 - **Two-Phase Commit (2PC)**: [MySQL][1], [Oracle][2]
 - **Time**: [Spanner][3], [Percolator][4]
 - **Shared Log**: [Tango][5], [vCorfu][6]
-- **Paxos**: [Calvin][7]
+- **Paxos**: [Calvin][7], [Cassandra][8]
 
 Each technique has its own advantages and disadvantages. For example, time-based methods enable strongly consistent snapshots (view of data at a *specific point in time* which prevents [write-skew anomalies](https://en.wikipedia.org/wiki/Snapshot_isolation#Definition); however, they typically require extremely precise clocks or some form of synchronization in order to bound clock drift across a distributed cluster.
 
@@ -52,3 +52,4 @@ Each technique has its own advantages and disadvantages. For example, time-based
 [5]: http://www.cs.cornell.edu/~taozou/sosp13/tangososp.pdf
 [6]: https://www.cs.princeton.edu/~mfreed/docs/vcorfu-nsdi17.pdf
 [7]: http://cs.yale.edu/homes/thomson/publications/calvin-sigmod12.pdf
+[8]: https://www.datastax.com/dev/blog/lightweight-transactions-in-cassandra-2-0
