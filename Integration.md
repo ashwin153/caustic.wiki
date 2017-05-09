@@ -53,7 +53,7 @@ Implementation of the ```put``` operation is particularly challenging in a distr
 A conditional put operation *U* conflicts with *V* if either operation depends on a key that the other changes or if they both change the same key. Construct a disjunctive graph *G* in which vertices are put operations and undirected edges connect conflicting operations. The schedule of put operations with minimal makespan (shortest time to complete all put operations), can be found by [finding an acyclic orientation of *G* with the minimal longest path][11]. Because all edges of *G* are initially undirected by construction, finding the acyclic orientation with the minimal longest path is equivalent to finding an optimal graph coloring of *G* by the [Gallai–Hasse–Roy–Vitaver Theorem][12]. Because [graph coloring is NP-Complete][13], the conditional put operation must be NP-Hard.
 
 ### Fault Tolerance
-Implementation of conditional put must be resilient to non-Byzantine failures.
+Implementation of conditional put must be resilient to non-Byzantine failures. Typically, distributed databases have a stateless coordinator that orchestrates queries over stateful, replicated storage nodes. In order to ensure availability of the system, the conditional put operation must be resilient to arbitrary coordinator failures and failures to a minority of replicas for any key.
 
 [1]: https://dev.mysql.com/doc/refman/5.7/en/xa.html
 [2]: http://stackoverflow.com/a/1463943/1447029
