@@ -1,4 +1,3 @@
-# Language
 Because manually constructing ```Transactions``` from the various primitive ```Operations``` is tedious and cumbersome, the library provides a more convenient [dynamically-typed](https://en.wikipedia.org/wiki/Dynamic_programming_language), and Turing complete language for generating and executing ```Transactions```.
 
 ## Proxy
