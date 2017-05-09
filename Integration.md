@@ -50,7 +50,7 @@ Implementation of the ```put``` operation is not trivial, particularly in a dist
 - **Paxos**: [Calvin][7], [Cassandra][8]
 
 ### NP-Hardness
-A conditional put operation *U* *conflicts* with *V* if either operation depends on a key that the other changes or if they both change the same key. Construct a disjunctive graph *G* in which vertices are put operations and undirected edges connect conflicting operations. The schedule of put operations with minimal makespan (shortest time to complete all put operations), can be found by finding an acyclic orientation of *G* with the minimal longest path. Because all edges of $G$ are initially undirected, then finding the acyclic orientation with the minimal longest path is equivalent to finding an optimal graph coloring in the initial undirected graph by the [Gallai–Hasse–Roy–Vitaver Theorem][11]. Therefore, the conditional put operation is NP-Hard.
+A conditional put operation *U* conflicts with *V* if either operation depends on a key that the other changes or if they both change the same key. Construct a disjunctive graph *G* in which vertices are put operations and undirected edges connect conflicting operations. The schedule of put operations with minimal makespan (shortest time to complete all put operations), can be found by finding an acyclic orientation of *G* with the minimal longest path. Because all edges of $G$ are initially undirected, then finding the acyclic orientation with the minimal longest path is equivalent to finding an optimal graph coloring in the initial undirected graph by the [Gallai–Hasse–Roy–Vitaver Theorem][11]. Therefore, the conditional put operation is NP-Hard.
 
 [1]: https://dev.mysql.com/doc/refman/5.7/en/xa.html
 [2]: http://stackoverflow.com/a/1463943/1447029
