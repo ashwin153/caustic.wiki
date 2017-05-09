@@ -38,7 +38,7 @@ trait Database {
 Implementation of the ```get``` operation is relatively straightforward. It is equivalent to the following query in any SQL database and is a fundamental operation on any database.
 
 ```sql 
-SELECT version, value FROM database WHERE key IN (k0, ..., kn)
+SELECT version, value FROM table WHERE key IN (k0, ..., kn)
 ```
 
 ## Conditional Put
