@@ -34,9 +34,11 @@ trait Database {
 
 }
 ```
+## Get
+Implementation of the ```get``` operation is relatively straightforward. It is equivalent to ```SELECT version, value FROM table WHERE key IN (k0, ..., kn)``` in a SQL database and is a fundamental operation on any database.
 
 ## Conditional Put
-Implementation of the ```put``` operation is particularly challenging for a distributed database, because it requires some form of coordination between the various nodes involved in the execution of a transaction. Distributed databases generally use four different techniques to implement this function. 
+Implementation of the ```put``` operation is not trivial, particularly a distributed database because it requires some form of coordination between the various nodes involved in the execution of a transaction. Distributed databases generally use four different techniques to implement conditional put. 
 
 - **Two-Phase Commit (2PC)**: [MySQL][1], [Oracle][2]
 - **Time**: [Spanner][3], [Percolator][4]
