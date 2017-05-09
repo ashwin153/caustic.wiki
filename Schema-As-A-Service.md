@@ -6,8 +6,8 @@ Schema charges based on the volume of requests and the amount of server resource
 ## Competition
 - [Parse][2]
 - [Firebase][3]
-- [Kinvey[4]
-- [Backendless[5]
+- [Kinvey][4]
+- [Backendless][5]
 
 [1]: https://en.wikipedia.org/wiki/Mobile_backend_as_a_service
 [2]: http://profi.co/all-the-limits-of-parse/
