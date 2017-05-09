@@ -1,0 +1,54 @@
+Schema may be used on any key-value store that implements the ```Database``` trait.
+
+```scala
+/**
+ * An asynchronous, key-value store.
+ */
+trait Database {
+
+  /**
+   * Asynchronously returns the versions and values of the specified keys.
+   *
+   * @param keys Keys to lookup.
+   * @param ec Implicit execution context.
+   * @return Version and values of specified keys.
+   */
+  def get(keys: Set[Key])(
+    implicit ec: ExecutionContext
+  ): Future[Map[Key, (Revision, Value)]]
+
+  /**
+   * Asynchronously applies the specified changes if and only if the revisions of the specified
+   * dependent keys remain their expected values and returns an exception on conflict. The
+   * consistency, durability, and availability of the system depends on the implementation of this
+   * "conditional" put operator.
+   *
+   * @param depends Version dependencies.
+   * @param changes Updates.
+   * @param ec Implicit execution context.
+   * @return Future that completes when successful, or an exception otherwise.
+   */
+  def put(depends: Map[Key, Revision], changes: Map[Key, (Revision, Value)])(
+    implicit ec: ExecutionContext
+  ): Future[Unit]
+
+}
+```
+
+## Conditional Put
+Implementation of the ```put``` operation is particularly challenging for a distributed database, because it requires some form of coordination and synchronization between the various nodes involved in the execution of a transaction. Distributed databases generally use four different techniques to implement this function. 
+
+- **Two-Phase Commit (2PC)**: [MySQL][1], [Oracle][2]
+- **Time**: [Spanner][3], [Percolator][4]
+- **Shared Log**: [Tango][5], [vCorfu][6]
+- **Paxos**: [Calvin][7]
+
+Each technique has its own advantages and disadvantages. For example, time-based methods enable strongly consistent snapshots (view of data at a *specific point in time* which prevents [write-skew anomalies](https://en.wikipedia.org/wiki/Snapshot_isolation#Definition); however, they typically require extremely precise clocks or some form of synchronization in order to bound clock drift across a distributed cluster.
+
+[1]: https://dev.mysql.com/doc/refman/5.7/en/xa.html
+[2]: http://stackoverflow.com/a/1463943/1447029
+[3]: https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf
+[4]: http://cloudgroup.neu.edu.cn/papers/model/incrprocess_osdi_2010.pdf
+[5]: http://www.cs.cornell.edu/~taozou/sosp13/tangososp.pdf
+[6]: https://www.cs.princeton.edu/~mfreed/docs/vcorfu-nsdi17.pdf
+[7]: http://cs.yale.edu/homes/thomson/publications/calvin-sigmod12.pdf
