@@ -1,4 +1,3 @@
-# Overview
 Database transactions are fundamentally lacking for the following three reasons. This library addresses (1) by providing a new language for specifying transactions on arbitrary datastores, (2) by permitting non-linear control flow and arbitrary computation within transactions, and (3) by utilizing optimistic concurrency controls to guarantee transactional consistency without sacrificing performance.
 
 1. __Disparate Interfaces__: Every database has a different language for specifying transactions. Thus, programmers require an upfront knowledge of the choice of underlying database when writing transactional queries. Whenever a decision is made to change the database, all existing transactions must be rewritten to conform to the new specification. Indeed, the tremendous expense of rewriting transactions is a significant reason why large companies are locked into their existing database infrastructure and are unable to modernize them.
