@@ -50,7 +50,7 @@ Implementation of the ```put``` operation is not trivial, particularly in a dist
 - **Paxos**: [Calvin][7], [Cassandra][8]
 
 ### NP-Hardness
-Show a reduction to finding an acyclic orientation of a disjunctive graph by rephrasing the problem as a special case of the [Non-Preemptive Job Shop Scheduling Problem][11], which the [Gallai–Hasse–Roy–Vitaver Theorem][12] proves to be NP-hard.
+A conditional put operation $U$ *conflicts* with $V$ if either operation depends on a key that the other changes or if they both change the same key. Construct a disjunctive graph $G$ in which vertices are put operations and undirected edges connect conflicting operations. The schedule of put operations with minimal makespan (shortest time to complete all put operations), can be found by finding an acyclic orientation of $G$ with the minimal longest path. Because all edges of $G$ are initially undirected, then finding the acyclic orientation with the minimal longest path is equivalent to finding an optimal graph coloring in the initial undirected graph by the [Gallai–Hasse–Roy–Vitaver Theorem][11]. Therefore, the conditional put operation is NP-Hard.
 
 [1]: https://dev.mysql.com/doc/refman/5.7/en/xa.html
 [2]: http://stackoverflow.com/a/1463943/1447029
@@ -62,5 +62,4 @@ Show a reduction to finding an acyclic orientation of a disjunctive graph by rep
 [8]: https://www.datastax.com/dev/blog/lightweight-transactions-in-cassandra-2-0
 [9]: https://en.wikipedia.org/wiki/Network_Time_Protocol
 [10]: https://en.wikipedia.org/wiki/Marzullo%27s_algorithm
-[11]: https://en.wikipedia.org/wiki/Job_shop_scheduling
-[12]: https://en.wikipedia.org/wiki/Gallai%E2%80%93Hasse%E2%80%93Roy%E2%80%93Vitaver_theorem
+[11]: https://en.wikipedia.org/wiki/Gallai%E2%80%93Hasse%E2%80%93Roy%E2%80%93Vitaver_theorem
