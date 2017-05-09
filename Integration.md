@@ -36,7 +36,7 @@ trait Database {
 ```
 
 ## Conditional Put
-Implementation of the ```put``` operation is particularly challenging for a distributed database, because it requires some form of coordination and synchronization between the various nodes involved in the execution of a transaction. Distributed databases generally use four different techniques to implement this function. 
+Implementation of the ```put``` operation is particularly challenging for a distributed database, because it requires some form of coordination between the various nodes involved in the execution of a transaction. Distributed databases generally use four different techniques to implement this function. 
 
 - **Two-Phase Commit (2PC)**: [MySQL][1], [Oracle][2]
 - **Time**: [Spanner][3], [Percolator][4]
