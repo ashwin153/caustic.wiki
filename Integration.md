@@ -18,10 +18,10 @@ trait Database {
   ): Future[Map[Key, (Revision, Value)]]
 
   /**
-   * Asynchronously applies the specified changes if and only if the revisions of the specified
-   * dependent keys remain their expected values and returns an exception on conflict. The
-   * consistency, durability, and availability of the system depends on the implementation of this
-   * "conditional" put operator.
+   * Asynchronously applies the specified changes if and only if the revisions of 
+   * the specified dependent keys remain their expected values and returns an 
+   * exception on conflict. The consistency, durability, and availability of the 
+   * system depends on the implementation of this "conditional" put operator.
    *
    * @param depends Version dependencies.
    * @param changes Updates.
