@@ -61,21 +61,6 @@ Queries in a distributed system are orchestrated by a stateless *coordinator* an
 # Transactions
 A ```Transaction``` is an [abstract-syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) that is composed of ```Operations``` performed on ```Literals```. We may assume without loss of generality that every ```Literal``` is a character string, because all types may be encoded as a ```String```. Each ```Operation``` is eventually reducible to a ```Literal``` and takes ```Literals``` or other ```Operations``` as arguments  (e.x. add("4", sub("1", "3")) reduces to "2"). Every ```Transaction``` has a readset and a writeset which correspond to all the keys in the underlying ```Database``` that are accessed and modified by the ```Transaction```. At a high level, transactions may be optimistically executed on a database by (1) performing a ```get``` for the version and value for all keys in the transaction's readset and writeset, (2) evaluating the transaction's AST, and (3) performing a ```put`` on the changes made by a transaction conditioned on the versions of the keys in the transaction's readset and writeset not changing. This is known as [Multiversion Concurrency Control][15] and it guarantees [snapshot isolation](https://en.wikipedia.org/wiki/Snapshot_isolation)
 
-
-
-Schema supports two main classes of ```Operations```: mutators (add, mul, etc.) and accessors (read, write). Accessors correspond to actions on a ```Database```.
-
-
-Because , all ```Transactions``` are eventually reducible to a ```Literal```. A ```Transaction``` is reduced by repeatedly partially evaluating the 
-
-
- by performed repeated partial evaluation. 
-
-```Databases``` execute a ```Transaction``` by repeatedly partially evaluating a transaction until it reduces to a ```Literal```. Because all ```Operations``` with ```Literal``` arguments can be reduced to a ```Literal``` and all ```Transactions``` are composed of ```Operations``` and ```Literals```, all ```Transactions``` are eventually reducible to a ```Literal```. For example, ```add(literal("1"), literal("2")))``` reduces to ```literal("3")```.
-
-In order to guarantee transactional consistency, ```Databases``` maintain a revision number for each key that is persisted alongside its value. ```Databases``` track the revision number of all keys that are ```read``` by a ```Transaction``` during execution, and conditionally perform all ```write``` operations in the ```Transaction``` if and only if these revision numbers remain unchanged. This is known as [Multiversion Concurrency Control](https://en.wikipedia.org/wiki/Multiversion_concurrency_control) and enables the lock-free, consistent execution of concurrent transactions.
-
-
 [1]: https://dev.mysql.com/doc/refman/5.7/en/xa.html
 [2]: http://stackoverflow.com/a/1463943/1447029
 [3]: https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf
