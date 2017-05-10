@@ -1,3 +1,11 @@
+# Setup
+```scala
+import com.schema.runtime._
+import com.schema.runtime.syntax._
+```
+The first import for is the runtime itself, and the second is for convenient syntactic sugar. The syntax package relies on a ```Database``` implementation being implicitly available. Schema currently provides the in-memory ```LockFreeDatabase``` and ```SynchronizedDatabase```.
+
+# Syntax
 Because manually constructing ```Transactions``` from the various primitive ```Operations``` is tedious and cumbersome, the library provides a more convenient [dynamically-typed](https://en.wikipedia.org/wiki/Dynamic_programming_language), and Turing complete language for generating and executing ```Transactions```.
 
 ## Proxy
