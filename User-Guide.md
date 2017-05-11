@@ -18,8 +18,9 @@ import scala.concurrent.ExecutionContext.Implicits.global
 implicit val system = ActorSystem("NameOfSystem")
 ```
 
-# Example
-## Accesses and Modifications
+# Getting Started
+Let's examine the following transaction in closer detail. All transactions in the library begin with the declaration ```Schema { implicit ctx =>```.
+
 ```scala
 Schema { implicit ctx =>
   // Select the Object, x, with key "id".
