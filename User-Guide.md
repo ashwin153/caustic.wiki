@@ -83,7 +83,7 @@ Schema { implicit ctx =>
   val x = Select("xid")
   val y = Select("yid")
 
-  // Update the foo reference of x to y, and update the bar field of y to "Hello".
+  // Update the foo reference of x to y, and set the bar field of y to "Hello".
   x.foo = y
   x.foo.bar = "Hello"
 }
