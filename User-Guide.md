@@ -19,20 +19,21 @@ implicit val system = ActorSystem("NameOfSystem")
 ```
 
 # Getting Started
-Let's examine the following transaction in closer detail. All transactions in the library begin with the declaration ```Schema { implicit ctx =>```.
+Let's examine the following transaction in closer detail. The ```Schema``` subroutine is the main entry point to the library and it takes, as an argument, a function that generates a ```Transaction``` on an underlying, implicitly available ```Context```. This ```Context``` is what enables the library's elegant syntax, and we'll see later on how we can use this ```Context``` to construct more complex transactions.
+
+Objects in the library are *dynamically typed*. In the following example, by calling ```x.foo = "Hello"``` we are indicating to the library that ```foo``` is a *field* of ```x``` whose value we would like to update to ```4```. Schema stores every key-value pair as a ```String```; however, the library provides convenient implicit conversions to implicitly map ```Numeric```, ```Boolean```, and ```String``` types.
 
 ```scala
 Schema { implicit ctx =>
-  // Select the Object, x, with key "id".
+  // Select the Object x with key "id".
   val x = Select("id")
-  // Set the value of the foo field of x to "Hello".
-  x.foo = "Hello"
-  // Return a json representation of x.
-  Return(x)
+
+  // Set the value of the foo field of x to 4.
+  x.foo = 4
 }
 ```
 
-### References
+## References
 ```scala
 Schema { implicit ctx =>
   // Select the Object, x, with key "xid".
@@ -48,7 +49,7 @@ Schema { implicit ctx =>
 }
 ```
 
-### Indices
+## Indices
 ```scala
 Schema { implicit ctx =>
   // Select the Object, x, with key "xid".
@@ -60,7 +61,7 @@ Schema { implicit ctx =>
 }
 ```
 
-### Control Flow
+## Control Flow
 ```scala
 Schema { implicit ctx =>
   // Select the Object, x, with key "xid".
@@ -78,7 +79,7 @@ Schema { implicit ctx =>
 }
 ```
 
-### Local Variables
+## Local Variables
 ```scala
 Schema { implicit ctx =>
   // Select the Object, x, with key "xid".
