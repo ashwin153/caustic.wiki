@@ -83,16 +83,15 @@ Schema { implicit ctx =>
   val x = Select("xid")
   val y = Select("yid")
 
-  // Update the foo reference of x to y, and update the bar field of y to "Goodbye".
+  // Update the foo reference of x to y, and update the bar field of y to "Hello".
   x.foo = y
-  x.foo.bar = "Goodbye"
+  x.foo.bar = "Hello"
 }
 ```
 
 ## Indices
 ```scala
 Schema { implicit ctx =>
-  // Select the Object, x, with key "xid".
   val x = Select("xid")
   x.foo(3) = y
   x.bar("hello") = "Goodbye"
