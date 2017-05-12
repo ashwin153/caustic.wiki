@@ -28,9 +28,17 @@ Schema { implicit ctx =>
 }
 ```
 
-The library generates a transactions on the implicit ```Context``` parameter, and executes it on the underlying database through a call to the ```Schema``` subroutine. In this example, we select the object in the database with key "id" and set the ```foo``` field to the value ```4```.
+The library generates a transactions on the implicit ```Context``` parameter, and executes it on the underlying database through a call to the ```Schema``` subroutine. In this example, we select the object in the database with key "id" and set the ```foo``` field to the value ```4```. Like Scala, the last statement that is executed in a transaction is returned as output.
+
+## Rollback vs. Abort
+- Rolls the transaction back, and does not perform writes but performs reads.
+- Guaranteed to still be transactionally consistent.
+- Abort rolls the transaction back, and does not perform writes or reads.
 
 ## Operations
+- Uses Scala's rules for operator precedence
+- All arithmetic is floating point
+
 ```scala
 Schema { implicit ctx =>
   val x = Select("id")
@@ -40,6 +48,9 @@ Schema { implicit ctx =>
 ```
 
 ## Control Flow
+- Else clause is optional
+- Structurally typed
+
 ```scala
 Schema { implicit ctx =>
   val x = Select("xid")
@@ -56,6 +67,8 @@ Schema { implicit ctx =>
 ```
 
 ## Loops
+- The ```Foreach``` loop automatically prefetches all keys that are read/written in the body of the loop before calling the loop. Prefer the ```Foreach``` loop because it reduces the number of reads on the database.
+
 ```scala
 Schema { implicit ctx =>
   val x = Select("id")
@@ -66,6 +79,10 @@ Schema { implicit ctx =>
 ```
 
 ## Local Variables
+- Mutable state
+- Local to transaction
+- Schema runtime variables are prefixed with "$", do not use!
+
 ```scala
 Schema { implicit ctx =>
   val x = Select("xid")
@@ -78,6 +95,8 @@ Schema { implicit ctx =>
 ```
 
 ## References
+- One-to-One, Many-to-One Relationships
+
 ```scala
 Schema { implicit ctx =>
   val x = Select("xid")
@@ -89,11 +108,27 @@ Schema { implicit ctx =>
 }
 ```
 
-## Indices
+## Collections
+- Arbitrary indices
+- Loop over keys (with prefetching)
+- One-to-Many, Many-to-Many Relationships
+ 
 ```scala
 Schema { implicit ctx =>
   val x = Select("xid")
   x.foo(3) = y
   x.bar("hello") = "Goodbye"
+
+  Foreach (ctx.key, x.bar) {
+    x.bar(ctx.key) = "Changed"
+  }
 }
 ```
+
+# Result Sets
+- Serialize objects to json
+
+Schema { implicit ctx =>
+  val x = Select("xid")
+  Json(x)
+}
