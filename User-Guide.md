@@ -40,21 +40,6 @@ Schema { implicit ctx =>
 - Uses Scala's rules for [operator precedence](http://stackoverflow.com/questions/2922347/operator-precedence-in-scala)
 - All arithmetic is floating point
 
-## Rollback vs. Abort
-```scala
-Schema { implicit ctx =>
-  val x = Select("xid")
-
-  If (x.foo > 3) {
-    Rollback(x.foo)
-  } Else {
-    Abort
-  }
-}
-```
-- Rollback converts the transaction into a *read-only* transaction.
-- Abort cancels the execution of the transaction.
-
 ## Control Flow
 ```scala
 Schema { implicit ctx =>
@@ -137,6 +122,20 @@ Schema { implicit ctx =>
 - Collections of objects.
 - Dictionaries with arbitrary indices.
 - One-to-Many, Many-to-Many relationships.
+
+## Rollback and Abort
+```scala
+Schema { implicit ctx =>
+  val x = Select("xid")
+  If (x.foo > 3) {
+    Rollback(x.foo)
+  } Else {
+    Abort
+  }
+}
+```
+- Rollback converts the transaction into a *read-only* transaction.
+- Abort cancels the execution of the transaction.
 
 ## Automatic Retries
 ```scala
