@@ -108,7 +108,7 @@ Schema { implicit ctx =>
 }
 ```
 
-## Collections
+## Indicies
 - Arbitrary indices
 - Loop over keys (with prefetching)
 - One-to-Many, Many-to-Many Relationships
