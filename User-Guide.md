@@ -141,7 +141,7 @@ Schema { implicit ctx =>
 ```scala
 implicit val system = ActorSystem("NameOfSystem")
 
-Schema(Backoff.exponential(250 milliseconds, 1 second)) { implicit ctx =>
+Schema(Backoff.exponential(250 millis, 1 second)) { implicit ctx =>
   val x = Select("xid")
   x.name = "Ashwin"
 }
