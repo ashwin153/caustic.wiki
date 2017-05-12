@@ -2,43 +2,34 @@
 ```scala
 import com.schema.runtime._
 import com.schema.runtime.syntax._
-```
+import scala.concurrent.ExecutionContext.Implicits.global
 
-The first import for is the runtime itself, and the second is for convenient syntactic sugar.
-
-```scala
 implicit val db = local.SynchronizedDatabase.empty
 ```
-The syntax package relies on a ```Database``` implementation being implicitly available. Schema currently provides the in-memory ```LockFreeDatabase``` and ```SynchronizedDatabase```.
-
-```scala
-import scala.concurrent.ExecutionContext.Implicits.global
-implicit val system = ActorSystem("NameOfSystem")
-```
-
-Finally, the library requires an implicitly available ```ExecutionContext``` and optionally requires an implicit Akka ```ActorSystem``` to be implicitly available in order to perform automatic retries with backoff for failed transactions.
 
 # Getting Started
-I'm of the opinion that the best way to learn something is to use it. A more detailed explanation of the various library functions can be found in the [Appendix](/Appendix).
-
 ```scala
 Schema { implicit ctx =>
-  val x = Select("id")
+  val x = Select("xid")
+  val y = Select("yid")
+
   x.foo = 4
+  x.bar = y
+  x.baz("hello") = "world!"
+
+  Delete(x.bar)
+  Return(Json(x))
 }
 ```
-
-The library generates a transactions on the implicit ```Context``` parameter, and executes it on the underlying database through a call to the ```Schema``` subroutine. In this example, we select the object in the database with key "id" and set the ```foo``` field to the value ```4```. Like Scala, the last statement that is executed in a transaction is returned as output.
-
-## Rollback vs. Abort
-- Rolls the transaction back, and does not perform writes but performs reads.
-- Guaranteed to still be transactionally consistent.
-- Abort rolls the transaction back, and does not perform writes or reads.
+- Generates a transaction on the ```implicit ctx``` parameter, and executes the transaction on the underlying database by calling the ```Schema``` subroutine.
+- Transactions return the result of the last executed statement.
+- Language is dynamically-typed.
+- Objects are stored separately from their fields.
+- Fields may be a value, a reference, or an index.
+- When an object is deleted, all of its fields are automatically deleted.
+- Objects and their various fields may be serialized to Json.
 
 ## Operations
-- Uses Scala's rules for operator precedence
-- All arithmetic is floating point
-
 ```scala
 Schema { implicit ctx =>
   val x = Select("id")
@@ -46,11 +37,25 @@ Schema { implicit ctx =>
   x.baz = x.baz.substring(0, 4) ++ ", World!"
 }
 ```
+- Uses Scala's rules for [operator precedence](http://stackoverflow.com/questions/2922347/operator-precedence-in-scala)
+- All arithmetic is floating point
+
+## Rollback vs. Abort
+```scala
+Schema { implicit ctx =>
+  val x = Select("xid")
+
+  If (x.foo > 3) {
+    Rollback(x.foo)
+  } Else {
+    Abort
+  }
+}
+```
+- Rollback converts the transaction into a *read-only* transaction.
+- Abort cancels the execution of the transaction.
 
 ## Control Flow
-- Else clause is optional
-- Structurally typed
-
 ```scala
 Schema { implicit ctx =>
   val x = Select("xid")
@@ -65,54 +70,59 @@ Schema { implicit ctx =>
   }
 } 
 ```
+- ```Else``` clause is optional.
+- Structurally typed.
+
+## Local Variables
+```scala
+Schema { implicit ctx =>
+  ctx.x = 1
+  ctx.x = ctx.x * 3
+  Return(ctx.x)
+}
+```
+- Mutable, local variables. 
+- Variables are initialized to the empty string by default.
+- Library prefixes all its variables with "$".
 
 ## Loops
-- The ```Foreach``` loop automatically prefetches all keys that are read/written in the body of the loop before calling the loop. Prefer the ```Foreach``` loop because it reduces the number of reads on the database.
-
 ```scala
 Schema { implicit ctx =>
   val x = Select("id")
+
   While (x.bar < 0) {
     x.bar = x.bar + 1
   }
-}
-```
 
-## Local Variables
-- Mutable state
-- Local to transaction
-- Schema runtime variables are prefixed with "$", do not use!
-
-```scala
-Schema { implicit ctx =>
-  val x = Select("xid")
-  ctx.fac = 1
-
+  // Bad: Does not automatically prefetch keys.
   For (ctx.i, 2, 10) {
-    ctx.fac = ctx.fac * ctx.i
+    x.foo(ctx.i) = "Hello"
+  }
+
+  // Good: Automatically prefetches all keys.
+  Foreach (ctx.key, x.foo) {
+    x.foo(ctx.key) = "Hello"
   }
 }
 ```
+- Prefer ```Foreach``` when iterating over collections, because it automatically prefetches keys.
+- Automatically detects trivial infinite ```While``` loops before loop execution.
 
 ## References
-- One-to-One, Many-to-One Relationships
-
 ```scala
 Schema { implicit ctx =>
   val x = Select("xid")
   val y = Select("yid")
 
-  // Update the foo reference of x to y, and set the bar field of y to "Hello".
   x.foo = y
   x.foo.bar = "Hello"
 }
 ```
+- One-to-One, Many-to-One relationships
+- All references are weak references.
+- If ```y``` is deleted, ```x.foo``` will still point to the old key of ```y```.
 
 ## Indicies
-- Arbitrary indices
-- Loop over keys (with prefetching)
-- One-to-Many, Many-to-Many Relationships
- 
 ```scala
 Schema { implicit ctx =>
   val x = Select("xid")
@@ -124,11 +134,17 @@ Schema { implicit ctx =>
   }
 }
 ```
+- Collections of objects.
+- Dictionaries with arbitrary indices.
+- One-to-Many, Many-to-Many relationships.
 
-# Result Sets
-- Serialize objects to json
+## Automatic Retries
+```scala
+implicit val system = ActorSystem("NameOfSystem")
 
-Schema { implicit ctx =>
+Schema(Backoff.exponential(250 milliseconds, 1 second)) { implicit ctx =>
   val x = Select("xid")
-  Json(x)
+  x.name = "Ashwin"
 }
+```
+- Automatic retries with backoff using [Akka](http://doc.akka.io/docs/akka/current/scala/scheduler.html#Some_examples).
