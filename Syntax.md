@@ -62,14 +62,14 @@
 ## String Operations
 | Operation                | Description                                                                    |
 |:-------------------------|:-------------------------------------------------------------------------------|
-| ```x ++ y```             | Equivalent to ```concat(x, y)```                                               |
-| ```exists(x)```          | Equivalent to ```not(equal(read(x), ""))```                                    |
-| ```x.charAt(y)```        | Equivalent to ```slice(x, y, y + 1)```                                         |
-| ```x.contains(y)```      | Equivalent to ```matches(x,  ".*y.*")```                                       |
-| ```x.substring(l)```     | Equivalent to ```slice(x, l, length(x))```                                     |
-| ```x.substring(l, h)```  | Equivalent to ```slice(x, l, h)```                                             |
-| ```x.startsWith(y)```    | Equivalent to ```equal(x.substring(0, length(y)), y)```                        |
-| ```x.endsWith(y)```      | Equivalent to ```equal(x.substring(length(x) - length(y)), y)```               |
+| ```x ++ y```             | Equivalent to ```concat(x, y)```.                                              |
+| ```exists(x)```          | Equivalent to ```not(equal(read(x), ""))```.                                   |
+| ```x.charAt(y)```        | Equivalent to ```slice(x, y, y + 1)```.                                        |
+| ```x.contains(y)```      | Equivalent to ```matches(x,  ".*y.*")```.                                      |
+| ```x.substring(l)```     | Equivalent to ```slice(x, l, length(x))```.                                    |
+| ```x.substring(l, h)```  | Equivalent to ```slice(x, l, h)```.                                            |
+| ```x.startsWith(y)```    | Equivalent to ```equal(x.substring(0, length(y)), y)```.                       |
+| ```x.endsWith(y)```      | Equivalent to ```equal(x.substring(length(x) - length(y)), y)```.              |
 
 ## Constants
 | Operation                | Description                                                                    |
