@@ -61,9 +61,9 @@ Schema { implicit ctx =>
 ## Local Variables
 ```scala
 Schema { implicit ctx =>
-  ctx.x = 1
-  ctx.x = ctx.x * 3
-  Return(ctx.x)
+  ctx.count = 1
+  ctx.count = ctx.count * 3
+  Return(ctx.count)
 }
 ```
 - Mutable, local variables. 
