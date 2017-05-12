@@ -68,9 +68,6 @@
 | ```x.startsWith(y)```    | Equivalent to ```equal(x.substring(0, length(y)), y)```                        |
 | ```x.endsWith(y)```      | Equivalent to ```equal(x.substring(length(x) - length(y)), y)```               |
 
-# Syntax
-Because manually constructing ```Transactions``` from the various primitive ```Operations``` is tedious and cumbersome, the library provides a more convenient [dynamically-typed](https://en.wikipedia.org/wiki/Dynamic_programming_language), and Turing complete language for generating and executing ```Transactions```.
-
 # Dynamic Typing
 When a ```Select``` is performed on a key, the library initially returns a dynamically-typed ```Object```. Objects are composed of fields which may be values, references or indices, depending on the way in which the field is used. The following table highlights how different operations change the library's interpretation of a field for objects ```x``` and ```y```.
 
