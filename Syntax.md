@@ -84,6 +84,14 @@
 | ```Two```                | Equivalent to ```literal(2.0)```.                                              |
 | ```Empty```              | Equivalent to ```literal("")```.                                               |
 
+## Conversions
+| Operation                | Description                                                                    |
+|:-------------------------|:-------------------------------------------------------------------------------|
+| ```"Hello"```            | Equivalent to ```literal("Hello")```.                                          |
+| ```1```                  | Equivalent to ```literal(1.0)```.                                              |
+| ```2.5```                | Equivalent to ```literal(2.5)```.                                              |
+| ```true```               | Equivalent to ```literal(true)```.                                             |
+
 # Dynamic Typing
 When a ```Select``` is performed on a key, the library initially returns a dynamically-typed ```Object```. Objects are composed of fields which may be values, references or indices, depending on the way in which the field is used. The following table highlights how different operations change the library's interpretation of a field for objects ```x``` and ```y```.
 
