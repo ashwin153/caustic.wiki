@@ -48,7 +48,7 @@ Schema { implicit ctx =>
   }
 
   If (x.foo === "Hello") {
-    x.foo = x.foo ++ ", World!
+    x.foo = x.foo ++ ", World!"
   } Else {
     x.foo = x.foo.substring(0, 2)
   }
