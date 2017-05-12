@@ -17,44 +17,49 @@
 ## Numeric Operations
 | Operation                | Description                                                                    |
 |:-------------------------|:-------------------------------------------------------------------------------|
-| ```x + y```              | Equivalent to ```add(x, y)```                                                  |
-| ```x - y```              | Equivalent to ```sub(x, y)```                                                  |
-| ```x * y```              | Equivalent to ```mul(x, y)```                                                  |
-| ```x / y```              | Equivalent to ```div(x, y)```                                                  |
-| ```x % y```              | Equivalent to ```mod(x, y)```                                                  |
-| ```-x```                 | Equivalent to ```sub(0, x)```                                                  |
-| ```E```                  | Equivalent to ```literal(2.7182818284590452354)```                             |
-| ```Pi```                 | Equivalent to ```literal(3.14159265358979323846)```                            |
-| ```abs(x)```             | Equivalent to ```branch(less(x, 0), sub(0, x), x)```                           |
-| ```tan(x)```             | Equivalent to ```div(sin(x), cos(x))```                                        |
-| ```cot(x)```             | Equivalent to ```div(cos(x), sin(x))```                                        |
-| ```sec(x)```             | Equivalent to ```div(1, cos(x))```                                             |
-| ```csc(x)```             | Equivalent to ```div(1, sin(x))```                                             |
-| ```exp(x)```             | Equivalent to ```pow(E, x)```                                                  |
-| ```ceil(x)```            | Equivalent to ```add(floor(x), 1)```                                           |
-| ```sqrt(x)```            | Equivalent to ```pow(x, 0.5)```                                                |
-| ```sinh(x)```            | Equivalent to ```div(sub(exp(x), exp(sub(0, x))), 2)```                        |
-| ```cosh(x)```            | Equivalent to ```div(add(exp(x), exp(sub(0, x))), 2)```                        |
-| ```tanh(x)```            | Equivalent to ```div(sinh(x), cosh(x))```                                      |
-| ```coth(x)```            | Equivalent to ```div(cosh(x), sinh(x))```                                      |
-| ```sech(x)```            | Equivalent to ```div(1, cosh(x))```                                            |
-| ```csch(x)```            | Equivalent to ```div(1, sinh(x))```                                            |
-| ```round(x)```           | Equivalent to ```floor(x) + branch(x - floor(x) < 0.5), 0, 1)```               |
+| ```x + y```              | Equivalent to ```add(x, y)```.                                                 |
+| ```x - y```              | Equivalent to ```sub(x, y)```.                                                 |
+| ```x * y```              | Equivalent to ```mul(x, y)```.                                                 |
+| ```x / y```              | Equivalent to ```div(x, y)```.                                                 |
+| ```x % y```              | Equivalent to ```mod(x, y)```.                                                 |
+| ```-x```                 | Equivalent to ```sub(0, x)```.                                                 |
+| ```E```                  | Equivalent to ```literal(2.7182818284590452354)```.                            |
+| ```Pi```                 | Equivalent to ```literal(3.14159265358979323846)```.                           |
+| ```abs(x)```             | Equivalent to ```branch(less(x, 0), sub(0, x), x)```.                          |
+| ```pow(x, y)```          | Equivalent to ```pow(x, y)```.                                                 |
+| ```log(x)```             | Equivalent to ```log(x)```.                                                    |
+| ```sin(x)```             | Equivalent to ```sin(x)```.                                                    |
+| ```cos(x)```             | Equivalent to ```cos(x)```.                                                    |
+| ```tan(x)```             | Equivalent to ```div(sin(x), cos(x))```.                                       |
+| ```cot(x)```             | Equivalent to ```div(cos(x), sin(x))```.                                       |
+| ```sec(x)```             | Equivalent to ```div(1, cos(x))```.                                            |
+| ```csc(x)```             | Equivalent to ```div(1, sin(x))```.                                            |
+| ```exp(x)```             | Equivalent to ```pow(E, x)```.                                                 |
+| ```floor(x)```           | Equivalent to ```floor(x)```.                                                  |
+| ```ceil(x)```            | Equivalent to ```add(floor(x), 1)```.                                          |
+| ```sqrt(x)```            | Equivalent to ```pow(x, 0.5)```.                                               |
+| ```sinh(x)```            | Equivalent to ```div(sub(exp(x), exp(sub(0, x))), 2)```.                       |
+| ```cosh(x)```            | Equivalent to ```div(add(exp(x), exp(sub(0, x))), 2)```.                       |
+| ```tanh(x)```            | Equivalent to ```div(sinh(x), cosh(x))```.                                     |
+| ```coth(x)```            | Equivalent to ```div(cosh(x), sinh(x))```.                                     |
+| ```sech(x)```            | Equivalent to ```div(1, cosh(x))```.                                           |
+| ```csch(x)```            | Equivalent to ```div(1, sinh(x))```.                                           |
+| ```round(x)```           | Equivalent to ```floor(x) + branch(x - floor(x) < 0.5), 0, 1)```.              |
 
 ## Logical Operations
 | Operation                | Description                                                                    |
 |:-------------------------|:-------------------------------------------------------------------------------|
-| ```x < y```              | Equivalent to ```less(x, y)```                                                 |
-| ```x > y```              | Equivalent to ```not(or(equal(x, y), less(x, y)))```                           |          
-| ```x === y```            | Equivalent to ```equal(x, y)```                                                |
+| ```x < y```              | Equivalent to ```less(x, y)```.                                                |
+| ```x > y```              | Equivalent to ```not(or(equal(x, y), less(x, y)))```.                          |          
+| ```x === y```            | Equivalent to ```equal(x, y)```.                                               |
 | ```x <> y```             | Equivalent to ```not(equal(x, y))```.                                          |
-| ```x <= y```             | Equivalent to ```or(equal(x, y), less(x, y))```                                |
-| ```x >= y```             | Equivalent to ```not(less(x, y))```                                            |
-| ```x max y```            | Equivalent to ```branch(less(x, y), y, x)```                                   |
-| ```x min y```            | Equivalent to ```branch(less(x, y), x, y)```                                   |
-| ```x && y```             | Equivalent to ```and(x, y)```                                                  |
-| ```x \|\| y```           | Equivalent to ```or(x, y)```                                                   |
-| ```!x```                 | Equivalent to ```not(x)```                                                     |
+| ```x <= y```             | Equivalent to ```or(equal(x, y), less(x, y))```.                               |
+| ```x >= y```             | Equivalent to ```not(less(x, y))```.                                           |
+| ```x max y```            | Equivalent to ```branch(less(x, y), y, x)```.                                  |
+| ```x min y```            | Equivalent to ```branch(less(x, y), x, y)```.                                  |
+| ```x && y```             | Equivalent to ```and(x, y)```.                                                 |
+| ```x \|\| y```           | Equivalent to ```or(x, y)```.                                                  |
+| ```!x```                 | Equivalent to ```not(x)```.                                                    |
 
 ## String Operations
 | Operation                | Description                                                                    |
