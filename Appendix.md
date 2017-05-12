@@ -46,8 +46,8 @@
 |:-------------------------|:-------------------------------------------------------------------------------|
 | ```x < y```              | Equivalent to ```less(x, y)```                                                 |
 | ```x > y```              | Equivalent to ```not(or(equal(x, y), less(x, y)))```                           |          
-| ```x == y```             | Equivalent to ```equal(x, y)```                                                |
-| ```x != y```             | Equivalent to ```not(equal(x, y))```.                                          |
+| ```x === y```            | Equivalent to ```equal(x, y)```                                                |
+| ```x <> y```             | Equivalent to ```not(equal(x, y))```.                                          |
 | ```x <= y```             | Equivalent to ```or(equal(x, y), less(x, y))```                                |
 | ```x >= y```             | Equivalent to ```not(less(x, y))```                                            |
 | ```x max y```            | Equivalent to ```branch(less(x, y), y, x)```                                   |
