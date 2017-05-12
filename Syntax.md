@@ -23,8 +23,6 @@
 | ```x / y```              | Equivalent to ```div(x, y)```.                                                 |
 | ```x % y```              | Equivalent to ```mod(x, y)```.                                                 |
 | ```-x```                 | Equivalent to ```sub(0, x)```.                                                 |
-| ```E```                  | Equivalent to ```literal(2.7182818284590452354)```.                            |
-| ```Pi```                 | Equivalent to ```literal(3.14159265358979323846)```.                           |
 | ```abs(x)```             | Equivalent to ```branch(less(x, 0), sub(0, x), x)```.                          |
 | ```pow(x, y)```          | Equivalent to ```pow(x, y)```.                                                 |
 | ```log(x)```             | Equivalent to ```log(x)```.                                                    |
@@ -72,6 +70,19 @@
 | ```x.substring(l, h)```  | Equivalent to ```slice(x, l, h)```                                             |
 | ```x.startsWith(y)```    | Equivalent to ```equal(x.substring(0, length(y)), y)```                        |
 | ```x.endsWith(y)```      | Equivalent to ```equal(x.substring(length(x) - length(y)), y)```               |
+
+## Constants
+| Operation                | Description                                                                    |
+|:-------------------------|:-------------------------------------------------------------------------------|
+| ```E```                  | Equivalent to ```literal(2.7182818284590452354)```.                            |
+| ```Pi```                 | Equivalent to ```literal(3.14159265358979323846)```.                           |
+| ```True```               | Equivalent to ```literal(true)```.                                             |
+| ```False```              | Equivalent to ```literal(false)```.                                            |
+| ```Zero```               | Equivalent to ```literal(0.0)```.                                              |
+| ```Half```               | Equivalent to ```literal(0.5)```.                                              |
+| ```One```                | Equivalent to ```literal(1.0)```.                                              |
+| ```Two```                | Equivalent to ```literal(2.0)```.                                              |
+| ```Empty```              | Equivalent to ```literal("")```.                                               |
 
 # Dynamic Typing
 When a ```Select``` is performed on a key, the library initially returns a dynamically-typed ```Object```. Objects are composed of fields which may be values, references or indices, depending on the way in which the field is used. The following table highlights how different operations change the library's interpretation of a field for objects ```x``` and ```y```.
