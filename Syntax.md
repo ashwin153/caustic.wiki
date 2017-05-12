@@ -94,4 +94,4 @@ When a ```Select``` is performed on a key, the library initially returns a dynam
 | ```x.foo(3)```      | Returns the third item in index ```foo``` of ```x```.                                 |
 | ```x.foo = "baz"``` | Updates the ```foo``` field of ```x``` to "baz".                                      |
 | ```x.foo = y```     | Updates the ```foo``` reference of ```x``` to point to ```y```.                       |
-| ```x.foo("a") = y```| Updates the "a" item in index ```foo``` of ```x``` to point to ```y```.               |
+| ```x.foo("a") = y```| Updates the ```"a"``` item in index ```foo``` of ```x``` to point to ```y```.         |
