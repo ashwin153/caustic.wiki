@@ -1,7 +1,7 @@
 # Setup
 ```scala
-import com.schema.runtime._
-import com.schema.runtime.syntax._
+import schema.runtime._
+import schema.runtime.syntax._
 import scala.concurrent.ExecutionContext.Implicits.global
 
 implicit val db = local.SynchronizedDatabase.empty
