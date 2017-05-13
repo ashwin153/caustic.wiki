@@ -6,6 +6,7 @@ Benchmarks were performed using Scalameter on my MacBook Pro with:
 ## Transaction Size (5/13/17)
 - Time it takes to sequentially run the specified number of ```read``` queries.
 - The runtime has to ```cons``` each ```read``` query together, so it is actually evaluating ```2 * reads - 1``` operations in the specified amount of time.
+- Transaction is executed on a local, ```SynchronizedDatabase```.
 
 | Reads | Total | Running Time (ms) |
 |:-----:|:-----:|:-----------------:|
