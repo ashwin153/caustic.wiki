@@ -57,6 +57,7 @@ A conditional put operation *U* conflicts with *V* if either operation depends o
 
 ### Resources
 - [DynamoDB Transactions](https://github.com/awslabs/dynamodb-transactions/blob/master/DESIGN.md)
+- [RAMP Transactions](http://www.bailis.org/papers/ramp-sigmod2014.pdf)
 
 # Transactions
 A ```Transaction``` is an [abstract-syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) that is composed of ```Operations``` performed on ```Literals```. We may assume without loss of generality that every ```Literal``` is a character string, because all types may be encoded as a ```String```. Each ```Operation``` is eventually reducible to a ```Literal``` and takes ```Literals``` or other ```Operations``` as arguments  (e.x. add("4", sub("1", "3")) reduces to "2"). Every ```Transaction``` has a readset and a writeset which correspond to all the keys in the underlying ```Database``` that are accessed and modified by the ```Transaction```. At a high level, transactions may be optimistically executed on a database by (1) performing a ```get``` for the version and value for all keys in the transaction's readset and writeset, (2) evaluating the transaction's AST, and (3) performing a ```put`` on the changes made by a transaction conditioned on the versions of the keys in the transaction's readset and writeset not changing. This is known as [MVCC][15] and it guarantees [snapshot isolation](https://en.wikipedia.org/wiki/Snapshot_isolation)
