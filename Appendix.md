@@ -11,7 +11,6 @@
 | ```Foreach```  | Loops with prefetching over the specified collection of keys.    |
 | ```Return```   | Returns a value or list of values.                               |
 | ```Rollback``` | Converts the transaction into *read-only* mode.                  |
-| ```Abort```    | Cancels the execution of the transaction.                        |
 
 # Operations
 ## Numeric Operations
