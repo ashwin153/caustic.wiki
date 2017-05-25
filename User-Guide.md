@@ -139,10 +139,9 @@ Schema { implicit ctx =>
 
 ## Automatic Retries
 ```scala
-import Backoff._
 implicit val system = ActorSystem("NameOfSystem")
 
-Schema(exponential(4, 250 millis, 1 second)) { implicit ctx =>
+Schema(Backoff.exponential(4, 250 millis, 1 second)) { implicit ctx =>
   val x = Select("xid")
   x.name = "Ashwin"
 }
