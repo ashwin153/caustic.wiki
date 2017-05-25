@@ -123,19 +123,18 @@ Schema { implicit ctx =>
 - Dictionaries with arbitrary indices.
 - One-to-Many, Many-to-Many relationships.
 
-## Rollback and Abort
+## Rollback
 ```scala
 Schema { implicit ctx =>
   val x = Select("xid")
   If (x.foo > 3) {
     Rollback(x.foo)
   } Else {
-    Abort
+    x.foo += 1
   }
 }
 ```
 - Rollback converts the transaction into a *read-only* transaction.
-- Abort cancels the execution of the transaction.
 
 ## Automatic Retries
 ```scala
