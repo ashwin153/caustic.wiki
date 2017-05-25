@@ -19,7 +19,7 @@ Clearly, the [ACID](https://en.wikipedia.org/wiki/ACID) properties of transactio
 
 3. Performance Penalties: Most databases that support transactions do so at a significant cost. For example, Redis guarantees that [“All the commands in a transaction are serialized and executed sequential    ly. It can never happen that a request issued by another client is served in the middle of the execution of a Redis transaction. This guarantees that the commands are executed as a single isolated operatio    n.”](https://redis.io/topics/transactions) This means that transactions may only be performed one-at-a-time, and so transactional applications may be forced to sacrifice performance for transactional safet    y.
 
-## Introduction
+# Introduction
 ```Schema``` is a library for expressing and evaluating transactions that addresses (1) by providing a uniform transaction interface over *arbitrary* key-value stores, (2) by supporting complex control flow and computation within a transaction, and (3) by [optimistically](https://en.wikipedia.org/wiki/Optimistic_concurrency_control) executing transactions. As a motiviating example, let's write transactions in MySQL and ```Schema``` that both solve the concurrent increment problem described above.
 
 ```sql                                                                                               
