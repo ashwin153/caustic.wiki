@@ -1,10 +1,9 @@
-# Transaction Latency
-## Specifications
+# Specifications
 - MacBook Pro (Retina, 13-inch, Mid 2014)
 - 2.6 GHz Intel Core i5
 - 16 GB 1600 MHz DDR3
 
-## Benchmark
+# Transaction Latency
 | Read Operations | Mean Latency (ms) | Confidence Interval |
 |:---------------:|:-----------------:|:-------------------:|
 | 32              | 0.52              | (0.39, 0.66)        |
