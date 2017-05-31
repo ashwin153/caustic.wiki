@@ -14,4 +14,4 @@
 | 512             | 3.38              | (2.85, 3.90)        |
 | 1024            | 6.74              | (5.52, 7.96)        |
 
-We may model the number of attempts required to execute a transaction as a negative binomial distribution in which the probability of success *p* is the *contention probability*. Therefore, the average transaction latency under contention is ```l(s, c) = (6.265E-3 * s + 0.273) * (1 + c / (1 - c))```. Clearly, the average transaction latency grows exponentially with contention and linearly with transaction size.
+Clearly, the average transaction latency scales linearly with the number of operations. We may model the number of attempts required to execute a transaction as a negative binomial distribution in which the probability of success *p* is the *contention probability*. Therefore, the average transaction latency under contention is approximately ```l(s, c) = (6.265E-3 * s + 0.273) * (1 + c / (1 - c))```. Clearly, the average transaction latency grows exponentially under contention.
