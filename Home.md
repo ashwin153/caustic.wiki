@@ -5,10 +5,10 @@ Schema is a DSL for expressing and optimistically executing database transaction
 [Benchmarks](https://github.com/ashwin153/schema/wiki/Benchmarks): How it performs
 - [Appendix](https://github.com/ashwin153/schema/wiki/Appendix): All library features
 
-## Build
+# Build
 Artifacts are published to the [Sonatype OSS Repository Hosting Service](https://oss.sonatype.org/index.html#nexus-search;quick~com.madavan) and synced to [Maven Central](https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.madavan%22).
 
-### Pants
+## Pants
 ```python
 jar_library(name='schema', jars=[
     jar(org='com.madavan', name='schema-runtime_2.12', rev='1.0.3'),
@@ -17,7 +17,7 @@ jar_library(name='schema', jars=[
 ])
 ```
 
-### SBT
+## SBT
 ```scala
 scalaVersion := "2.12.1"
 
@@ -33,7 +33,7 @@ libraryDependencies ++= Seq(
 )
 ```
 
-### Maven
+## Maven
 ```xml
 <dependency>
   <groupId>com.madavan</groupId>
@@ -54,7 +54,7 @@ libraryDependencies ++= Seq(
 </dependency>
 ```
 
-## Release
+# Release
 - Setup GPG: http://macgpg.sourceforge.net/docs/howto-build-gpg-osx.txt.asc
   - Pants configuration isn't compatible with GPG 2.1.
   - Be sure to run ```gpg --keyserver hkp://pgp.mit.edu --send-keys <KEY_ID>```.
