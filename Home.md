@@ -11,3 +11,4 @@ Schema is a DSL for expressing and optimistically executing database transaction
 [3]: https://github.com/ashwin153/schema/wiki/Implementation
 [4]: https://github.com/ashwin153/schema/wiki/Benchmarks
 [5]: https://github.com/ashwin153/schema/wiki/Appendix
+[6]: https://github.com/ashwin153/schema/wiki/Release
