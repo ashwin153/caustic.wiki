@@ -34,6 +34,7 @@ read -s SONATYPE_PASSWORD
 # Setup Pants PGP Configuration
 mkdir -p ~/.config/pants/release/jvm
 cat >> ~/.config/pants/release/jvm/pgp.properties << EOL
+pgp.secring=~/.gnupg/secring.gpg
 pgp.keyid=$KEY_ID
 pgp.password=$KEY_PASSWORD
 EOL
