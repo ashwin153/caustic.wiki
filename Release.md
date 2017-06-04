@@ -1,6 +1,4 @@
-
-# Release
-## Setup
+# Setup
 ```bash
 #!/bin/bash
 # Setup GPG
@@ -43,9 +41,10 @@ machine oss.sonatype.org
 EOL
 ```
 
-## Publish
+# Publish
 - Artifact publishing is currently incompatible with GPG 2.1.
 - Publish Build Artifacts: ```./pants publish.jar --publish-jar-no-dryrun ::```
   - Pants automatically increments the patch version each release. To change the major or minor versions use ```--publish-jar-override=$GROUP_ID#$ARTIFACT_ID=$VERSION```
-- [Promote to Maven Central][6]
+- [Promote to Maven Central][1]
 
+[1]: http://www.pantsbuild.org/release_jvm.html#promoting-to-maven-central
