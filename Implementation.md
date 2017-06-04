@@ -1,5 +1,5 @@
 # Databases
-Schema implements transactions on top of any key-value store that implements the ```Database``` trait described below. Schema assumes, without loss of generality, that the underlying database maps keys of type ```String``` to tuples containing a ```Long``` version number (which it uses to implement [MVCC][15]) and a ```String``` value.
+Schema implements transactions on top of any key-value store that implements the ```Database``` trait described below. Schema assumes, without loss of generality, that the underlying database maps keys of type ```String``` to tuples containing a ```Long``` revision number (which it uses to implement [MVCC][15]) and a ```String``` value.
 
 ```scala
 /**
