@@ -4,6 +4,7 @@ Schema is a DSL for expressing and optimistically executing database transaction
 - [Implementation][3]: How it works
 - [Benchmarks][4]: How it performs
 - [Appendix][5]: All library features
+- [Release][6]: How to release artifacts
 
 [1]: http://www.pantsbuild.org/
 [2]: https://github.com/ashwin153/schema/wiki/User-Guide
