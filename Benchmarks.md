@@ -3,6 +3,11 @@
 - 2.6 GHz Intel Core i5
 - 16 GB 1600 MHz DDR3
 
+# Database Latency
+- How does ```get``` performance degrade with the number of keys read?
+- How does ```put``` performance degrade with the number of keys depended and changed?
+- How does ```get``` and ```put``` performance degrade under contention?
+
 # Transaction Latency
 | Read Operations | Mean Latency (ms) | Confidence Interval |
 |:---------------:|:-----------------:|:-------------------:|
@@ -13,4 +18,11 @@
 | 512             | 3.38              | (2.85, 3.90)        |
 | 1024            | 6.74              | (5.52, 7.96)        |
 
-Clearly, the mean latency scales linearly with the number of operations. We may model the number of attempts required to execute a transaction as a negative binomial distribution in which the probability of success *p* is the *contention probability*. Therefore, the mean latency under contention is approximately ```l(s, c) = (6.265E-3 * s + 0.273) * (1 + c / (1 - c))```. Clearly, the mean latency grows exponentially under contention. The contention probability is determined by a number of factors including: the number of keys that are read and written, the number of database reads, the latency of database reads, and the conditional put overhead.
+Clearly, the mean latency scales linearly with the number of reads operations. The trendline is ```l(n) = 6.265E-3 * n + 0.273``` with ```R^2 = 0.999```. Raw numbers are unimportant, however the asymptotic trend is. Databases themselves will degrade linearly or worse as the number of keys read increases. **Therefore, the transaction execution logic adds a constant time overhead to database performance.**
+
+## Effect of Contention
+What happens to performance under contention? We may model the number of retries required to execute a transaction as a [negative binomial distribution][1] in which the probability of success *p* is the *contention probability*. The contention probability is determined by a number of factors including: the number of keys that are read and written, the number of database reads and writes, and the latency of database reads and write.
+
+Therefore, ```A ~ 1 + NB(p, 1)``` is the distribution of attempts. We may use known results about the https://en.wikipedia.org/wiki/Negative_binomial_distribution, to make predictions about the mean and variance of transaction execution latency under contention.
+
+1: https://en.wikipedia.org/wiki/Negative_binomial_distribution
