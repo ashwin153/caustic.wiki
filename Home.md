@@ -42,7 +42,7 @@ chmod 600 ~/.config/pants/release/jvm/pgp.properties
 
 # Setup Sonatype Nexus
 gpg --keyserver hkp://pgp.mit.edu --send-keys $KEY_ID
-cat >> ~/.netrc <<EOL
+cat >> ~/.netrc << EOL
 machine oss.sonatype.org
   login $SONATYPE_USERNAME
   password $SONATYPE_PASSWORD
