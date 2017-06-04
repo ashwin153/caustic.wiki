@@ -63,13 +63,13 @@ libraryDependencies ++= Seq(
   - Pants automatically increments the patch version each release. To change the major or minor versions use ```--publish-jar-override=<GROUP_ID>#<ARTIFACT_ID>=<VERSION>```
 - [Promote to Maven Central][10]
 
-[1]:  http://www.pantsbuild.org/
-[2]:  https://github.com/ashwin153/schema/wiki/User-Guide
-[3]:  https://github.com/ashwin153/schema/wiki/Implementation
-[4]:  https://github.com/ashwin153/schema/wiki/Benchmarks
-[5]:  https://github.com/ashwin153/schema/wiki/Appendix
-[6]:  https://oss.sonatype.org/index.html#nexus-search;quick~com.madavan
-[7]:  https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.madavan%22
-[8]:  http://macgpg.sourceforge.net/docs/howto-build-gpg-osx.txt.asc
-[9]:  http://www.pantsbuild.org/release_jvm.html#pgp-credentials
+[1]: http://www.pantsbuild.org/
+[2]: https://github.com/ashwin153/schema/wiki/User-Guide
+[3]: https://github.com/ashwin153/schema/wiki/Implementation
+[4]: https://github.com/ashwin153/schema/wiki/Benchmarks
+[5]: https://github.com/ashwin153/schema/wiki/Appendix
+[6]: https://oss.sonatype.org/index.html#nexus-search;quick~com.madavan
+[7]: https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.madavan%22
+[8]: http://macgpg.sourceforge.net/docs/howto-build-gpg-osx.txt.asc
+[9]: http://www.pantsbuild.org/release_jvm.html#pgp-credentials
 [10]: http://www.pantsbuild.org/release_jvm.html#promoting-to-maven-central
