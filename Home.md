@@ -6,10 +6,10 @@ Schema is a DSL for expressing and optimistically executing database transaction
 - [Appendix][5]: All library features
 
 # Release
-- [Setup GPG][6]
-  - Pants configuration isn't compatible with GPG 2.1.
+- **Before:** [Setup GPG][6]
+  - Pants configuration isn't compatible with GPG 2.1, currently using 1.4.5 locally.
   - Be sure to run ```gpg --keyserver hkp://pgp.mit.edu --send-keys <KEY_ID>```.
-- [Setup PGP Pants Config][7]
+- **Before:** [Setup PGP Pants Config][7]
 - Publish Build Artifacts: ```./pants publish.jar --publish-jar-no-dryrun ::```
   - Pants automatically increments the patch version each release. To change the major or minor versions use ```--publish-jar-override=<GROUP_ID>#<ARTIFACT_ID>=<VERSION>```
 - [Promote to Maven Central][8]
