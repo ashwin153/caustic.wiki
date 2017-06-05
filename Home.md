@@ -17,4 +17,4 @@ Schema is a DSL for expressing and optimistically executing database transaction
 [5]: https://github.com/ashwin153/schema/wiki/Appendix
 [6]: https://github.com/ashwin153/schema/wiki/Schema-vs.-SQL
 [7]: https://github.com/ashwin153/schema/wiki/Release
-[8]: https://madavan.com
+[8]: https://madavan.me
