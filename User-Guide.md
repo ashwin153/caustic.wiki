@@ -29,6 +29,10 @@ Schema { implicit ctx =>
 - When an object is deleted, all of its fields are automatically deleted.
 - Objects and their various fields may be serialized to Json.
 
+## Naming Conventions
+- Fields and local variable names should not begin with ```$```, because these identifiers are reserved for library use.
+- Fields and local variable names should not be operators (ex. ```+```, ```+=```, ```%```, etc.) or library methods (ex. ```exists```).
+
 ## Operations
 ```scala
 Schema { implicit ctx =>
