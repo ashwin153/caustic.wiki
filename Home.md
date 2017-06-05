@@ -7,6 +7,9 @@ Schema is a DSL for expressing and optimistically executing database transaction
 - [Schema vs. SQL][6]: How it differs from SQL
 - [Release][7]: How to release artifacts
 
+# Contributors
+- [Ashwin Madavan][8]: <ashwin.madavan@gmail.com>
+
 [1]: http://www.pantsbuild.org/
 [2]: https://github.com/ashwin153/schema/wiki/User-Guide
 [3]: https://github.com/ashwin153/schema/wiki/Implementation
@@ -14,3 +17,4 @@ Schema is a DSL for expressing and optimistically executing database transaction
 [5]: https://github.com/ashwin153/schema/wiki/Appendix
 [6]: https://github.com/ashwin153/schema/wiki/Schema-vs.-SQL
 [7]: https://github.com/ashwin153/schema/wiki/Release
+[8]: https://madavan.com
