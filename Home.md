@@ -1,5 +1,6 @@
 Schema is a DSL for expressing and optimistically executing database transactions. Schema is written in Scala using Twitter's [pants build system][1].
 
+# Contents
 - [User Guide][2]: How to use
 - [Implementation][3]: How it works
 - [Benchmarks][4]: How it performs
