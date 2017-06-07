@@ -2,9 +2,6 @@
 ```scala
 import schema.runtime._
 import schema.runtime.syntax._
-import scala.concurrent.ExecutionContext.Implicits.global
-
-implicit val db = local.SynchronizedDatabase.empty
 ```
 
 # Getting Started
