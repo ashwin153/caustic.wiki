@@ -119,6 +119,7 @@ Schema { implicit ctx =>
 - Collections of objects.
 - Dictionaries with arbitrary indices.
 - One-to-Many, Many-to-Many relationships.
+- Index iteration is **prefetched**.
 
 ## Rollback
 ```scala
