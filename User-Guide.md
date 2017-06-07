@@ -26,10 +26,6 @@ Schema { implicit ctx =>
 - When an object is deleted, all of its fields are automatically deleted.
 - Objects and their various fields may be serialized to Json.
 
-## Naming Conventions
-- Fields and local variable names should not begin with ```$```, because these identifiers are reserved for library use.
-- Fields and local variable names should not be operators (ex. ```+```, ```+=```, ```%```, etc.) or library methods (ex. ```exists```).
-
 ## Operations
 ```scala
 Schema { implicit ctx =>
@@ -139,11 +135,16 @@ Schema { implicit ctx =>
 
 ## Automatic Retries
 ```scala
-implicit val system = ActorSystem("NameOfSystem")
+import schema.runtime.Backoff._
 
-Schema(Backoff.exponential(4, 250 millis, 1 second)) { implicit ctx =>
-  val x = Select("xid")
-  x.name = "Ashwin"
+retry(Seq(100 millis, 250 millis)) {
+  ...
 }
 ```
-- Automatic retries with backoff using [Akka](http://doc.akka.io/docs/akka/current/scala/scheduler.html#Some_examples).
+- Automatic retries with backoff for transaction execution
+
+# Conventions
+- Fields and local variable names should not begin with ```$```, because these identifiers are reserved for library use.
+- Fields and local variable names should not be operators (ex. ```+```, ```+=```, ```%```, etc.) or library methods (ex. ```exists```).
+
+(http://doc.akka.io/docs/akka/current/scala/scheduler.html#Some_examples).
