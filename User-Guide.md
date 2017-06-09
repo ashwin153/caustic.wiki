@@ -17,7 +17,7 @@ db.execute { implicit ctx =>
   x.baz("hello") = "world!"
 
   Delete(x.bar)
-  Return(Json(x))
+  Return(Stitch(x))
 }
 ```
 - Generates a transaction on the ```implicit ctx``` parameter, and executes the transaction on the underlying database by calling the ```Schema``` subroutine.
