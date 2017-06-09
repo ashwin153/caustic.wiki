@@ -7,6 +7,7 @@
 - How does ```get``` performance degrade with the number of keys read?
 - How does ```put``` performance degrade with the number of keys depended and changed?
 - How does ```get``` and ```put``` performance degrade under contention?
+- How does ```get``` and ```put``` performance degrade with database size?
 
 # Transaction Latency
 - How does transaction execution degrade with transaction size?
