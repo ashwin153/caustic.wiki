@@ -2,11 +2,13 @@
 ```scala
 import schema.runtime._
 import schema.runtime.syntax._
+
+val db: Database = local.SynchronizedDatabase.empty
 ```
 
 # Getting Started
 ```scala
-Schema { implicit ctx =>
+db.execute { implicit ctx =>
   val x = Select("xid")
   val y = Select("yid")
 
@@ -28,7 +30,7 @@ Schema { implicit ctx =>
 
 ## Operations
 ```scala
-Schema { implicit ctx =>
+db.execute { implicit ctx =>
   val x = Select("id")
   x.foo = 4 + 3 * sin(x.bar)
   x.baz = x.baz.substring(0, 4) ++ ", World!"
@@ -39,7 +41,7 @@ Schema { implicit ctx =>
 
 ## Control Flow
 ```scala
-Schema { implicit ctx =>
+db.execute { implicit ctx =>
   val x = Select("xid")
   If (x.bar < 0) {
     x.bar = abs(x.bar)
@@ -57,7 +59,7 @@ Schema { implicit ctx =>
 
 ## Local Variables
 ```scala
-Schema { implicit ctx =>
+db.execute { implicit ctx =>
   ctx.count = 1
   ctx.count = ctx.count * 3
   Return(ctx.count)
@@ -69,7 +71,7 @@ Schema { implicit ctx =>
 
 ## Loops
 ```scala
-Schema { implicit ctx =>
+db.execute { implicit ctx =>
   val x = Select("id")
 
   While (x.bar < 0) {
@@ -92,7 +94,7 @@ Schema { implicit ctx =>
 
 ## References
 ```scala
-Schema { implicit ctx =>
+db.execute { implicit ctx =>
   val x = Select("xid")
   val y = Select("yid")
 
@@ -106,7 +108,7 @@ Schema { implicit ctx =>
 
 ## Indicies
 ```scala
-Schema { implicit ctx =>
+db.execute { implicit ctx =>
   val x = Select("xid")
   x.foo(3) = y
   x.bar("hello") = "Goodbye"
@@ -123,7 +125,7 @@ Schema { implicit ctx =>
 
 ## Rollback
 ```scala
-Schema { implicit ctx =>
+db.execute { implicit ctx =>
   val x = Select("xid")
   If (x.foo > 3) {
     Rollback(x.foo)
@@ -139,7 +141,9 @@ Schema { implicit ctx =>
 import schema.runtime.Backoff._
 
 retry(Seq(100 millis, 250 millis)) {
-  ...
+  db.execute { implicit ctx =>
+    ...
+  }
 }
 ```
 - Automatic retries with backoff for transaction execution
