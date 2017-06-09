@@ -14,7 +14,7 @@ SQL lacks functionality that is common to most modern programming languages. Bec
 Schema's features include local variables, loops (While/For/Foreach), conditional branching (If/Else), references, secondary indices, json results, automatic memory management, and transaction rollback, many of which are difficult or impossible to express in SQL. An exhaustive enumeration of supported operations can be found in the [Appendix][2].
 
 # Testability
-Testing an application built on a SQL database is extremely expensive, because it involves costly database setup and tear down operations before and after each test run. This leads to longer build times, slower deploy queues, and reduced productivity.
+Testing an application built on a SQL database is extremely expensive, because it involves costly database setup and tear down operations before and after each test run. This leads to longer build times, slower deploy queues, and reduced productivity. **Why can't SQL databases be easier to test against?**
 
 Schema provides out-of-box support for in-memory ```Database``` implementations that can be bootstrapped in sub-milliseconds. This dramatically reduces test times, while still guaranteeing identical functionality.
 
