@@ -4,13 +4,11 @@
 - 16 GB 1600 MHz DDR3
 
 # Database Latency
-## Questions
 - How does ```get``` performance degrade with the number of keys read?
 - How does ```put``` performance degrade with the number of keys depended and changed?
 - How does ```get``` and ```put``` performance degrade under contention?
 
 # Transaction Latency
-## Questions
 - How does transaction execution degrade with transaction size?
 - How does transaction execution degrade under contention? 
 - How significantly does transaction execution degrade database performance?
