@@ -1,7 +1,7 @@
 # Setup
 ```scala
-import schema.runtime._
-import schema.runtime.syntax._
+import caustic.runtime._
+import caustic.runtime.syntax._
 
 val db: Database = local.SynchronizedDatabase.empty
 ```
@@ -136,7 +136,7 @@ db.execute { implicit ctx =>
 
 ## Automatic Retries
 ```scala
-import schema.runtime.Backoff._
+import caustic.runtime.Backoff._
 
 retry(Seq(100 millis, 250 millis)) {
   db.execute { implicit ctx =>
