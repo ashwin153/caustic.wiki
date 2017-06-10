@@ -68,6 +68,7 @@
 | ```x.substring(l, h)```  | Equivalent to ```slice(x, l, h)```.                                            |
 | ```x.startsWith(y)```    | Equivalent to ```equal(x.substring(0, length(y)), y)```.                       |
 | ```x.endsWith(y)```      | Equivalent to ```equal(x.substring(length(x) - length(y)), y)```.              |
+| ```x.indexOf(y, f)```    | Equivalent to Scala's ```indexOf``` (```f``` defaults to 0).                   |
 
 ## Constants
 | Operation                | Description                                                                    |
