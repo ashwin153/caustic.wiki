@@ -9,7 +9,7 @@ Caustic is a DSL for expressing and optimistically executing database transactio
 - [Release][7]: How to release artifacts
 
 # Contributors
-- [**Ashwin Madavan**][8]: <ashwin.madavan@gmail.com>
+- Ashwin Madavan: <ashwin.madavan@gmail.com>
 
 [1]: http://www.pantsbuild.org/
 [2]: https://github.com/ashwin153/caustic/wiki/User-Guide
@@ -18,4 +18,3 @@ Caustic is a DSL for expressing and optimistically executing database transactio
 [5]: https://github.com/ashwin153/caustic/wiki/Appendix
 [6]: https://github.com/ashwin153/caustic/wiki/Caustic-vs.-SQL
 [7]: https://github.com/ashwin153/caustic/wiki/Release
-[8]: https://madavan.me
