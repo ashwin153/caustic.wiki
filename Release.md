@@ -20,10 +20,12 @@ echo -n "GPG Key ID: "
 read KEY_ID
 echo -n "GPG Key Password: "
 read -s KEY_PASSWORD
+echo
 echo -n "Sonatype Nexus Username: "
 read SONATYPE_USERNAME
 echo -n "Sonatype Nexus Password: "
 read -s SONATYPE_PASSWORD
+echo
 
 # Setup Pants PGP Configuration
 mkdir -p ~/.config/pants/release/jvm
