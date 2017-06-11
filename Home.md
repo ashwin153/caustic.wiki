@@ -1,12 +1,12 @@
 Caustic is a DSL for expressing and optimistically executing database transactions. Caustic is written in Scala using Twitter's [pants build system][1].
 
 # Contents
-- [User Guide][2]: How to use
-- [Implementation][3]: How it works
-- [Benchmarks][4]: How it performs
-- [Appendix][5]: All library features
-- [Caustic vs. SQL][6]: How it differs from SQL
-- [Release][7]: How to release artifacts
+- [User Guide][2]: How to use?
+- [Implementation][3]: How it works?
+- [Benchmarks][4]: How it performs?
+- [Appendix][5]: All library features.
+- [Caustic vs. SQL][6]: How it differs from SQL?
+- [Release][7]: How to release artifacts?
 
 # Contributors
 - Ashwin Madavan: <ashwin.madavan@gmail.com>
