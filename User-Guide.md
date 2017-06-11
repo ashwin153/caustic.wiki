@@ -3,7 +3,7 @@
 import caustic.runtime._
 import caustic.runtime.syntax._
 
-val db: Database = local.SynchronizedDatabase.empty
+val db: Database = local.InMemoryDatabase.empty
 ```
 
 # Getting Started
