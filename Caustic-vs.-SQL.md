@@ -1,5 +1,3 @@
-SQL has reigned as the database language of choice for the past 43 years. It's time for a change.
-
 # Programmability or Scalability
 SQL stands for "structured query language" and it is precisely the structure, or [schema][1], that SQL provides that has made traditional relational databases so popular. While schemas provide an intuitive, organizational structure that simplifies data manipulation, they are notoriously difficult to support at scale. Large tech companies are increasingly turning towards "schema-less" key-value stores like Google's Spanner, Facebook's Cassandra, and Amazon's DynamoDB. Clearly, developers are now forced to make a conscious tradeoff between the *programmability* of a schema and the *scalability* of a NoSQL key-value store. **Why can't we have both?**
 
