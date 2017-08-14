@@ -1,7 +1,7 @@
 # Programmability or Scalability
 SQL stands for "structured query language" and it is precisely the structure, or [schema][1], that SQL provides that has made traditional relational databases so popular. While schemas provide an intuitive, organizational structure that simplifies data manipulation, they are notoriously difficult to support at scale. Large tech companies are increasingly turning towards "schema-less" key-value stores like Google's Spanner, Facebook's Cassandra, and Amazon's DynamoDB. Clearly, developers are now forced to make a conscious tradeoff between the *programmability* of a schema and the *scalability* of a NoSQL key-value store. **Why can't we have both?**
 
-Caustic provides a **dynamically-typed schema** over any transactional key-value store. Therefore, developers get both the usability of a relational structure and the performance of a key-value store.
+Caustic provides a **dynamically-typed schema** over any key-value store. Therefore, developers get both the usability of a relational structure and the performance of a key-value store.
 
 # Disparate Interfaces
 SQL syntax varies wildly from database to database, particularly when writing transactions. Because most of these "dialects" of SQL are not interoperable, it is extremely challenging to change the underlying database once development is under way. The tremendous expense of rewriting database queries is a significant reason why larger companies are locked into their existing database infrastructure and are unable to modernize them. **Why does the syntax of the query language have to depend on the underlying database?**
