@@ -1,4 +1,5 @@
 # Setup
+- Perform once to setup release toolchain.
 - Artifact publishing is currently incompatible with GPG 2.1.
 
 ```bash
@@ -47,6 +48,7 @@ EOL
 ```
 
 # Publish
+- Perform each time artifacts are published.
 - Run ```./release.sh```
 
 [1]: http://www.pantsbuild.org/release_jvm.html#promoting-to-maven-central
