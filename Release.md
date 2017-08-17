@@ -49,4 +49,7 @@ EOL
 
 # Publish
 - Perform each time artifacts are published.
+- Version numbers conform to [semantic versioning][1].
 - Run ```./release.sh```
+
+[1]: http://semver.org/
