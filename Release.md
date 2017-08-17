@@ -50,5 +50,3 @@ EOL
 # Publish
 - Perform each time artifacts are published.
 - Run ```./release.sh```
-
-[1]: http://www.pantsbuild.org/release_jvm.html#promoting-to-maven-central
