@@ -3,7 +3,7 @@ While the language exposed by the runtime is robust and fully-featured, it can b
 # Limitations of Relational Algebra
 Every program can be phrased as repeated applications of the following procedure.
 
-1. ```Get``: Data is retrieved from storage.
+1. ```Get```: Data is retrieved from storage.
 2. ```Modify```: Data is changed.
 3. ```Put```: Changes are persisted to storage.
 
