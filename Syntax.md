@@ -1,13 +1,11 @@
 While the language exposed by the runtime is robust and fully-featured, it can become verbose and unintuitive as transactions get larger in size and broader in scope. In this section, we'll introduce the ```Caustic``` programming language by first describing the motivations of its origins.
 
 # Limitations of Relational Algebra
-Every program can be phrased as repeated applications of the following procedure.
+Every program can be phrased as repeated applications of the following procedure. The underlying storage and the nature of the changes will vary depending on preferences and use-cases. However, the general procedure remains the same regardless of the situation. 
 
 1. ```Get```: Data is retrieved from storage.
 2. ```Modify```: Data is changed.
 3. ```Put```: Changes are persisted to storage.
-
-The underlying storage and the nature of the changes will vary depending on preferences and use-cases. However, the general procedure remains the same regardless of the situation. 
 
 The language of SQL specifically and [relational algebra][1] generally is particularly conducive to expressing tasks of the first and third variety. However, it is woefully inadequate for expressing the second. Why is this the case? Relational algebras force developers to think in __set theoretic__ terms. This mindset is very intuitive for retrieving collections of objects, but (a) not all programs operate on collections of data and (b) retrieval is only part of the problem. Primitive procedural constructs like loops and conditionals are difficult to express in a relational algebra, and this makes it incredibly challenging to write large, complex, relational queries.
 
