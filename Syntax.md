@@ -1,22 +1,14 @@
-# Programmability or Scalability
-SQL stands for "structured query language" and it is precisely the structure, or [schema][1], that SQL provides that has made traditional relational databases so popular. While schemas provide an intuitive, organizational structure that simplifies data manipulation, they are notoriously difficult to support at scale. Large tech companies are increasingly turning towards "schema-less" key-value stores like Google's Spanner, Facebook's Cassandra, and Amazon's DynamoDB. Clearly, developers are now forced to make a conscious tradeoff between the *programmability* of a schema and the *scalability* of a NoSQL key-value store. **Why can't we have both?**
+While the language exposed by the runtime is robust and fully-featured, it can become verbose and unintuitive as transactions get larger in size and broader in scope. In this section, we'll introduce the Caustic programming language.
 
-Caustic provides a **dynamically-typed schema** over any key-value store. Therefore, developers get both the usability of a relational structure and the performance of a key-value store.
+# Why Not SQL?
+Relational databases have remained dominant particularly because of the programmability of SQL. SQL provides developers with robust schemas that make it easy to structure and debug database queries. However, relational database are notoriously difficult to support at scale, and so developers are increasingly turning towards more specialized NoSQL systems that scale well by shedding functionality. While some NoSQL databases have started to expose SQL-like interfaces, there still exists a significant tradeoff between __programmability and performance__. 
 
-# Disparate Interfaces
-SQL syntax varies wildly from database to database, particularly when writing transactions. Because most of these "dialects" of SQL are not interoperable, it is extremely challenging to change the underlying database once development is under way. The tremendous expense of rewriting database queries is a significant reason why larger companies are locked into their existing database infrastructure and are unable to modernize them. **Why does the syntax of the query language have to depend on the underlying database?**
+Furthermore, every database has its own query language. Even databases that implement the same SQL specification usually support disparate subsets of the language. This has the effect of tightly coupling the underlying database and the procedures that are run against it. The __lack of a uniform interface__ makes the choice of database effectively permanent.
 
-Caustic provides a **uniform interface** for expressing and executing database transactions. This means, for example, that the same transaction will work without modification on MySQL, PostgreSQL, and Cassandra.
+While SQL has previously enjoyed remarkable popularity, the language is deeply flawed. In his letter entitled "Some Principles of Good Language Design", CJ Date outlines a number of these flaws as well as a criteria for evaluating languages in general. Date argues that well-designed languages should have a consistent syntax, a canonical implementation, a terse grammar, and an intuitive structure and provides examples that show how SQL fails to satisfy each of these fundamental requirements. Clearly, there are significant __deficiencies in traditional query languages__.
 
-# Deficient Functionality
-SQL lacks functionality that is common to most modern programming languages. Because SQL has no concept of important constructs like conditional branching, loops, and local variables, it is extremely difficult to express programs in SQL that are relatively straightforward in other languages. This has the effect of making SQL extremely difficult to correctly write and easily maintain. **Why can't SQL be as expressive and comprehensible as other programming languages?**
-
-Caustic's features include local variables, loops (While/For/Foreach), conditional branching (If/Else), references, secondary indices, json results, automatic memory management, and transaction rollback, many of which are **difficult or impossible to express in SQL**. An exhaustive enumeration of supported operations can be found in the [Appendix][2].
-
-# Testability
-Testing an application built on a SQL database is extremely expensive, because it involves costly database setup and tear down operations before and after each test run. This leads to longer build times, slower deploy queues, and reduced productivity. **Why can't SQL databases be easier to test against?**
-
-Caustic provides out-of-box support for an ```InMemoryDatabase``` that can be bootstrapped and queried in sub-milliseconds. This in-memory implementation can be swapped in to completely mock the database layer and dramatically reduce test times and deploy headaches.
+# Automatic Concurrency
+One of the most important features of the language is automatic concurrency. Because all programs written in Caustic compile into transactions on the Caustic runtime, all programs are automatically thread-safe. Developers no longer have to worry about fancy synchronization mechanisms in order to build parallelizable programs.
 
 [1]: https://en.wikipedia.org/wiki/Database_schema
 [2]: https://github.com/ashwin153/caustic/wiki/Appendix
