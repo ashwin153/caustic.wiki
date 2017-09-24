@@ -1,4 +1,4 @@
-# Database
+# Databases
 Caustic implements transactions on top of any key-value store that implements the ```Database``` trait described below. Caustic assumes, without loss of generality, that the underlying database maps keys of type ```String``` to tuples containing a ```Long``` revision number (which it uses to implement [MVCC][15]) and a ```String``` value.
 
 ```scala
@@ -68,6 +68,67 @@ Transactions are executed through repeated partial evaluation, according to the 
 1. __Fetch__: Call ```get``` on all keys that are read and written by the transaction, and add the returned revisions to a local snapshot. In order to guarantee snapshot isolation, ```get``` is only called when a key is read or written *for the first time*. By batching reads and writes and avoiding duplicate fetches, the runtime is guaranteed to perform a minimal number of roundtrips to and from the database.
 2. __Evaluate__: Recursively replace all expressions that have literal operands with their corresponding literal result. For example, ```add(real(1), sub(real(0), real(2)))``` returns ```real(-1)```. The result of all ```write```expressions is saved to a local buffer and all ```read``` expressions return the latest value of the key in either the local buffer or snapshot.
 3. __Repeat__: Re-evaluate the transaction until it reduces to a single literal value. Because all expressions with literal operands return a literal value, all transactions eventually reduce to a literal.
+
+# Caches
+MVCC allows the runtime to cache incoherently without sacrificing data integrity. The runtime speculates about the value of a key by reading a potentially stale version from cache, and then validates the cached versions when they commit. Multilevel, write-through caching is directly integrated into the runtime:
+
+- Keys are updated on cache miss.
+- Keys are automatically updated after successful transactions.
+- Keys are automatically invalidated after conflicting transactions.
+
+Caustic implements caching on any key-value store that supports the following interface.
+
+```scala
+/**
+ * An asynchronous, transactional write-through cache.
+ */
+trait Cache extends Database {
+
+  /**
+   * Returns the underlying database.
+   *
+   * @return Underlying database.
+   */
+  def database: Database
+
+  /**
+   * Asynchronously returns the cached revisions of the specified keys.
+   *
+   * @param keys Keys to fetch.
+   * @param ec Implicit execution context.
+   * @return Cached revisions of the specified keys.
+   */
+  def fetch(keys: Set[Key])(
+    implicit ec: ExecutionContext
+  ): Future[Map[Key, Revision]]
+
+  /**
+   * Asynchronously applies the specified changes to the cache.
+   *
+   * @param changes Updates to make.
+   * @param ec Implicit execution context.
+   * @return Future that completes when successful, or an exception otherwise.
+   */
+  def update(changes: Map[Key, Revision])(
+    implicit ec: ExecutionContext
+  ): Future[Unit]
+
+  /**
+   * Asynchronously removes the specified keys from the cache.
+   *
+   * @param keys Keys to purge.
+   * @param ec Implicit execution context.
+   * @return Future that completes when successful, or an exception otherwise.
+   */
+  def invalidate(keys: Set[Key])(
+    implicit ec: ExecutionContext
+  ): Future[Unit]
+```
+
+## Effect of Contention
+While the implementation of caching is fault tolerant, it is particularly vulnerable to thrashing under contention. Consider if runtime ```A``` and runtime ```B``` read a key ```K``` from cache. ```A``` updates the value of ```K```, and then subsequently updates the value of ```K``` in cache. When ```B``` tries to update the value of ```K``` it will cause a conflict, and so it will subsequently invalidate ```K``` in cache.
+
+A potential solution might be to remove the invalidation step from the procedure; however, the implementation would no longer be fault tolerant. Consider if ```A``` updates ```K``` but fails to write the new value to cache. Now the value in cache will remain stale until its evicted, but a key under high contention may never be evicted from cache. 
 
 [1]: https://dev.mysql.com/doc/refman/5.7/en/xa.html
 [2]: http://stackoverflow.com/a/1463943/1447029
