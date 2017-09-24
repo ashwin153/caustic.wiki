@@ -1,4 +1,4 @@
-# Databases
+# Database
 Caustic implements transactions on top of any key-value store that implements the ```Database``` trait described below. Caustic assumes, without loss of generality, that the underlying database maps keys of type ```String``` to tuples containing a ```Long``` revision number (which it uses to implement [MVCC][15]) and a ```String``` value.
 
 ```scala
@@ -29,7 +29,7 @@ trait Database {
    * @param ec Implicit execution context.
    * @return Future that completes when successful, or an exception otherwise.
    */
-  def put(depends: Map[Key, Revision], changes: Map[Key, (Revision, Value)])(
+  def cput(depends: Map[Key, Revision], changes: Map[Key, (Revision, Value)])(
     implicit ec: ExecutionContext
   ): Future[Unit]
 
@@ -43,7 +43,7 @@ SELECT version, value FROM table WHERE key IN (k0, ..., kn)
 ```
 
 ## Conditional Put
-Implementation of the ```put``` operation is particularly challenging in a distributed database, because it requires some form of coordination between the various nodes involved in the execution of a transaction. Distributed databases generally use the following four techniques to implement conditional put. Each technique has its own advantages and disadvantages. For example, time-based methods enable strongly consistent snapshots (view of data at a *specific point in time*, prevents [write-skew anomalies](https://en.wikipedia.org/wiki/Snapshot_isolation#Definition)); however, they require extremely precise clocks or some other form of time synchronization ([NTP][9], [Marzullo's Algorithm][10], etc.) to mitigate the impact of clock drift across the database cluster.
+Implementation of the ```cput``` operation is particularly challenging in a distributed database, because it requires some form of coordination between the various nodes involved in the execution of a transaction. Distributed databases generally use the following four techniques to implement conditional put. Each technique has its own advantages and disadvantages. For example, time-based methods enable strongly consistent snapshots (view of data at a *specific point in time*, prevents [write-skew anomalies](https://en.wikipedia.org/wiki/Snapshot_isolation#Definition)); however, they require extremely precise clocks or some other form of time synchronization ([NTP][9], [Marzullo's Algorithm][10], etc.) to mitigate the impact of clock drift across the database cluster.
 
 - **Two-Phase Commit (2PC)**: [MySQL][1], [Oracle][2]
 - **Time**: [Spanner][3], [Percolator][4]
@@ -61,7 +61,13 @@ A conditional put operation *U* conflicts with *V* if either operation depends o
 - [FIT Tradeoff](http://cs-www.cs.yale.edu/homes/dna/papers/fit.pdf)
 
 # Transactions
-A ```Transaction``` is an [abstract-syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) that is composed of ```Operations``` performed on ```Literals```. We may assume without loss of generality that every ```Literal``` is a character string, because all types may be encoded as a ```String```. Each ```Operation``` is eventually reducible to a ```Literal``` and takes ```Literals``` or other ```Operations``` as arguments  (e.x. add("4", sub("1", "3")) reduces to "2"). Every ```Transaction``` has a readset and a writeset which correspond to all the keys in the underlying ```Database``` that are accessed and modified by the ```Transaction```. At a high level, transactions may be optimistically executed on a database by (1) performing a ```get``` for the version and value for all keys in the transaction's readset and writeset, (2) evaluating the transaction's AST, and (3) performing a ```put`` on the changes made by a transaction conditioned on the versions of the keys in the transaction's readset and writeset not changing. This is known as [MVCC][15] and it guarantees [snapshot isolation](https://en.wikipedia.org/wiki/Snapshot_isolation)
+A ```Transaction``` is represented by an [abstract-syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). A ```Literal``` corresponds to a leaf of this tree and an ```Expression``` corresponds to a node. The runtime respects three different types of literals ```Real```, ```Text```, and ```Flag``` (corresponding to ```Double```, ```String```, and ```Boolean``` respectively) and thirty different kinds of expressions. With just these types and operations, the runtime is able to emulate a modern programming language complete with conditional branching, loops, and local variables. For example, the transaction ```write(text("x"), add(read(text("x")), real(1)))``` increments the counter ```x```. While this language is fully featured, it is extremely verbose and very unintuitive. In another section, we'll implement a more convenient syntax for expressing transactions than these primitive syntax trees.
+
+Transactions are executed through repeated partial evaluation, according to the following procedure.
+
+1. __Fetch__: Call ```get``` on all keys that are read and written by the transaction, and add the returned revisions to a local snapshot. In order to guarantee snapshot isolation, ```get``` is only called when a key is read or written *for the first time*. By batching reads and writes and avoiding duplicate fetches, the runtime is guaranteed to perform a minimal number of roundtrips to and from the database.
+2. __Evaluate__: Recursively replace all expressions that have literal operands with their corresponding literal result. For example, ```add(real(1), sub(real(0), real(2)))``` returns ```real(-1)```. The result of all ```write```expressions is saved to a local buffer and all ```read``` expressions return the latest value of the key in either the local buffer or snapshot.
+3. __Repeat__: Re-evaluate the transaction until it reduces to a single literal value. Because all expressions with literal operands return a literal value, all transactions eventually reduce to a literal.
 
 [1]: https://dev.mysql.com/doc/refman/5.7/en/xa.html
 [2]: http://stackoverflow.com/a/1463943/1447029
