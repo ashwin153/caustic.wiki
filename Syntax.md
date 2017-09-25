@@ -1,6 +1,8 @@
-While the language exposed by the runtime is robust and fully-featured, it can become verbose and unintuitive as transactions get larger in size and broader in scope. In this section, we'll introduce the ```Caustic``` programming language by first describing the motivations of its origins.
+While the language exposed by the runtime is robust and fully-featured, it can become verbose and unintuitive as transactions get larger in size and broader in scope. In this section, we'll implement the ```Caustic``` programming language.
 
 # Motivations
+Before introducing the ```Caustic``` programming language, by first describing the motivations of its origins.
+
 ## Limitations of Relational Algebra
 Every program can be phrased as repeated applications of the following procedure. The underlying storage and the nature of the changes will vary depending on preferences and use-cases. However, the general procedure remains the same regardless of the situation. 
 
