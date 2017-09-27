@@ -2,11 +2,11 @@
 - Documentation
   - [User Guide](https://github.com/ashwin153/caustic/wiki/User-Guide)
   - [Appendix](https://github.com/ashwin153/caustic/wiki/Appendix)
-- __Implementation__
+- Implementation
   - [Runtime](https://github.com/ashwin153/caustic/wiki/Runtime)
   - [Syntax](https://github.com/ashwin153/caustic/wiki/Syntax)
-- __Performance__
+- Performance
   - [Benchmarks](https://github.com/ashwin153/caustic/wiki/Benchmarks)
-- __Contribution__
+- Contribution
   - [Build](https://github.com/ashwin153/caustic/wiki/Build)
   - [Release](https://github.com/ashwin153/caustic/wiki/Release)
