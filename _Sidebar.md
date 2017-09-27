@@ -1,5 +1,5 @@
 - [Overview](https://github.com/ashwin153/caustic/wiki)
-- __Documentation__
+- Documentation
   - [User Guide](https://github.com/ashwin153/caustic/wiki/User-Guide)
   - [Appendix](https://github.com/ashwin153/caustic/wiki/Appendix)
 - __Implementation__
