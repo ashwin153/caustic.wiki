@@ -1,5 +1,10 @@
+# Transactions
+A ```Transaction``` is represented by an [abstract-syntax tree][16]. A ```Literal``` corresponds to a "leaf" of this tree and an ```Expression``` corresponds to a "node". The runtime respects three different types of literals ```Real```, ```Text```, and ```Flag``` (corresponding to ```String```, ```Double```, and ```Boolean``` respectively) and thirty different kinds of expressions. With just these types and operations, the runtime is able to emulate a modern programming language complete with conditional branching, loops, and local variables.
+
+For example, the transaction ```write(text("x"), add(read(text("x")), real(1)))``` increments the counter ```x```. While this language is fully featured, it is extremely verbose and very unintuitive. In the next section, we'll implement a more convenient syntax for expressing transactions than these primitive syntax trees.
+
 # Databases
-Caustic implements transactions on top of any key-value store that implements the ```Database``` trait described below. Caustic assumes, without loss of generality, that the underlying database maps keys of type ```String``` to tuples containing a ```Long``` revision number (which it uses to implement [MVCC][15]) and a ```String``` value.
+The runtime supports any asynchronous, transactional key-value store that satisfies the following interface. A ```Key``` is a unique ```String``` and a ```Revision``` is a tuple containing a version number and a literal value, which the runtime uses to implement [Multiversion Concurrency Control][2].
 
 ```scala
 /**
@@ -61,10 +66,10 @@ A conditional put operation *U* conflicts with *V* if either operation depends o
 - [FIT Tradeoff](http://cs-www.cs.yale.edu/homes/dna/papers/fit.pdf)
 
 ## Execute
-Databases that satisfy this interface, may execute transactions. A ```Transaction``` is represented by an [abstract-syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). A ```Literal``` corresponds to a leaf of this tree and an ```Expression``` corresponds to a node. The runtime respects three different types of literals ```Real```, ```Text```, and ```Flag``` (corresponding to ```Double```, ```String```, and ```Boolean``` respectively) and thirty different kinds of expressions. With just these types and operations, the runtime is able to emulate a modern programming language complete with conditional branching, loops, and local variables. For example, the transaction ```write(text("x"), add(read(text("x")), real(1)))``` increments the counter ```x```. While this language is fully featured, it is extremely verbose and very unintuitive. In another section, we'll implement a more convenient syntax for expressing a transactions. Transactions are executed through repeated partial evaluation, according to the following procedure.
+Transactions are executed through repeated partial evaluation, according to the following procedure.
 
-1. __Fetch__: Call ```get``` on all keys that are read and written by the transaction, and add the returned revisions to a local snapshot. In order to guarantee snapshot isolation, ```get``` is only called when a key is read or written *for the first time*. By batching reads and writes and avoiding duplicate fetches, the runtime is guaranteed to perform a minimal number of roundtrips to and from the database.
-2. __Evaluate__: Recursively replace all expressions that have literal operands with their corresponding literal result. For example, ```add(real(1), sub(real(0), real(2)))``` returns ```real(-1)```. The result of all ```write```expressions is saved to a local buffer and all ```read``` expressions return the latest value of the key in either the local buffer or snapshot.
+1. __Fetch__: Call ```get``` on all keys that are read and written by the transaction, and add the returned revisions to a local snapshot. In order to guarantee snapshot isolation, ```get``` is only called when a key is read or written *for the first time*. By batching reads and writes and avoiding duplicate fetches, the runtime is guaranteed to perform a minimal number of roundtrips to and from the database. 
+2. __Evaluate__: Recursively replace all expressions that have literal operands with their corresponding literal result. For example, ```add(real(1), sub(real(0), real(2)))``` returns ```real(-1)```. The result of all ```write```expressions is saved to a local buffer and all ```read``` expressions return the latest value of the key in either the local buffer or snapshot.  
 3. __Repeat__: Re-evaluate the transaction until it reduces to a single literal value. Because all expressions with literal operands return a literal value, all transactions eventually reduce to a literal.
 
 # Caches
@@ -143,3 +148,4 @@ A potential solution might be to remove the invalidation step from the procedure
 [13]: https://en.wikipedia.org/wiki/Graph_coloring#Computational_complexity
 [14]: https://en.wikipedia.org/wiki/Makespan
 [15]: https://en.wikipedia.org/wiki/Multiversion_concurrency_control
+[16]: https://en.wikipedia.org/wiki/Abstract_syntax_tree
