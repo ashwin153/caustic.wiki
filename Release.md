@@ -50,6 +50,7 @@ EOL
 # Publish
 - Perform each time artifacts are published.
 - Version numbers conform to [semantic versioning][1].
+- Make sure you run on a *clean* branch.
 - Run ```./release.sh```
 
 [1]: http://semver.org/
