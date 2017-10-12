@@ -17,5 +17,5 @@ docker-machine create --driver virtualbox default
 VBoxManage modifyvm "default" --natpf1 "caustic,tcp,,9090,,9090"
 eval $(docker-machine env)
 docker pull ashwin153/caustic
-docker run -d -p 9090:9090 ./pants run caustic-runtime/src/main/scala:bin
+docker run -d -p 9090:9090 ashwin153/caustic ./pants run caustic-runtime/src/main/scala:bin
 ```
