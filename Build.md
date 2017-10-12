@@ -16,7 +16,7 @@ brew install docker
 brew install docker-machine
 brew cask install virtualbox
 docker-machine create --driver virtualbox default
-VBoxManage modifyvm "default" --natpf1 "caustic,tcp,,9090,,9090"
+VBoxManage modifyvm "default" --natpf1 "caustic,tcp,127.0.0.1,9090,,9090"
 eval $(docker-machine env)
 docker pull ashwin153/caustic
 docker run -d -p 9090:9090 ashwin153/caustic ./pants run caustic-runtime/src/main/scala:bin
