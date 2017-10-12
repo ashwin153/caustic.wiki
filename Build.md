@@ -9,6 +9,8 @@ Caustic is built using [Pants](https://www.pantsbuild.org/), Twitter's open-sour
 ```
 
 # Docker
+- Add a [bridged/host-only][1] adapter to get it to work.
+
 ```
 brew install docker
 brew install docker-machine
@@ -19,3 +21,5 @@ eval $(docker-machine env)
 docker pull ashwin153/caustic
 docker run -d -p 9090:9090 ashwin153/caustic ./pants run caustic-runtime/src/main/scala:bin
 ```
+
+[1]: https://github.com/docker/machine/issues/1491#issuecomment-166996422
