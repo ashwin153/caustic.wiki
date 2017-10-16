@@ -43,7 +43,7 @@ client.close()
 registry.close()
 ```
 
-# Transactions
+# Appendix
 The ```caustic-service``` package exposes a more convenient interface for expressing transactions than the ```caustic-runtime``` that includes support for additional compound operations. The following appendix enumerates all the supported operations and a brief description of their function.
 
 ## Literals
