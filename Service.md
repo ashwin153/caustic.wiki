@@ -1,6 +1,3 @@
-The ```caustic-service``` package provides the tools for bootstrapping ```Server``` instances, establishing ```Client``` connections, and constructing ```Transaction``` objects.
-
-
 # Server
 A ```Server``` may be run as a ```standalone``` or a ```discoverable``` instance. A ```discoverable``` instance automatically registers its network address in a ```Registry``` so that the various clients can dynamically discover its location. Service discovery is implemented on top of ZooKeeper and Curator. While Curator does already provide an implementation of [service discovery][3], I found it to be a verbose, unintuitive interface and so I elected to implement my own version instead. Due to assumptions made by my underlying dependencies, the implementation of service discovery __requires__ ZooKeeper 3.4.10 and differences in version numbers may cause undefined behavior.  A ```standalone``` instance operates in isolation and is only accessible by clients with prior knowledge of their network address. An instance of each type may be bootstrapped in the following manner.
 
