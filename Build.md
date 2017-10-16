@@ -48,7 +48,7 @@ docker-machine ip
 ```
 docker-machine start
 eval $(docker-machine env)
-docker run -d -p 9090:9090 ashwin153/caustic ./pants run caustic-runtime/src/main/scala:standalone
+docker run -d -p 9090:9090 ashwin153/caustic ./pants run caustic-service/src/main/scala:standalone
 ```
 
 [1]: https://www.pantsbuild.org/
