@@ -1,104 +1,98 @@
-# Functions
-| Name           | Description                                                      |
-|:---------------|:-----------------------------------------------------------------|
-| ```Select```   | Returns the object with the specified key.                       |
-| ```Delete```   | Deletes the specified object and its various fields.             |
-| ```If/Else```  | Conditionally branch based on the result of some condition.      |
-| ```Stitch```   | Serializes the object and its various fields to JSON.            |
-| ```While```    | Repeats a block while a condition is satisfied.                  |
-| ```For```      | Loops an index over a range while performing a block.            |
-| ```Foreach```  | Loops with prefetching over the specified collection of keys.    |
-| ```Return```   | Returns a value or list of values.                               |
-| ```Rollback``` | Converts the transaction into *read-only* mode.                  |
+# Literals
+| Operation                      | Description                                                              |
+|:-------------------------------|:-------------------------------------------------------------------------|
+| ```text("Hello")```            | String literal.                                                          |
+| ```real(1)```                  | Numeric literal.                                                         |
+| ```real(2.5)```                | Numeric literal.                                                         |
+| ```flag(true)```               | Boolean literal.                                                         |
 
-# Operations
-## Numeric Operations
+# Implicit Conversions
 | Operation                | Description                                                                    |
 |:-------------------------|:-------------------------------------------------------------------------------|
-| ```x + y```              | Equivalent to ```add(x, y)```.                                                 |
-| ```x - y```              | Equivalent to ```sub(x, y)```.                                                 |
-| ```x * y```              | Equivalent to ```mul(x, y)```.                                                 |
-| ```x / y```              | Equivalent to ```div(x, y)```.                                                 |
-| ```x % y```              | Equivalent to ```mod(x, y)```.                                                 |
-| ```-x```                 | Equivalent to ```sub(0, x)```.                                                 |
+| ```"Hello"```            | Equivalent to ```text("Hello")```.                                             |
+| ```1```                  | Equivalent to ```real(1.0)```.                                                 |
+| ```2.5```                | Equivalent to ```real(2.5)```.                                                 |
+| ```true```               | Equivalent to ```flag(true)```.                                                |
+
+# Constants
+| Operation                | Description                                                                    |
+|:-------------------------|:-------------------------------------------------------------------------------|
+| ```True```               | Equivalent to ```flag(true)```.                                                |
+| ```False```              | Equivalent to ```flag(false)```.                                               |
+| ```E```                  | Equivalent to ```real(2.7182818284590452354)```.                               |
+| ```Pi```                 | Equivalent to ```real(3.14159265358979323846)```.                              |
+| ```Zero```               | Equivalent to ```real(0.0)```.                                                 |
+| ```Half```               | Equivalent to ```real(0.5)```.                                                 |
+| ```One```                | Equivalent to ```real(1.0)```.                                                 |
+| ```Two```                | Equivalent to ```real(2.0)```.                                                 |
+| ```Empty```              | Equivalent to ```text("")```.                                                  |
+
+# Core
+| Operation                | Description                                                                    |
+|:-------------------------|:-------------------------------------------------------------------------------|
+| ```branch(c, p, f)```    | Executes ```p``` if ```c``` is true, or ```f``` otherwise.                     |
+| ```cons(a, b)```         | Executes ```a``` and then ```b```.                                             |
+| ```load(n)```            | Loads the value of the variable ```n```.                                       |
+| ```prefetch(k)```        | Reads the values of the common delimited list of keys ```k```.                 |
+| ```read(k)```            | Reads the value of the key ```k```.                                            |
+| ```repeat(c, b)```       | Repeatedly executes ```b``` while ```c``` is true.                             |
+| ```rollback(r)```        | Discards all writes and returns ```r```.                                       |
+| ```store(n, v)```        | Stores the value ```v``` for the variable ```n```.                             |
+| ```write(k, v)```        | Writes the value ```v``` for the key ```k```.                                  |
+
+# Math
+| Operation                | Description                                                                    |
+|:-------------------------|:-------------------------------------------------------------------------------|
 | ```abs(x)```             | Equivalent to ```branch(less(x, 0), sub(0, x), x)```.                          |
-| ```pow(x, y)```          | Equivalent to ```pow(x, y)```.                                                 |
-| ```log(x)```             | Equivalent to ```log(x)```.                                                    |
-| ```sin(x)```             | Equivalent to ```sin(x)```.                                                    |
-| ```cos(x)```             | Equivalent to ```cos(x)```.                                                    |
-| ```tan(x)```             | Equivalent to ```div(sin(x), cos(x))```.                                       |
-| ```cot(x)```             | Equivalent to ```div(cos(x), sin(x))```.                                       |
-| ```sec(x)```             | Equivalent to ```div(1, cos(x))```.                                            |
-| ```csc(x)```             | Equivalent to ```div(1, sin(x))```.                                            |
-| ```exp(x)```             | Equivalent to ```pow(E, x)```.                                                 |
-| ```floor(x)```           | Equivalent to ```floor(x)```.                                                  |
+| ```add(x, y)```          | Sum of ```x``` and ```y```.                                                    |
 | ```ceil(x)```            | Equivalent to ```add(floor(x), 1)```.                                          |
-| ```sqrt(x)```            | Equivalent to ```pow(x, 0.5)```.                                               |
-| ```sinh(x)```            | Equivalent to ```div(sub(exp(x), exp(sub(0, x))), 2)```.                       |
+| ```cos(x)```             | Cosine of ```x```.                                                             |
 | ```cosh(x)```            | Equivalent to ```div(add(exp(x), exp(sub(0, x))), 2)```.                       |
-| ```tanh(x)```            | Equivalent to ```div(sinh(x), cosh(x))```.                                     |
+| ```cot(x)```             | Equivalent to ```div(cos(x), sin(x))```.                                       |
 | ```coth(x)```            | Equivalent to ```div(cosh(x), sinh(x))```.                                     |
-| ```sech(x)```            | Equivalent to ```div(1, cosh(x))```.                                           |
+| ```csc(x)```             | Equivalent to ```div(1, sin(x))```.                                            |
 | ```csch(x)```            | Equivalent to ```div(1, sinh(x))```.                                           |
+| ```div(x, y)```          | Quotient of ```x``` and ```y```.                                               |
+| ```exp(x)```             | Equivalent to ```pow(E, x)```.                                                 |
+| ```floor(x)```           | Floor of ```x```.                                                              |
+| ```log(x)```             | Natural log of ```x```.                                                        |
+| ```mod(x, y)```          | Remainder of ```x``` divided by ```y```.                                       |
+| ```mul(x, y)```          | Product of ```x``` and ```y```.                                                |
+| ```neg(x)```             | Equivalent to ```sub(0, x)```.                                                 |
+| ```pow(x, y)```          | ```x``` raised to the power ```y```.                                           |
 | ```round(x)```           | Equivalent to ```floor(x) + branch(x - floor(x) < 0.5), 0, 1)```.              |
+| ```sec(x)```             | Equivalent to ```div(1, cos(x))```.                                            |
+| ```sech(x)```            | Equivalent to ```div(1, cosh(x))```.                                           |
+| ```sin(x)```             | Sine of ```x```.                                                               |
+| ```sinh(x)```            | Equivalent to ```div(sub(exp(x), exp(sub(0, x))), 2)```.                       |
+| ```sqrt(x)```            | Equivalent to ```pow(x, 0.5)```.                                               |
+| ```sub(x, y)```          | Difference of ```x``` and ```y```.                                             |
+| ```tan(x)```             | Equivalent to ```div(sin(x), cos(x))```.                                       |
+| ```tanh(x)```            | Equivalent to ```div(sinh(x), cosh(x))```.                                     |
 
-## Logical Operations
+# String
 | Operation                | Description                                                                    |
 |:-------------------------|:-------------------------------------------------------------------------------|
-| ```x < y```              | Equivalent to ```less(x, y)```.                                                |
-| ```x > y```              | Equivalent to ```not(or(equal(x, y), less(x, y)))```.                          |          
-| ```x === y```            | Equivalent to ```equal(x, y)```.                                               |
-| ```x <> y```             | Equivalent to ```not(equal(x, y))```.                                          |
-| ```x <= y```             | Equivalent to ```or(equal(x, y), less(x, y))```.                               |
-| ```x >= y```             | Equivalent to ```not(less(x, y))```.                                           |
-| ```x max y```            | Equivalent to ```branch(less(x, y), y, x)```.                                  |
-| ```x min y```            | Equivalent to ```branch(less(x, y), x, y)```.                                  |
-| ```x && y```             | Equivalent to ```and(x, y)```.                                                 |
-| ```x \|\| y```           | Equivalent to ```or(x, y)```.                                                  |
-| ```!x```                 | Equivalent to ```not(x)```.                                                    |
+| ```charAt(x, y)```       | Equivalent to ```slice(x, y, y + 1)```.                                        |
+| ```concat(x, y)```       | Equivalent to ```add(x, y)```.                                                 |
+| ```contains(x)```        | Equivalent to ```contains(x)```.                                               |
+| ```indexOf(x, y)```      | Returns the index of the first occurrence of ```y``` in ```x```.               |
+| ```length(x)```          | Returns the number of characters in ```x```.                                   |
+| ```matches(x, y)```      | Returns whether or not ```x``` matches the regex pattern ```y```.              |
+| ```slice(x, l)```        | Equivalent to ```slice(x, l, length(x))```.                                    |
+| ```slice(x, l, h)```     | Returns the substring of ```x``` between ```[l, h)```.                         |
 
-## String Operations
+# Logical
 | Operation                | Description                                                                    |
 |:-------------------------|:-------------------------------------------------------------------------------|
-| ```x ++ y```             | Equivalent to ```concat(x, y)```.                                              |
-| ```exists(x)```          | Equivalent to ```not(equal(read(x), ""))```.                                   |
-| ```x.charAt(y)```        | Equivalent to ```slice(x, y, y + 1)```.                                        |
-| ```x.contains(y)```      | Equivalent to ```matches(x,  ".*y.*")```.                                      |
-| ```x.substring(l)```     | Equivalent to ```slice(x, l, length(x))```.                                    |
-| ```x.substring(l, h)```  | Equivalent to ```slice(x, l, h)```.                                            |
-| ```x.startsWith(y)```    | Equivalent to ```equal(x.substring(0, length(y)), y)```.                       |
-| ```x.endsWith(y)```      | Equivalent to ```equal(x.substring(length(x) - length(y)), y)```.              |
-| ```x.indexOf(y, f)```    | Equivalent to Scala's ```indexOf``` (```f``` defaults to 0).                   |
-
-## Constants
-| Operation                | Description                                                                    |
-|:-------------------------|:-------------------------------------------------------------------------------|
-| ```E```                  | Equivalent to ```literal(2.7182818284590452354)```.                            |
-| ```Pi```                 | Equivalent to ```literal(3.14159265358979323846)```.                           |
-| ```True```               | Equivalent to ```literal(true)```.                                             |
-| ```False```              | Equivalent to ```literal(false)```.                                            |
-| ```Zero```               | Equivalent to ```literal(0.0)```.                                              |
-| ```Half```               | Equivalent to ```literal(0.5)```.                                              |
-| ```One```                | Equivalent to ```literal(1.0)```.                                              |
-| ```Two```                | Equivalent to ```literal(2.0)```.                                              |
-| ```Empty```              | Equivalent to ```literal("")```.                                               |
-
-## Conversions
-| Operation                | Description                                                                    |
-|:-------------------------|:-------------------------------------------------------------------------------|
-| ```"Hello"```            | Equivalent to ```literal("Hello")```.                                          |
-| ```1```                  | Equivalent to ```literal(1.0)```.                                              |
-| ```2.5```                | Equivalent to ```literal(2.5)```.                                              |
-| ```true```               | Equivalent to ```literal(true)```.                                             |
-
-# Dynamic Typing
-When a ```Select``` is performed on a key, the library initially returns a dynamically-typed ```Object```. Objects are composed of fields which may be values, references or indices, depending on the way in which the field is used. The following table highlights how different operations change the library's interpretation of a field for objects ```x``` and ```y```.
-
-| Operation           | Interpretation                                                                        |
-|:--------------------|:--------------------------------------------------------------------------------------|
-| ```x.foo```         | Returns the ```foo``` field of ```x```.                                               |
-| ```x.foo.bar```     | Returns the ```bar``` field of the object referenced by ```x.foo```.                  |
-| ```x.foo(3)```      | Returns the third item in index ```foo``` of ```x```.                                 |
-| ```x.foo = "baz"``` | Updates the ```foo``` field of ```x``` to "baz".                                      |
-| ```x.foo = y```     | Updates the ```foo``` reference of ```x``` to point to ```y```.                       |
-| ```x.foo("a") = y```| Updates the ```"a"``` item in index ```foo``` of ```x``` to point to ```y```.         |
+| ```and(x, y)```          | Equivalent to ```and(x, y)```.                                                 |
+| ```equal(x, y)```        | Equivalent to ```equal(x, y)```.                                               |
+| ```greaterEqual(x, y)``` | Equivalent to ```not(less(x, y))```.                                           |
+| ```greaterThan(x, y)```  | Equivalent to ```not(or(equal(x, y), less(x, y)))```.                          |          
+| ```lessEqual(x, y)```    | Equivalent to ```or(equal(x, y), less(x, y))```.                               |
+| ```lessThan(x, y)```     | Equivalent to ```less(x, y)```.                                                |
+| ```max(x, y)```          | Equivalent to ```branch(less(x, y), y, x)```.                                  |
+| ```min(x, y)```          | Equivalent to ```branch(less(x, y), x, y)```.                                  |
+| ```not(x)```                 | Equivalent to ```not(x)```.                                                |
+| ```notEqual(x, y)```     | Equivalent to ```not(equal(x, y))```.                                          |
+| ```or(x, y)```           | Equivalent to ```or(x, y)```.                                                  |
