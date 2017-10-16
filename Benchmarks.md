@@ -3,6 +3,10 @@
 - 2.6 GHz Intel Core i5
 - 16 GB 1600 MHz DDR3
 
+# Tools
+- [JProfiler][3]
+- [Scalameter][4]
+
 # YCSB
 - How does ```Caustic``` perform relative to other databases?
 - How does ```Caustic``` perform with different underlying storage implementations?
@@ -37,3 +41,5 @@ What happens to performance under contention? We may model the number of retries
 
 [1]: https://github.com/ashwin153/YCSB
 [2]: https://en.wikipedia.org/wiki/Negative_binomial_distribution
+[3]: https://www.ej-technologies.com/products/jprofiler/overview.html
+[4]: https://scalameter.github.io/
