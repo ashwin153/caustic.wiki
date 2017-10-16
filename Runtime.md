@@ -1,9 +1,9 @@
-# Transactions
+# Transaction
 A ```Transaction``` is represented by an [abstract-syntax tree][16]. A ```Literal``` corresponds to a "leaf" of this tree and an ```Expression``` corresponds to a "node". The runtime respects three different types of literals ```Real```, ```Text```, and ```Flag``` (corresponding to ```String```, ```Double```, and ```Boolean``` respectively) and thirty different kinds of expressions. With just these types and operations, the runtime is able to emulate a modern programming language complete with conditional branching, loops, and local variables.
 
 For example, the transaction ```write(text("x"), add(read(text("x")), real(1)))``` increments the counter ```x```. While this language is fully featured, it is extremely verbose and very unintuitive. In the next section, we'll implement a more convenient syntax for expressing transactions than these primitive syntax trees.
 
-# Databases
+# Database
 The runtime supports any asynchronous, transactional key-value store that satisfies the following interface. A ```Key``` is a unique ```String``` and a ```Revision``` is a tuple containing a version number and a literal value, which the runtime uses to implement [Multiversion Concurrency Control][2].
 
 ```scala
@@ -72,7 +72,7 @@ Transactions are executed through repeated partial evaluation, according to the 
 2. __Evaluate__: Recursively replace all expressions that have literal operands with their corresponding literal result. For example, ```add(real(1), sub(real(0), real(2)))``` returns ```real(-1)```. The result of all ```write```expressions is saved to a local buffer and all ```read``` expressions return the latest value of the key in either the local buffer or snapshot.  
 3. __Repeat__: Re-evaluate the transaction until it reduces to a single literal value. Because all expressions with literal operands return a literal value, all transactions eventually reduce to a literal.
 
-# Caches
+# Cache
 MVCC allows the runtime to cache incoherently without sacrificing data integrity. The runtime speculates about the value of a key by reading a potentially stale version from cache, and then validates the cached versions when they commit. Multilevel, write-through caching is directly integrated into the runtime. Caustic implements caching on any key-value store that supports the following interface.
 
 ```scala
