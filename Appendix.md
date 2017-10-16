@@ -40,6 +40,21 @@
 | ```store(n, v)```        | Stores the value ```v``` for the variable ```n```.                             |
 | ```write(k, v)```        | Writes the value ```v``` for the key ```k```.                                  |
 
+# Logical
+| Operation                | Description                                                                    |
+|:-------------------------|:-------------------------------------------------------------------------------|
+| ```and(x, y)```          | Equivalent to ```and(x, y)```.                                                 |
+| ```equal(x, y)```        | Equivalent to ```equal(x, y)```.                                               |
+| ```greaterEqual(x, y)``` | Equivalent to ```not(less(x, y))```.                                           |
+| ```greaterThan(x, y)```  | Equivalent to ```not(or(equal(x, y), less(x, y)))```.                          |          
+| ```lessEqual(x, y)```    | Equivalent to ```or(equal(x, y), less(x, y))```.                               |
+| ```lessThan(x, y)```     | Equivalent to ```less(x, y)```.                                                |
+| ```max(x, y)```          | Equivalent to ```branch(less(x, y), y, x)```.                                  |
+| ```min(x, y)```          | Equivalent to ```branch(less(x, y), x, y)```.                                  |
+| ```not(x)```             | Equivalent to ```not(x)```.                                                    |
+| ```notEqual(x, y)```     | Equivalent to ```not(equal(x, y))```.                                          |
+| ```or(x, y)```           | Equivalent to ```or(x, y)```.                                                  |
+
 # Math
 | Operation                | Description                                                                    |
 |:-------------------------|:-------------------------------------------------------------------------------|
@@ -81,18 +96,3 @@
 | ```matches(x, y)```      | Returns whether or not ```x``` matches the regex pattern ```y```.              |
 | ```slice(x, l)```        | Equivalent to ```slice(x, l, length(x))```.                                    |
 | ```slice(x, l, h)```     | Returns the substring of ```x``` between ```[l, h)```.                         |
-
-# Logical
-| Operation                | Description                                                                    |
-|:-------------------------|:-------------------------------------------------------------------------------|
-| ```and(x, y)```          | Equivalent to ```and(x, y)```.                                                 |
-| ```equal(x, y)```        | Equivalent to ```equal(x, y)```.                                               |
-| ```greaterEqual(x, y)``` | Equivalent to ```not(less(x, y))```.                                           |
-| ```greaterThan(x, y)```  | Equivalent to ```not(or(equal(x, y), less(x, y)))```.                          |          
-| ```lessEqual(x, y)```    | Equivalent to ```or(equal(x, y), less(x, y))```.                               |
-| ```lessThan(x, y)```     | Equivalent to ```less(x, y)```.                                                |
-| ```max(x, y)```          | Equivalent to ```branch(less(x, y), y, x)```.                                  |
-| ```min(x, y)```          | Equivalent to ```branch(less(x, y), x, y)```.                                  |
-| ```not(x)```                 | Equivalent to ```not(x)```.                                                |
-| ```notEqual(x, y)```     | Equivalent to ```not(equal(x, y))```.                                          |
-| ```or(x, y)```           | Equivalent to ```or(x, y)```.                                                  |
