@@ -2,8 +2,6 @@
 - MacBook Pro (Retina, 13-inch, Mid 2014)
 - 2.6 GHz Intel Core i5
 - 16 GB 1600 MHz DDR3
-
-# Tools
 - [JProfiler][3]
 - [Scalameter][4]
 
