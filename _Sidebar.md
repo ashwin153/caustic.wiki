@@ -1,9 +1,9 @@
 - [Overview](https://github.com/ashwin153/caustic/wiki)
 - Documentation
   - [User Guide](https://github.com/ashwin153/caustic/wiki/User-Guide)
-  - [Appendix](https://github.com/ashwin153/caustic/wiki/Appendix)
 - Implementation
   - [Runtime](https://github.com/ashwin153/caustic/wiki/Runtime)
+  - [Service](https://github.com/ashwin153/caustic/wiki/Service)
   - [Syntax](https://github.com/ashwin153/caustic/wiki/Syntax)
 - Performance
   - [Benchmarks](https://github.com/ashwin153/caustic/wiki/Benchmarks)
