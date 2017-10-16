@@ -5,10 +5,6 @@
 | ```real(1)```                  | Numeric literal.                                                         |
 | ```real(2.5)```                | Numeric literal.                                                         |
 | ```flag(true)```               | Boolean literal.                                                         |
-
-# Implicit Conversions
-| Operation                | Description                                                                    |
-|:-------------------------|:-------------------------------------------------------------------------------|
 | ```"Hello"```            | Equivalent to ```text("Hello")```.                                             |
 | ```1```                  | Equivalent to ```real(1.0)```.                                                 |
 | ```2.5```                | Equivalent to ```real(2.5)```.                                                 |
