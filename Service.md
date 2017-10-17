@@ -99,6 +99,7 @@ The ```caustic-service``` package exposes a more convenient interface for expres
 | ```mod(x, y)```          | Remainder of ```x``` divided by ```y```.                                       |
 | ```mul(x, y)```          | Product of ```x``` and ```y```.                                                |
 | ```neg(x)```             | Equivalent to ```sub(0, x)```.                                                 |
+| ```None```               | Null type.                                                                     |
 | ```not(x)```             | Equivalent to ```not(x)```.                                                    |
 | ```notEqual(x, y)```     | Equivalent to ```not(equal(x, y))```.                                          |
 | ```or(x, y)```           | Equivalent to ```or(x, y)```.                                                  |
