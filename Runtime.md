@@ -1,10 +1,21 @@
 # Transaction
-A ```Transaction``` is represented by an [abstract-syntax tree][16]. A ```Literal``` corresponds to a "leaf" of this tree and an ```Expression``` corresponds to a "node". The runtime respects three different types of literals ```Real```, ```Text```, and ```Flag``` (corresponding to ```String```, ```Double```, and ```Boolean``` respectively) and thirty different kinds of expressions. With just these types and operations, the runtime is able to emulate a modern programming language complete with conditional branching, loops, and local variables.
+A ```Transaction``` is represented by an [abstract-syntax tree][16]. A ```Literal``` corresponds to 
+a "leaf" of this tree and an ```Expression``` corresponds to a "node". The runtime respects three 
+different types of literals ```Real```, ```Text```, and ```Flag``` (corresponding to ```String```, 
+```Double```, and ```Boolean``` respectively) and thirty different kinds of expressions. With just 
+these types and operations, the runtime is able to emulate a modern programming language complete 
+with conditional branching, loops, and local variables.
 
-For example, the transaction ```write(text("x"), add(read(text("x")), real(1)))``` increments the counter ```x```. While this language is fully featured, it is extremely verbose and very unintuitive. In the next section, we'll implement a more convenient syntax for expressing transactions than these primitive syntax trees.
+For example, the transaction ```write(text("x"), add(read(text("x")), real(1)))``` increments the 
+counter ```x```. While this language is fully featured, it is extremely verbose and very 
+unintuitive. In the next section, we'll implement a more convenient syntax for expressing 
+transactions than these primitive syntax trees.
 
 # Database
-The runtime supports any asynchronous, transactional key-value store that satisfies the following interface. A ```Key``` is a unique ```String``` and a ```Revision``` is a tuple containing a version number and a literal value, which the runtime uses to implement [Multiversion Concurrency Control][2].
+The runtime supports any asynchronous, transactional key-value store that satisfies the following 
+interface. A ```Key``` is a unique ```String``` and a ```Revision``` is a tuple containing a version 
+number and a literal value, which the runtime uses to implement 
+[Multiversion Concurrency Control][2].
 
 ```scala
 /**
@@ -24,10 +35,10 @@ trait Database {
   ): Future[Map[Key, (Revision, Value)]]
 
   /**
-   * Asynchronously applies the specified changes if and only if the revisions 
-   * of the specified dependent keys remain their expected values and returns 
-   * an exception on conflict. The consistency, durability, and availability of 
-   * the system depends on the implementation of this "conditional" put operator.
+   * Asynchronously applies the specified changes if and only if the revisions of the specified 
+   * dependent keys remain their expected values and returns an exception on conflict. The 
+   * consistency, durability, and availability of the system depends on the implementation of this 
+   * "conditional" put operator.
    *
    * @param depends Version dependencies.
    * @param changes Updates.
@@ -41,14 +52,22 @@ trait Database {
 }
 ```
 ## Get
-Implementation of the ```get``` operation is relatively straightforward. It is equivalent to the following query in SQL and is a fundamental operation on any database. 
+Implementation of the ```get``` operation is relatively straightforward. It is equivalent to the 
+following query in SQL and is a fundamental operation on any database. 
 
 ```sql 
 SELECT version, value FROM table WHERE key IN (k0, ..., kn)
 ```
 
 ## Conditional Put
-Implementation of the ```cput``` operation is particularly challenging in a distributed database, because it requires some form of coordination between the various nodes involved in the execution of a transaction. Distributed databases generally use the following four techniques to implement conditional put. Each technique has its own advantages and disadvantages. For example, time-based methods enable strongly consistent snapshots (view of data at a *specific point in time*, prevents [write-skew anomalies](https://en.wikipedia.org/wiki/Snapshot_isolation#Definition)); however, they require extremely precise clocks or some other form of time synchronization ([NTP][9], [Marzullo's Algorithm][10], etc.) to mitigate the impact of clock drift across the database cluster.
+Implementation of the ```cput``` operation is particularly challenging in a distributed database, 
+because it requires some form of coordination between the various nodes involved in the execution of 
+a transaction. Distributed databases generally use the following four techniques to implement 
+conditional put. Each technique has its own advantages and disadvantages. For example, time-based 
+methods enable strongly consistent snapshots (view of data at a *specific point in time*, prevents 
+[write-skew anomalies](https://en.wikipedia.org/wiki/Snapshot_isolation#Definition)); however, they 
+require extremely precise clocks or some other form of time synchronization ([NTP][9], 
+[Marzullo's Algorithm][10], etc.) to mitigate the impact of clock drift across the database cluster.
 
 - **Two-Phase Commit (2PC)**: [MySQL][1], [Oracle][2]
 - **Time**: [Spanner][3], [Percolator][4]
@@ -56,9 +75,23 @@ Implementation of the ```cput``` operation is particularly challenging in a dist
 - **Paxos**: [Calvin][7], [Cassandra][8]
 
 ### Difficulty
-A conditional put operation *U* conflicts with *V* if either operation depends on a key that the other changes or if they both change the same key. Concurrent application of conflicting put operations can lead to data inconsistencies and race conditions. Given a set of potentially conflicting put operations, correct implementations will find a schedule such that no conflicting operations are ever performed simultaneously and optimal implementations will find a correct schedule with minimal [makespan][14]. We show below, by a reduction to graph coloring, that finding an optimal schedule is NP-Hard. Because the optimal schedule problem is intractable, most systems are concerned with solving the much weaker correct schedule problem. Even then, designing an efficient, fault-tolerant, and decentralized solution can be extremely challenging.
+A conditional put operation *U* conflicts with *V* if either operation depends on a key that the 
+other changes or if they both change the same key. Concurrent application of conflicting put 
+operations can lead to data inconsistencies and race conditions. Given a set of potentially 
+conflicting put operations, correct implementations will find a schedule such that no conflicting 
+operations are ever performed simultaneously and optimal implementations will find a correct 
+schedule with minimal [makespan][14]. We show below, by a reduction to graph coloring, that finding 
+an optimal schedule is NP-Hard. Because the optimal schedule problem is intractable, most systems 
+are concerned with solving the much weaker correct schedule problem. Even then, designing an 
+efficient, fault-tolerant, and decentralized solution can be extremely challenging.
 
-**Proof:** Construct a disjunctive graph *G* in which vertices represent put operations and undirected edges connect conflicting operations. The schedule of put operations with minimal makespan, can be found by [finding an acyclic orientation of *G* with the minimal longest path][11]. Because all edges of *G* are initially undirected by construction, finding the acyclic orientation with the minimal longest path is equivalent to finding an optimal graph coloring of *G* by the [Gallai–Hasse–Roy–Vitaver Theorem][12]. Because [graph coloring is NP-Complete][13], finding the schedule of operations with minimal makespan is NP-Hard.
+**Proof:** Construct a disjunctive graph *G* in which vertices represent put operations and 
+undirected edges connect conflicting operations. The schedule of put operations with minimal 
+makespan, can be found by [finding an acyclic orientation of *G* with the minimal longest path][11]. 
+Because all edges of *G* are initially undirected by construction, finding the acyclic orientation 
+with the minimal longest path is equivalent to finding an optimal graph coloring of *G* by the 
+[Gallai–Hasse–Roy–Vitaver Theorem][12]. Because [graph coloring is NP-Complete][13], finding the 
+schedule of operations with minimal makespan is NP-Hard.
 
 ### Resources
 - [DynamoDB Transactions](https://github.com/awslabs/dynamodb-transactions/blob/master/DESIGN.md)
@@ -68,12 +101,25 @@ A conditional put operation *U* conflicts with *V* if either operation depends o
 ## Execute
 Transactions are executed through repeated partial evaluation, according to the following procedure.
 
-1. __Fetch__: Call ```get``` on all keys that are read and written by the transaction, and add the returned revisions to a local snapshot. In order to guarantee snapshot isolation, ```get``` is only called when a key is read or written *for the first time*. By batching reads and writes and avoiding duplicate fetches, the runtime is guaranteed to perform a minimal number of roundtrips to and from the database. 
-2. __Evaluate__: Recursively replace all expressions that have literal operands with their corresponding literal result. For example, ```add(real(1), sub(real(0), real(2)))``` returns ```real(-1)```. The result of all ```write```expressions is saved to a local buffer and all ```read``` expressions return the latest value of the key in either the local buffer or snapshot.  
-3. __Repeat__: Re-evaluate the transaction until it reduces to a single literal value. Because all expressions with literal operands return a literal value, all transactions eventually reduce to a literal.
+1. __Fetch__: Call ```get``` on all keys that are read and written by the transaction, and add the 
+   returned revisions to a local snapshot. In order to guarantee snapshot isolation, ```get``` is 
+   only called when a key is read or written *for the first time*. By batching reads and writes and 
+   avoiding duplicate fetches, the runtime is guaranteed to perform a minimal number of roundtrips 
+   to and from the database. 
+2. __Evaluate__: Recursively replace all expressions that have literal operands with their 
+   corresponding literal result. For example, ```add(real(1), sub(real(0), real(2)))``` returns 
+   ```real(-1)```. The result of all ```write```expressions is saved to a local buffer and all 
+   ```read``` expressions return the latest value of the key in either the local buffer or snapshot.  
+3. __Repeat__: Re-evaluate the transaction until it reduces to a single literal value. Because all 
+   expressions with literal operands return a literal value, all transactions eventually reduce to a 
+   literal.
 
 # Cache
-MVCC allows the runtime to cache incoherently without sacrificing data integrity. The runtime speculates about the value of a key by reading a potentially stale version from cache, and then validates the cached versions when they commit. Multilevel, write-through caching is directly integrated into the runtime. Caustic implements caching on any key-value store that supports the following interface.
+MVCC allows the runtime to cache incoherently without sacrificing data integrity. The runtime 
+speculates about the value of a key by reading a potentially stale version from cache, and then 
+validates the cached versions when they commit. Multilevel, write-through caching is directly 
+integrated into the runtime. Caustic implements caching on any key-value store that supports the 
+following interface.
 
 ```scala
 /**
@@ -129,9 +175,16 @@ Cache coherency is maintaining according to the following protocol.
 - Keys are automatically updated after successful transactions.
 - Keys are automatically invalidated after conflicting transactions.
 
-While the implementation of caching is fault tolerant, it is particularly vulnerable to thrashing under contention. Consider if runtime ```A``` and runtime ```B``` read a key ```K``` from cache. ```A``` updates the value of ```K```, and then subsequently updates the value of ```K``` in cache. When ```B``` tries to update the value of ```K``` it will cause a conflict, and so it will subsequently invalidate ```K``` in cache.
+While the implementation of caching is fault tolerant, it is particularly vulnerable to thrashing 
+under contention. Consider if runtime ```A``` and runtime ```B``` read a key ```K``` from cache. 
+```A``` updates the value of ```K```, and then subsequently updates the value of ```K``` in cache. 
+When ```B``` tries to update the value of ```K``` it will cause a conflict, and so it will 
+subsequently invalidate ```K``` in cache.
 
-A potential solution might be to remove the invalidation step from the procedure; however, the implementation would no longer be fault tolerant. Consider if ```A``` updates ```K``` but fails to write the new value to cache. Now the value in cache will remain stale until its evicted, but a key under high contention may never be evicted from cache. 
+A potential solution might be to remove the invalidation step from the procedure; however, the 
+implementation would no longer be fault tolerant. Consider if ```A``` updates ```K``` but fails to 
+write the new value to cache. Now the value in cache will remain stale until its evicted, but a key 
+under high contention may never be evicted from cache. 
 
 [1]: https://dev.mysql.com/doc/refman/5.7/en/xa.html
 [2]: http://stackoverflow.com/a/1463943/1447029

@@ -1,5 +1,4 @@
 - [Overview](https://github.com/ashwin153/caustic/wiki)
-- [User Guide](https://github.com/ashwin153/caustic/wiki/User-Guide)
 - Implementation
   - [Runtime](https://github.com/ashwin153/caustic/wiki/Runtime)
   - [Service](https://github.com/ashwin153/caustic/wiki/Service)
