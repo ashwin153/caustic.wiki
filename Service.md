@@ -20,23 +20,28 @@ docker run -d -p 9090:9090 ashwin153/caustic ./pants run caustic-service/src/mai
 ```
 
 # Client
-A ```Client``` may either be a ```Connection``` or a ```Client```. A ```Connection``` is a direct connection to a server instance, and is the only way to connect to a ```standalone``` instance. A ```Cluster``` is a connection to all the instances in a ```Registry```, and is the recommended way to connect to a ```discoverable``` instance.
+A ```Client``` may either be a ```Connection``` or a ```Client```.
+
+- A ```Connection``` is a direct connection to a server instance, and is the only way to connect to a ```standalone``` instance.
 
 ```scala
-import caustic.service.client._
 val client = Connection("localhost", 9090)
+```
+
+-  A ```Cluster``` is a connection to all the instances in a ```Registry```, and is the recommended way to connect to a ```discoverable``` instance.
+
+```scala
 val registry = Registry("/path/to/application.conf")
 val client = Cluster(registry)
 ```
 
-Once a ```Client``` is constructed, it can be used to execute transactions.
+- Once a ```Client``` is established, it can be used to execute transactions.
 
 ```scala
-import caustic.service.client._
 client.execute(write("x", 3))
 ```
 
-Be sure to clean up when you're done!
+- Be sure to clean up when you're done!
 
 ```scala
 client.close()
