@@ -14,7 +14,7 @@ correspond to 1.3.1 release branch.
 
 The Yahoo! Cloud Serving Benchmark is now an industry standard for measuring the throughput and
 latency of databases on a variety of workloads. The following table describes the differences
-between each of the tested [workloads][9]. An implementation of Caustic in YCSB is available in a [fork][8] of the project. The following chart
+between each of the tested [workloads][8]. An implementation of Caustic in YCSB is available in a [fork][3] of the project. The following chart
 describes the difference in performance between Caustic + MySQL and MySQL alone.
 
 <img src="https://github.com/ashwin153/caustic/blob/master/caustic-assets/images/ycsb-throughput.png" width="49%" style="float: left"/>
