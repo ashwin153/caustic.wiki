@@ -26,7 +26,7 @@ between each of the tested workloads.
 An implementation of Caustic in YCSB is available in a [fork][3] of the project. The following chart
 describes the difference in performance between Caustic + MySQL and MySQL alone.
 
-![YCSB Throughput][4]
+![YCSB Throughput][4] ![YCSB Runtime][8]
 
 These benchmarks reveal that Caustic + MySQL benchmarks an astonishing four times worse than MySQL
 does by itself. Where does this disparity in performance come from? The YCSB implementation of MySQL 
@@ -81,3 +81,4 @@ written, the number of database reads and writes, and the latency of database re
 [5]: https://goo.gl/Z6x3Xg
 [6]: https://goo.gl/z83JzZ
 [7]: https://en.wikipedia.org/wiki/Negative_binomial_distribution
+[8]: https://github.com/ashwin153/caustic/blob/master/caustic-assets/images/ycsb-runtime.png
