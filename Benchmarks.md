@@ -26,15 +26,11 @@ between each of the tested workloads.
 An implementation of Caustic in YCSB is available in a [fork][3] of the project. The following chart
 describes the difference in performance between Caustic + MySQL and MySQL alone.
 
-; however, remember
-that the YCSB implementation of MySQL is __non transactional__. Much of the significant difference
-in performance can be explained by the transactional nature of queries in Caustic.
-
 ![YCSB Throughput][4]
 
 These benchmarks reveal that Caustic + MySQL benchmarks an astonishing four times worse than MySQL
 does by itself. Where does this disparity in performance come from? The YCSB implementation of MySQL 
-is __not transactional__ while queries in Caustic necessarily are. These transactional guarantees 
+is not transactional while queries in Caustic necessarily are. These transactional guarantees 
 come with a significant performance cost. Any key that is read by a transaction must be read again
 on commit to validate that the version has not changed, and any key that is written by a transaction
 must first be read to determine its current version number. Therefore, Caustic must perform
