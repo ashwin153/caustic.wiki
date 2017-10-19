@@ -14,7 +14,7 @@ correspond to 1.3.1 release branch.
 
 The Yahoo! Cloud Serving Benchmark is now an industry standard for measuring the throughput and
 latency of databases on a variety of workloads. The following table describes the differences
-between each of the tested [workloads][8]. An implementation of Caustic in YCSB is available in a [fork][3] of the project. The following chart
+between each of the tested [workloads][3]. An implementation of Caustic in YCSB is available in a [fork][4] of the project. The following chart
 describes the difference in performance between Caustic + MySQL and MySQL alone.
 
 <img src="https://github.com/ashwin153/caustic/blob/master/caustic-assets/images/ycsb-throughput.png" width="49%" style="float: left"/>
@@ -47,15 +47,15 @@ any part of the Caustic codebase.
 
 Before transactions can be executed, they must first be deserialized from their wire
 representations. Because this parsing phase must be performed for every transaction, it has a
-significant impact on the performance of the system. The results of the benchmarks show that the
+significant impact on the performance of the system. The [results][6] of the benchmarks show that the
 cost of transaction parsing increases __linearly__ with the size of the transaction.
  
 # Execution Latency
 - How does transaction execution degrade with transaction size?
 - How does transaction execution degrade under contention? 
 
-Execution latency is by far the most performance intensive part of the runtime. However, the results 
-of the benchmarks show that it too scales linearly with the size of the transaction. Therefore,
+Execution latency is by far the most performance intensive part of the runtime. However, the [results][6] 
+of the benchmarks show that it too scales __linearly__ with the size of the transaction. Therefore,
 Caustic adds a linearly overhead to the performance of any underlying database. 
 
 What happens to performance under contention? We may model the number of retries required to execute 
@@ -68,8 +68,8 @@ written, the number of database reads and writes, and the latency of database re
 
 [1]: https://www.ej-technologies.com/products/jprofiler/overview.html
 [2]: https://scalameter.github.io/
-[3]: https://github.com/ashwin153/YCSB
+[3]: https://github.com/brianfrankcooper/YCSB/wiki/Core-Workloads
+[4]: https://github.com/ashwin153/YCSB
 [5]: https://goo.gl/Z6x3Xg
 [6]: https://goo.gl/z83JzZ
 [7]: https://en.wikipedia.org/wiki/Negative_binomial_distribution
-[8]: https://github.com/brianfrankcooper/YCSB/wiki/Core-Workloads
