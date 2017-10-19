@@ -21,14 +21,13 @@ path to a configuration file that overrides the [default server configuration][1
 [further configuration parameters][2] are required for ```discoverable``` instances.
 
 ```
-./pants run caustic-service/src/main/scala:standalone /path/to/application.conf -- -Dprop=value
-```
-
-Servers are more easily run using Docker.
-
-```
-docker run -d -p 9090:9090 ashwin153/caustic ./pants run caustic-service/src/main/scala:standalone
-docker run -d -p 9090:9090 ashwin153/caustic ./pants run caustic-service/src/main/scala:discoverable
+docker run -d \                                           # Run as a background process.
+  -p 9090:9090 \                                          # Expose the server port.
+  -v /host/application.conf:/docker/application.conf      # Optionally map a config file.
+  ashwin153/caustic \                                     # Run the caustic container.
+  ./pants run caustic-service/src/main/scala:standalone \ # Bootstrap a standalone server.
+  /docker/application.conf                                # Optionally specify path to config file.
+  -- -Dsome.property=value -Dother.property=value         # Optionally override config properties.
 ```
 
 # Client
