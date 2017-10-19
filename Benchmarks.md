@@ -14,19 +14,11 @@ correspond to 1.3.1 release branch.
 
 The Yahoo! Cloud Serving Benchmark is now an industry standard for measuring the throughput and
 latency of databases on a variety of workloads. The following table describes the differences
-between each of the tested workloads.
-
-| Workload | Read (%)   | Update (%) | Insert (%) |
-|:--------:|:----------:|:----------:|:----------:|
-| A        | 0.50       | 0.95       | 0.00       |
-| B        | 0.95       | 0.05       | 0.00       |
-| C        | 1.00       | 0.00       | 0.00       |
-| D        | 0.95       | 0.00       | 0.05       |
-
-An implementation of Caustic in YCSB is available in a [fork][3] of the project. The following chart
+between each of the tested [workloads][9]. An implementation of Caustic in YCSB is available in a [fork][8] of the project. The following chart
 describes the difference in performance between Caustic + MySQL and MySQL alone.
 
-![YCSB Throughput][4] ![YCSB Runtime][8]
+<img src="https://goo.gl/8xVmv6" width="49%" style="float: left"/>
+<img src="https://goo.gl/SRyLRU" width="49%" style="float: right"/>
 
 These benchmarks reveal that Caustic + MySQL benchmarks an astonishing four times worse than MySQL
 does by itself. Where does this disparity in performance come from? The YCSB implementation of MySQL 
@@ -77,8 +69,7 @@ written, the number of database reads and writes, and the latency of database re
 [1]: https://www.ej-technologies.com/products/jprofiler/overview.html
 [2]: https://scalameter.github.io/
 [3]: https://github.com/ashwin153/YCSB
-[4]: https://github.com/ashwin153/caustic/blob/master/caustic-assets/images/ycsb-throughput.png
 [5]: https://goo.gl/Z6x3Xg
 [6]: https://goo.gl/z83JzZ
 [7]: https://en.wikipedia.org/wiki/Negative_binomial_distribution
-[8]: https://github.com/ashwin153/caustic/blob/master/caustic-assets/images/ycsb-runtime.png
+[8]: https://github.com/brianfrankcooper/YCSB/wiki/Core-Workloads
