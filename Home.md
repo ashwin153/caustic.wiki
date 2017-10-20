@@ -8,8 +8,8 @@ dominant among them, but even it has remained more or less the same for the past
 one other ubiquitous technology that hasn't significantly changed in the past four decades. Go 
 ahead, I'll wait.
 
-Caustic is a transactional programming language that interoperates with any key-value store that 
-boasts a programmable syntax and a performant runtime. 
+__Caustic is a transactional programming language that interoperates with any key-value store that 
+boasts a programmable syntax and a performant runtime.__
 
 # Features
 - __Uniform Interface__: While the underlying storage engine is pluggable, the external query
