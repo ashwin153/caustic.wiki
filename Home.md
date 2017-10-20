@@ -1,5 +1,3 @@
-Caustic is a performant, programmable, and interoperable database language. 
-
 # Introduction
 Recent years have seen a rapid proliferation in databases - each featuring their own unique 
 syntax, functionality, and quirks. But these databases were not popularized because of their 
