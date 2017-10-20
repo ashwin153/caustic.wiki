@@ -63,12 +63,12 @@ database.
 - What happens to performance under contention? 
 
 We may theoretically model the number retries required to successfully execute a transaction as a
-[negative binomial distribution][7] in which the probability of success *p* is the *contention 
+[negative binomial distribution][7] in which the probability of success ```p``` is the *contention 
 probability*. Therefore, ```A ~ 1 + NB(p, 1)``` is the distribution of total attempts. We 
 may then use known results about the negative binomial distribution, to make predictions 
 about the mean and variance of transaction execution latency under contention. 
 
-How exactly is this mysterious contention probability ```p``` defined? Consider two sets ```X``` and 
+What exactly is this mysterious contention probability ```p```? Consider two sets ```X``` and 
 ```Y``` each containing ```l``` integers selected uniformly at random from the set ```[0, n)```. 
 With what probability do ```X``` and ```Y``` have at least one element in common? Equivalently, we 
 may find the complement of the probability that ```X``` and ```Y``` have no elements in common. 
