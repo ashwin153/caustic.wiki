@@ -5,7 +5,7 @@ query languages, they were *in spite of them*. While their underlying storage en
 incredible advances and are capable of operating at an unfathomable scale, similar strides are 
 glaringly absent in the development of their respective query languages. SQL is by far the most 
 dominant among them, but even it has remained more or less the same for the past 43 years. Name 
-one other ubiquitous technology that hasn't significantly changed in the past four decades. Go 
+one other ubiquitous technology that hasn't changed significantly in the past four decades. Go 
 ahead, I'll wait.
 
 __Caustic is a transactional programming language that interoperates with any key-value store that 
