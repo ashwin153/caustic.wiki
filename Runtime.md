@@ -2,53 +2,7 @@
 A ```Transaction``` is represented by an [abstract-syntax tree][16]. A ```Literal``` corresponds to 
 a "leaf" of this tree and an ```Expression``` corresponds to a "node". The runtime respects three 
 different types of literals ```Real```, ```Text```, and ```Flag``` (corresponding to ```String```, 
-```Double```, and ```Boolean``` respectively) and thirty different kinds of expressions. With just 
-these types and operations, the runtime is able to emulate a modern programming language complete 
-with conditional branching, loops, and local variables.
-
-| Literal                  | Description                                                           |
-|:-------------------------|:----------------------------------------------------------------------|
-| ```flag(true)```         | Equivalent to ```bool```.                                             |
-| ```real(1.0)```          | Equivalent to ```double```.                                           |
-| ```text("foo")```        | Equivalent to ```string```.                                           |
-| ```none```               | Equivalent to ```null```.                                             |
-
-For example, the transaction ```write(text("x"), add(read(text("x")), real(1)))``` increments the 
-counter ```x```. While this language is fully featured, it is extremely verbose and very 
-unintuitive. In the next section, we'll implement a more convenient syntax for expressing 
-transactions than these primitive syntax trees.
-
-| Expression               | Description                                                           |
-|:-------------------------|:----------------------------------------------------------------------|
-| ```add(x, y)```          | Sum of ```x``` and ```y```.                                           |
-| ```both(x, y)```         | Bitwise AND of ```x``` and ```y```.                                   |
-| ```branch(c, p, f)```    | Executes ```p``` if ```c``` is true, or ```f``` otherwise.            |
-| ```cons(a, b)```         | Executes ```a``` and then ```b```.                                    |
-| ```contains(x, y)```     | Returns whether ```x``` contains ```y```.                             |
-| ```cos(x)```             | Cosine of ```x```.                                                    |
-| ```div(x, y)```          | Quotient of ```x``` and ```y```.                                      |
-| ```either(x, y)```       | Bitwise OR of ```x``` and ```y```.                                    |
-| ```equal(x, y)```        | Returns whether ```x``` and ```y``` are equal.                        |
-| ```floor(x)```           | Floor of ```x```.                                                     |
-| ```indexOf(x, y)```      | Returns the index of the first occurrence of ```y``` in ```x```.      |
-| ```length(x)```          | Returns the number of characters in ```x```.                          |
-| ```less(x, y)```         | Returns whether ```x``` is strictly less than ```y```.                |
-| ```load(n)```            | Loads the value of the variable ```n```.                              |
-| ```log(x)```             | Natural log of ```x```.                                               |
-| ```matches(x, y)```      | Returns whether or not ```x``` matches the regex pattern ```y```.     |
-| ```mod(x, y)```          | Remainder of ```x``` divided by ```y```.                              |
-| ```mul(x, y)```          | Product of ```x``` and ```y```.                                       |
-| ```negate(x)```          | Bitwise negation of ```x```.                                          |
-| ```pow(x, y)```          | Returns ```x``` raised to the power ```y```.                          |
-| ```prefetch(k)```        | Reads the values of the common delimited list of keys ```k```.        |
-| ```read(k)```            | Reads the value of the key ```k```.                                   |
-| ```repeat(c, b)```       | Repeatedly executes ```b``` while ```c``` is true.                    |
-| ```rollback(r)```        | Discards all writes and returns ```r```.                              |
-| ```sin(x)```             | Sine of ```x```.                                                      |
-| ```slice(x, l, h)```     | Returns the substring of ```x``` between ```[l, h)```.                |
-| ```store(n, v)```        | Stores the value ```v``` for the variable ```n```.                    |
-| ```sub(x, y)```          | Difference of ```x``` and ```y```.                                    |
-| ```write(k, v)```        | Writes the value ```v``` for the key ```k```.                         |
+```Double```, and ```Boolean``` respectively) and twenty-nine different kinds of expressions. 
 
 # Database
 The runtime supports any asynchronous, transactional key-value store that satisfies the following 
@@ -156,9 +110,9 @@ Transactions are executed through repeated partial evaluation, according to the 
 # Cache
 MVCC allows the runtime to cache incoherently without sacrificing data integrity. The runtime 
 speculates about the value of a key by reading a potentially stale version from cache, and then 
-validates the cached versions when they commit. Multilevel, write-through caching is directly 
-integrated into the runtime. Caustic implements caching on any key-value store that supports the 
-following interface.
+validates the cached versions on commit. Multilevel, write-through caching is directly integrated 
+into the runtime. Caustic implements caching on any key-value store that supports the following 
+interface.
 
 ```scala
 /**
@@ -205,6 +159,8 @@ trait Cache extends Database {
   def invalidate(keys: Set[Key])(
     implicit ec: ExecutionContext
   ): Future[Unit]
+
+}
 ```
 
 ## Coherency
