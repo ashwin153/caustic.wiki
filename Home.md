@@ -1,6 +1,6 @@
-# Motivation
 Caustic is a performant, programmable, and interoperable database language. 
 
+# Motivation
 Recent years have seen incredible advances in storage technologies and an explosion in the sheer 
 number of databases - each featuring their own unique syntax, functionality, and quirks. Their 
 designers are primarily focused on developing high-performance storage engines, and, as a result, 
