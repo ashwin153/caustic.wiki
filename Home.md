@@ -10,12 +10,22 @@ dominant among them, but even it has remained more or less the same for the past
 one other ubiquitous technology that hasn't significantly changed in the past four decades. Go 
 ahead, I'll wait.
 
-Caustic is a transactional programming language that interoperates with any key-value store. It 
-boasts a programmable syntax and a performant runtime. It exposes a consistent query language
-over pluggable storage engines. It features constructs like loops, conditionals, and functions 
-that have existed in modern programming languages for at least a few decades, but still have not 
-yet found their way into the SQL specification. It is transactionally consistent, so programs 
-may be distributed arbitrarily and executed concurrently.
+Caustic is a transactional programming language that interoperates with any key-value store that 
+boasts a programmable syntax and a performant runtime. 
+
+# Features
+- __Uniform Interface__: While the underlying storage engine is pluggable, the external query
+  language always remains consistent. This enables developers to select a database that best
+  suits their use case, without worrying about how they will interface with it.
+- __Turing Completeness__: Arbitrary limitations of traditional query languages force 
+  developers to write two programs - one that interacts with the database and another that
+  interacts with data. Caustic provides constructs like loops, conditionals, and functions 
+  that have existed in modern programming languages for at least a few decades but are
+  absent in most common query languages, to allow developers to write a single program
+  that performs both tasks.
+- __Transactional Consistency__: Caustic guarantees that programs will be transactionally
+  executed. Therefore, programs may be distributed arbitrarily and executed concurrently
+  without any explicit synchronization.
 
 # Contributors
 - Ashwin Madavan: <ashwin.madavan@gmail.com>
