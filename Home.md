@@ -1,6 +1,6 @@
 Caustic is a performant, programmable, and interoperable database language. 
 
-# Motivation
+# Introduction
 Recent years have seen a rapid proliferation in databases - each featuring their own unique 
 syntax, functionality, and quirks. But these databases were not popularized because of their 
 query languages, they were *in spite of them*. While their underlying storage engines have made 
