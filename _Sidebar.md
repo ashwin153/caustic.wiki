@@ -1,7 +1,6 @@
 - [Overview](https://github.com/ashwin153/caustic/wiki)
 - Implementation
   - [Runtime](https://github.com/ashwin153/caustic/wiki/Runtime)
-  - [Service](https://github.com/ashwin153/caustic/wiki/Service)
   - [Syntax](https://github.com/ashwin153/caustic/wiki/Syntax)
 - Performance
   - [Benchmarks](https://github.com/ashwin153/caustic/wiki/Benchmarks)
