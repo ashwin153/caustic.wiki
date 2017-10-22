@@ -160,7 +160,7 @@ trait Cache extends Database {
 ## Coherency
 Cache coherency is maintaining according to the following protocol.
 
-- Keys are updated on cache miss.
+- Keys are updated on cache fetch miss.
 - Keys are automatically updated after successful transactions.
 - Keys are automatically invalidated after conflicting transactions.
 
