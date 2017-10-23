@@ -4,24 +4,10 @@ information about bootstrapping and using the build system. Build artifacts are 
 [Sonatype Nexus][3] and are synced to [Maven Central][4].
 
 # Pants
-- Build and run a standalone server.
-
 ```
-./pants run caustic-service/src/main/scala:standalone
-./pants run caustic-service/src/main/scala:standalone /path/to/application.conf
-```
-
-- Build and run a discoverable server.
-
-```
-./pants run caustic-service/src/main/scala:discoverable
-./pants run caustic-service/src/main/scala:discoverable /path/to/application.conf
-```
-
-- Open a client in a REPL.
-
-```
-./pants repl caustic-service/src/main/scala:client
+./pants compile caustic-runtime/src/main/scala
+./pants run caustic-runtime/src/main/scala:server /path/to/application.conf
+./pants repl caustic-runtime/src/main/scala
 ```
 
 # Docker
