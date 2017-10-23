@@ -32,12 +32,12 @@ VBoxManage modifyvm “default” –nic3 bridged –bridgeadapter3 en0
 docker-machine ip
 ```
 
-4. Start the Docker machine, and run a standalone Caustic server.
+4. Start the Docker machine, and run a server.
 
 ```
 docker-machine start
 eval $(docker-machine env)
-docker run -d -p 9090:9090 ashwin153/caustic ./pants run caustic-service/src/main/scala:standalone
+docker run -d -p 9090:9090 ashwin153/caustic ./pants run caustic-runtime/src/main/scala:server
 ```
 
 [1]: https://www.pantsbuild.org/
