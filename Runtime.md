@@ -168,12 +168,10 @@ While the implementation of caching is fault tolerant, it is particularly vulner
 under contention. Consider if runtime ```A``` and runtime ```B``` read a key ```K``` from cache. 
 ```A``` updates the value of ```K```, and then subsequently updates the value of ```K``` in cache. 
 When ```B``` tries to update the value of ```K``` it will cause a conflict, and so it will 
-subsequently invalidate ```K``` in cache.
-
-A potential solution might be to remove the invalidation step from the procedure; however, the 
-implementation would no longer be fault tolerant. Consider if ```A``` updates ```K``` but fails to 
-write the new value to cache. Now the value in cache will remain stale until its evicted, but a key 
-under high contention may never be evicted from cache. 
+subsequently invalidate ```K``` in cache. A potential solution might be to remove the invalidation 
+step from the procedure; however, the implementation would no longer be fault tolerant. Consider if 
+```A``` updates ```K``` but fails to write the new value to cache. Now the value in cache will 
+remain stale until its evicted, but a key under high contention may never be evicted from cache. 
 
 # Transaction
 A ```Transaction``` is represented by an [abstract-syntax tree][16]. A ```Literal``` corresponds to 
