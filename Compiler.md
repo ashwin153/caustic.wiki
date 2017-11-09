@@ -1,6 +1,6 @@
-While the language exposed by the ```caustic-runtime``` is robust, it is insufficient for expressing
-complex transactions because it is verbose and error prone. In this section, we'll introduce the
-```Caustic``` programming language and its corresponding compiler.
+While the language exposed by the runtime is robust, it is insufficient for expressing complex 
+transactions because it is verbose and specialized. The Caustic language reintroduces familiar
+idioms from imperative programming to simplify the expression of transactions.
 
 # What's Wrong With SQL?
 While SQL has enjoyed remarkable popularity over the past four decades, the language is inherently
@@ -23,6 +23,5 @@ specific frontends that hide the SQL in our regular every-day programming langua
 protocol for talking to relational databases." If SQL is just a transport layer, then why use it at
 all? Why would programmers prefer using language-specific frontends if not because of deficiencies
 in the SQL language?
-
 
 [1]: https://stackoverflow.com/a/2497377/1447029
