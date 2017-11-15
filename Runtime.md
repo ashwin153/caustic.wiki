@@ -88,7 +88,6 @@ is maintaining by augmenting steps (1) and (4) in the transaction execution proc
   the transaction. Whenever a transaction is committed unsuccessfully, call ```invalidate``` on all
   keys with conflicting revisions.
 
-## Thrashing
 While the implementation of caching is fault tolerant and correct, it is particularly vulnerable to 
 thrashing under contention. Consider if runtime ```A``` and runtime ```B``` read a key ```K``` from 
 cache. Suppose ```A``` updates the value of ```K```, and then subsequently updates the value of 
