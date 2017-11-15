@@ -1,12 +1,33 @@
 # Runtime
-The __runtime__ executes transactions on any key-value store that supports ```get``` and ```cput```.
-A ```get``` retrieves the values of a set of keys and a ```cput``` *conditionally* updates a set of
-keys if and only if a set of dependent keys remain unchanged. Internally, the runtime tracks changes 
-to keys using [Multiversion Concurrency Control][1]. Each key is associated with a monotonically 
-increasing version number that is incremented each time that a key is modified. The runtime executes 
-transactions with snapshot isolation, so they are guaranteed to be __serializable__. Serializable 
-transactions have the same effect when they are executed concurrently as they would if they were 
-executed sequentially.
+The __runtime__ can ```execute``` transactions on any key-value store that supports ```get``` and 
+```cput```. A ```get``` retrieves the values of a set of keys and a ```cput``` *conditionally* 
+updates a set of keys if and only if a set of dependent keys remain unchanged. Internally, the 
+runtime tracks changes to keys using [Multiversion Concurrency Control][1]. Each key is associated 
+with a monotonically increasing version number that is incremented each time that a key is modified. 
+A __revision__ is a versioned value. Transactions are executed through repeated partial evaluation, 
+according to the following procedure.
+
+1. __Retrieve__: Call ```get``` on all keys that are read and written by the transaction, and add 
+   the returned revisions to a local snapshot. In order to guarantee snapshot isolation, ```get``` 
+   is only called when a key is read or written *for the first time*. By batching reads and writes 
+   and avoiding duplicate fetches, the runtime is guaranteed to perform a minimal number of 
+   roundtrips to and from the database. 
+2. __Evaluate__: Recursively replace all expressions that have literal operands with their 
+   corresponding literal result. For example, ```add(real(1), sub(real(0), real(2)))``` returns 
+   ```real(-1)```. The result of all ```write```expressions is saved to a local buffer and the 
+   result of all ```read``` expressions is the latest value of the key in either the local buffer or 
+   snapshot.  
+3. __Repeat__: Re-evaluate the transaction until it reduces to a single literal value. Because all 
+   expressions with literal operands return a literal value, all transactions eventually reduce to a 
+   literal.
+4. __Commit__: Call ```cput``` on all keys that are written by the transaction conditioned on all
+   the keys that are read *or* written by the transaction remaining unchanged.
+
+## Serializable
+Because the runtime executes transactions with snapshot isolation, transactions are guaranteed to be 
+__serializable__. Serializability implies that concurrent execution has the *same effect* as 
+sequential execution. It is from this property that the runtime derives its guarantee that 
+transaction execution will be robust against race conditions.
 
 ## Transaction
 A __transaction__ is an abstract syntax tree that is composed of literals and expressions. A
@@ -46,24 +67,6 @@ expressions. The following table enumerates all the supported expressions.
 | ```store(n, v)```        | Stores the value ```v``` for the variable ```n```.                    |
 | ```sub(x, y)```          | Difference of ```x``` and ```y```.                                    |
 | ```write(k, v)```        | Writes the value ```v``` for the key ```k```.                         |
-
-## Execution
-Transactions are executed through repeated partial evaluation, according to the following procedure.
-
-1. __Retrieve__: Call ```get``` on all keys that are read and written by the transaction, and add 
-   the returned revisions to a local snapshot. In order to guarantee snapshot isolation, ```get``` 
-   is only called when a key is read or written *for the first time*. By batching reads and writes 
-   and avoiding duplicate fetches, the runtime is guaranteed to perform a minimal number of 
-   roundtrips to and from the database. 
-2. __Evaluate__: Recursively replace all expressions that have literal operands with their 
-   corresponding literal result. For example, ```add(real(1), sub(real(0), real(2)))``` returns 
-   ```real(-1)```. The result of all ```write```expressions is saved to a local buffer and all 
-   ```read``` expressions return the latest value of the key in either the local buffer or snapshot.  
-3. __Repeat__: Re-evaluate the transaction until it reduces to a single literal value. Because all 
-   expressions with literal operands return a literal value, all transactions eventually reduce to a 
-   literal.
-4. __Commit__: Call ```cput``` on all keys that are written by the transaction conditioned on all
-   the keys that are read *or* written by the transaction remaining unchanged.
 
 ## Caching
 One of the many benefits of Multiversion Concurrency Control is that it allows the runtime to cache 
