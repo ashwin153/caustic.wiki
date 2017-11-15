@@ -2,16 +2,18 @@
 The __runtime__ can ```execute``` transactions on any key-value store that supports ```get``` and 
 ```cput```. A ```get``` retrieves the revisions of a set of keys and a ```cput``` *conditionally* 
 updates a set of keys if and only if a set of dependent revisions do not cause conflicts.
+
 Internally, the runtime tracks changes to keys using [Multiversion Concurrency Control][1]. Each
 key is associated with a __revision__, or versioned value, whose version number is incremented 
 each time that that its value is modified. A revision of a key ```A``` __conflicts__ with 
 ```B``` if the version of ```A``` is greater than ```B```. Conflict is an asymmetric relation; 
-if ```A``` conflicts with ```B```, then ```B``` does not conflict with ```A```. A __transaction__
-is an abstract syntax tree, and is composed of literals and expressions. A__literal__ is a 
-primitive value of type ```flag```, ```real```, ```text```, or ```none```. These types correspond 
-to ```boolean```, ```double```, ```string```, and ```null``` respectively in most modern 
-programming languages. An __expression__ corresponds to a transformation applied to a literal or 
-to the result of other expressions. The following table enumerates all the supported expressions.
+if ```A``` conflicts with ```B```, then ```B``` does not conflict with ```A```. 
+
+A __transaction__ is an abstract syntax tree, and is composed of literals and expressions. 
+A__literal__ is a primitive value of type ```flag```, ```real```, ```text```, or ```none```. These
+types correspond to ```boolean```, ```double```, ```string```, and ```null``` respectively in most
+modern programming languages. An __expression__ corresponds to a transformation applied to a literal 
+or to the result of other expressions. The following table enumerates all the supported expressions.
 
 | Expression               | Description                                                           |
 |:-------------------------|:----------------------------------------------------------------------|
