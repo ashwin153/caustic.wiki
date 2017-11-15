@@ -40,7 +40,7 @@ of other expressions. The following table enumerates all the supported expressio
 
 # Revision
 Changes to keys are detected using [multiversion concurrency control][1]. Each key is associated 
-with a __revision__, or versioned value, whose version number is incremented each time that that its 
+with a __revision__, or versioned value, whose version number is incremented each time that its 
 value is modified. A revision ```A``` __conflicts__ with ```B``` if the version of ```A``` is greater 
 than ```B```, and ```A``` and ```B``` correspond to the same key. Conflict is an 
 [asymmetric relation][2]; if ```A``` conflicts with ```B```, then ```B``` does not conflict with 
