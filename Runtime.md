@@ -1,13 +1,34 @@
 # Runtime
 The __runtime__ can ```execute``` transactions on any key-value store that supports ```get``` and 
-```cput```. 
+```cput```. A ```get``` retrieves the revisions of a set of keys a ```cput``` *conditionally* 
+updates a set of keys if and only if a set of dependent revisions do not cause conflicts. Given 
+these implementations, the runtime will ```execute``` transactions according to the following
+procedure.
 
+1. __Retrieve__: Call ```get``` on all keys that are read and written by the transaction, and add 
+   the returned revisions to a local snapshot. In order to guarantee snapshot isolation, ```get``` 
+   is only called when a key is read or written *for the first time*. By batching reads and writes 
+   and avoiding duplicate fetches, the runtime is guaranteed to perform a minimal number of 
+   roundtrips to and from the database. 
+2. __Evaluate__: Recursively replace all expressions that have literal operands with their 
+   corresponding literal result. For example, ```add(real(1), sub(real(0), real(2)))``` returns 
+   ```real(-1)```. The result of all ```write```expressions is saved to a local buffer and the 
+   result of all ```read``` expressions is the latest value of the key in either the local buffer or 
+   snapshot.  
+3. __Repeat__: Re-evaluate the transaction until it reduces to a single literal value. Because all 
+   expressions with literal operands return a literal value, all transactions eventually reduce to a 
+   literal.
+4. __Commit__: Call ```cput``` on all keys that are written by the transaction conditioned on all
+   the keys that are read *or* written by the transaction remaining unchanged.
+
+## Revisions
 Internally, the runtime tracks changes to keys using [Multiversion Concurrency Control][1]. Each
 key is associated with a __revision__, or versioned value, whose version number is incremented 
 each time that that its value is modified. A revision of a key ```A``` __conflicts__ with 
 ```B``` if the version of ```A``` is greater than ```B```. Conflict is an asymmetric relation; 
 if ```A``` conflicts with ```B```, then ```B``` does not conflict with ```A```.
 
+## Transactions
 A __transaction__ is an abstract syntax tree that is composed of literals and expressions. A
 __literal__ is a primitive value of type ```flag```, ```real```, ```text```, or ```none```. These
 types correspond to ```boolean```, ```double```, ```string```, and ```null``` respectively in most
@@ -47,25 +68,7 @@ expressions.
 | ```sub(x, y)```          | Difference of ```x``` and ```y```.                                    |
 | ```write(k, v)```        | Writes the value ```v``` for the key ```k```.                         |
 
-A ```get``` retrieves the revisions of a set of keys a ```cput``` *conditionally* updates a set 
-of keys if and only if a set of dependent revisions do not cause conflicts. Given these 
-implementations, the runtime will ```execute``` transactions according to the following procedure.
 
-1. __Retrieve__: Call ```get``` on all keys that are read and written by the transaction, and add 
-   the returned revisions to a local snapshot. In order to guarantee snapshot isolation, ```get``` 
-   is only called when a key is read or written *for the first time*. By batching reads and writes 
-   and avoiding duplicate fetches, the runtime is guaranteed to perform a minimal number of 
-   roundtrips to and from the database. 
-2. __Evaluate__: Recursively replace all expressions that have literal operands with their 
-   corresponding literal result. For example, ```add(real(1), sub(real(0), real(2)))``` returns 
-   ```real(-1)```. The result of all ```write```expressions is saved to a local buffer and the 
-   result of all ```read``` expressions is the latest value of the key in either the local buffer or 
-   snapshot.  
-3. __Repeat__: Re-evaluate the transaction until it reduces to a single literal value. Because all 
-   expressions with literal operands return a literal value, all transactions eventually reduce to a 
-   literal.
-4. __Commit__: Call ```cput``` on all keys that are written by the transaction conditioned on all
-   the keys that are read *or* written by the transaction remaining unchanged.
 
 Because the runtime executes transactions with snapshot isolation, transactions are guaranteed to be 
 __serializable__. Serializability implies that concurrent execution has the *same effect* as 
