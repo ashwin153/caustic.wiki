@@ -1,4 +1,4 @@
-# Transactions
+# Transaction
 A __transaction__ is an abstract syntax tree, and is composed of literals and expressions. 
 A __literal__ is a primitive value of type ```flag```, ```real```, ```text```, or ```none```. These
 types correspond to ```boolean```, ```double```, ```string```, and ```null``` respectively in most
@@ -37,7 +37,7 @@ or to the result of other expressions. The following table enumerates all the su
 | ```sub(x, y)```          | Difference of ```x``` and ```y```.                                    |
 | ```write(k, v)```        | Writes the value ```v``` for the key ```k```.                         |
 
-# Revisions
+# Revision
 Changes to keys are detected using [multiversion concurrency control][1]. Each key is associated 
 with a __revision__, or versioned value, whose version number is incremented each time that that its 
 value is modified. A revision ```A``` __conflicts__ with ```B``` if the version of ```A``` is greater 
