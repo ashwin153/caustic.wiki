@@ -1,16 +1,15 @@
-# Runtime
 The __runtime__ can ```execute``` transactions on any key-value store that supports ```get``` and 
 ```cput```. A ```get``` retrieves the revisions of a set of keys and a ```cput``` *conditionally* 
 updates a set of keys if and only if a set of dependent revisions do not cause conflicts.
 
-## Revision
+# Revision
 Internally, the runtime tracks changes to keys using [multiversion concurrency control][1]. Each
 key is associated with a __revision__, or versioned value, whose version number is incremented 
 each time that that its value is modified. A revision of a key ```A``` __conflicts__ with 
 ```B``` if the version of ```A``` is greater than ```B```. Conflict is an [asymmetric relation][2]; 
 if ```A``` conflicts with ```B```, then ```B``` does not conflict with ```A```. 
 
-## Transaction
+# Transaction
 A __transaction__ is an abstract syntax tree, and is composed of literals and expressions. 
 A __literal__ is a primitive value of type ```flag```, ```real```, ```text```, or ```none```. These
 types correspond to ```boolean```, ```double```, ```string```, and ```null``` respectively in most
@@ -49,7 +48,7 @@ or to the result of other expressions. The following table enumerates all the su
 | ```sub(x, y)```          | Difference of ```x``` and ```y```.                                    |
 | ```write(k, v)```        | Writes the value ```v``` for the key ```k```.                         |
 
-## Execution
+# Execution
 Given correct implementations of ```get``` and ```cput```, the runtime will ```execute``` 
 transactions according to the following procedure. Because the runtime executes transactions with 
 [snapshot isolation][3], transactions are guaranteed to be serializable. Serializability implies 
@@ -72,7 +71,7 @@ serializable transactions are robust against race conditions.
 4. __Commit__: Call ```cput``` on all keys that are written by the transaction conditioned on all
    the keys that are read *or* written by the transaction remaining unchanged.
 
-## Caching
+# Caching
 One of the many benefits of Multiversion Concurrency Control is that it allows the runtime to cache 
 incoherently without sacrificing data integrity. The runtime may speculate about the value of a key 
 by reading a potentially stale version from cache, and then validate the cached version on commit. 
@@ -81,7 +80,7 @@ caching on any key-value store that supports ```fetch```, ```update```, and ```i
 ```fetch``` retrieves a set of keys, an ```update``` unconditionally changes a set of keys, and
 ```invalidate``` deletes a set of keys. 
 
-### Coherency
+## Coherency
 Cache coherency is maintaining by augmenting steps (1) and (4) in the transaction execution
 procedure.
 
@@ -92,7 +91,7 @@ procedure.
    the transaction. Whenever a transaction is committed unsuccessfully, call ```invalidate``` on all
    keys with conflicting revisions.
 
-### Thrashing
+## Thrashing
 While the implementation of caching is fault tolerant and correct, it is particularly vulnerable to 
 thrashing under contention. Consider if runtime ```A``` and runtime ```B``` read a key ```K``` from 
 cache. Suppose ```A``` updates the value of ```K```, and then subsequently updates the value of 
