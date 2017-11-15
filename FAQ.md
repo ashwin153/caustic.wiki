@@ -48,25 +48,26 @@ with the minimal longest path is equivalent to finding an optimal graph coloring
 schedule of operations with minimal makespan is NP-Hard.
 
 # Has this been done before?
-[Software transactional memory][16] (STM) solutions have existed for a while. Caustic 
+[Software transactional memory][16] (STM) systems have existed for a while. Caustic 
 differentiates itself by being more programmable, performant, and interoperable.
 
-- Programmability: Unlike most other STM implementations, Caustic features its own programming
+- Programmability: Unlike most other STM systems, Caustic features its own programming
   language. Therefore, it does not suffer from the same syntactic limitations that plague STM
   systems. Caustic provides a number of features like conditional branching, static types, 
   functions, variables, and objects that are useful primitives for building complex 
   applications. It's a little subjective, but Caustic programs generally tend to be much 
   shorter and more maintainable then those written in comparable systems.
-- Interoperability: STM implementations traditionally impose significant requirements on the
+- Interoperability: STM systems traditionally impose significant requirements on the
   underlying storage system. In contrast, Caustic requires the underlying key-value store to
   support just two operations ```get``` and ```cput```. Because databases typically have their
   own incompatible query languages, a choice of database is effectively permanent. Caustic
   provides a robustness that is uncommon in most STM systems.
 - Performance: Caustic performs a number of optimizations to significantly improve the performance
-  of transaction execution. For example, Caustic batches *as many as possible* reads and *all*
-  writes within a transaction. Consider a simple social network application. Whenever a user logs
-  on, the system will need to fetch their information, friends, news feed, etc. With Caustic, all
-  this data will be retrieved *simultaneously* instead of *sequentially*.
+  of transaction execution, that are absent in many comparable systems. For example, Caustic
+  batches *as many as possible* reads and *all* writes within a transaction. Consider a simple 
+  social network application. Whenever a user logs on, the system will need to fetch their 
+  information, friends, news feed, etc. With Caustic, all this data will be retrieved 
+  *simultaneously* instead of *sequentially*.
 
 The most similar competitor to Caustic was SQLite4, which attempted to recover a transactional SQL 
 interface over arbitrary key-value stores. However, the authors of SQLite4 [admitted defeat][15]. 
