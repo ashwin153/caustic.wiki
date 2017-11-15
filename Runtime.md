@@ -1,15 +1,4 @@
-The __runtime__ can ```execute``` transactions on any key-value store that supports ```get``` and 
-```cput```. A ```get``` retrieves the revisions of a set of keys and a ```cput``` *conditionally* 
-updates a set of keys if and only if a set of dependent revisions do not cause conflicts.
-
-# Revision
-Internally, the runtime tracks changes to keys using [multiversion concurrency control][1]. Each
-key is associated with a __revision__, or versioned value, whose version number is incremented 
-each time that that its value is modified. A revision of a key ```A``` __conflicts__ with 
-```B``` if the version of ```A``` is greater than ```B```. Conflict is an [asymmetric relation][2]; 
-if ```A``` conflicts with ```B```, then ```B``` does not conflict with ```A```. 
-
-# Transaction
+# Transactions
 A __transaction__ is an abstract syntax tree, and is composed of literals and expressions. 
 A __literal__ is a primitive value of type ```flag```, ```real```, ```text```, or ```none```. These
 types correspond to ```boolean```, ```double```, ```string```, and ```null``` respectively in most
@@ -48,15 +37,23 @@ or to the result of other expressions. The following table enumerates all the su
 | ```sub(x, y)```          | Difference of ```x``` and ```y```.                                    |
 | ```write(k, v)```        | Writes the value ```v``` for the key ```k```.                         |
 
+# Revisions
+Changes to keys are detected using [multiversion concurrency control][1]. Each key is associated 
+with a __revision__, or versioned value, whose version number is incremented each time that that its 
+value is modified. A revision ```A``` __conflicts__ with ```B``` if the version of ```A``` is greater 
+than ```B```, and ```A``` and ```B``` correspond to the same key. Conflict is an 
+[asymmetric relation][2]; if ```A``` conflicts with ```B```, then ```B``` does not conflict with 
+```A```. 
+
 # Execution
+The __runtime__ can ```execute``` transactions on any key-value store that supports ```get``` and 
+```cput```. A ```get``` retrieves the revisions of a set of keys and a ```cput``` *conditionally* 
+updates a set of keys if and only if the a set of dependent revisions do not conflict. 
 Given correct implementations of ```get``` and ```cput```, the runtime will ```execute``` 
-transactions according to the following procedure. Because the runtime executes transactions with 
-[snapshot isolation][3], transactions are guaranteed to be serializable. Serializability implies 
-that concurrent execution has the same effect as sequential execution. In other words, 
-serializable transactions are robust against race conditions.
+transactions according to the following procedure.
 
 1. __Retrieve__: Call ```get``` on all keys that are read and written by the transaction, and add 
-   the returned revisions to a local snapshot. In order to guarantee snapshot isolation, ```get``` 
+   the returned revisions to a local snapshot. In order to guarantee [snapshot isolation][3], ```get``` 
    is only called when a key is read or written *for the first time*. By batching reads and writes 
    and avoiding duplicate fetches, the runtime is guaranteed to perform a minimal number of 
    roundtrips to and from the database. 
@@ -71,8 +68,11 @@ serializable transactions are robust against race conditions.
 4. __Commit__: Call ```cput``` on all keys that are written by the transaction conditioned on all
    the keys that are read *or* written by the transaction remaining unchanged.
 
+Because the runtime executes transactions with snapshot isolation, transactions are guaranteed to be serializable. Serializability implies that concurrent execution has the same effect as sequential 
+execution. Therefore, serializable transactions are robust against race conditions.
+
 # Caching
-One of the many benefits of Multiversion Concurrency Control is that it allows the runtime to cache 
+One of the many benefits of multiversion concurrency control is that it allows the runtime to cache 
 incoherently without sacrificing data integrity. The runtime may speculate about the value of a key 
 by reading a potentially stale version from cache, and then validate the cached version on commit. 
 Multilevel, write-through caching is directly integrated into the runtime. Caustic implements 
