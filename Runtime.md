@@ -3,7 +3,7 @@ The __runtime__ can ```execute``` transactions on any key-value store that suppo
 ```cput```. A ```get``` retrieves the revisions of a set of keys and a ```cput``` *conditionally* 
 updates a set of keys if and only if a set of dependent revisions do not cause conflicts.
 
-Internally, the runtime tracks changes to keys using [Multiversion Concurrency Control][1]. Each
+Internally, the runtime tracks changes to keys using [multiversion concurrency control][1]. Each
 key is associated with a __revision__, or versioned value, whose version number is incremented 
 each time that that its value is modified. A revision of a key ```A``` __conflicts__ with 
 ```B``` if the version of ```A``` is greater than ```B```. Conflict is an [asymmetric relation][2]; 
