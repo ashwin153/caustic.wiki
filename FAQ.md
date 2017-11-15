@@ -47,6 +47,16 @@ with the minimal longest path is equivalent to finding an optimal graph coloring
 [Gallai–Hasse–Roy–Vitaver Theorem][12]. Because [graph coloring is NP-Complete][13], finding the 
 schedule of operations with minimal makespan is NP-Hard.
 
+# How is this different from an [ORM][14]?
+At a high level, both Caustic and ORMs try to expose more convenient interfaces for accessing
+and modifying entries in a database. They both provide a mapping between the representation of data 
+on disk and in a programming language of choice. Unlike a traditional ORM, however, Caustic is not
+limited by deficiencies in the underlying database query language. Caustic provides a number of 
+features, including conditional branching, static types, functions, and variables, that are absent 
+in most ORMs. Caustic also performs optimizations that significantly improve the performance of 
+transaction execution. For example, Caustic batches reads and writes to minimize the number of
+roundtrips to and from the underlying database.
+
 [1]: https://stackoverflow.com/a/2497377/1447029
 [2]: https://dev.mysql.com/doc/refman/5.7/en/xa.html
 [3]: http://stackoverflow.com/a/1463943/1447029
@@ -60,3 +70,4 @@ schedule of operations with minimal makespan is NP-Hard.
 [11]: https://en.wikipedia.org/wiki/Disjunctive_graph
 [12]: https://en.wikipedia.org/wiki/Gallai%E2%80%93Hasse%E2%80%93Roy%E2%80%93Vitaver_theorem
 [13]: https://en.wikipedia.org/wiki/Graph_coloring#Computational_complexity
+[14]: https://en.wikipedia.org/wiki/Object-relational_mapping
