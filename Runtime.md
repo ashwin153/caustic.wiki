@@ -1,40 +1,10 @@
-# Runtime
-The __runtime__ can ```execute``` transactions on any key-value store that supports ```get``` and 
-```cput```. A ```get``` retrieves the values of a set of keys and a ```cput``` *conditionally* 
-updates a set of keys if and only if a set of dependent keys remain unchanged. Internally, the 
-runtime tracks changes to keys using [Multiversion Concurrency Control][1]. Each key is associated 
-with a monotonically increasing version number that is incremented each time that a key is modified. 
-A __revision__ is a versioned value. Transactions are executed through repeated partial evaluation, 
-according to the following procedure.
-
-1. __Retrieve__: Call ```get``` on all keys that are read and written by the transaction, and add 
-   the returned revisions to a local snapshot. In order to guarantee snapshot isolation, ```get``` 
-   is only called when a key is read or written *for the first time*. By batching reads and writes 
-   and avoiding duplicate fetches, the runtime is guaranteed to perform a minimal number of 
-   roundtrips to and from the database. 
-2. __Evaluate__: Recursively replace all expressions that have literal operands with their 
-   corresponding literal result. For example, ```add(real(1), sub(real(0), real(2)))``` returns 
-   ```real(-1)```. The result of all ```write```expressions is saved to a local buffer and the 
-   result of all ```read``` expressions is the latest value of the key in either the local buffer or 
-   snapshot.  
-3. __Repeat__: Re-evaluate the transaction until it reduces to a single literal value. Because all 
-   expressions with literal operands return a literal value, all transactions eventually reduce to a 
-   literal.
-4. __Commit__: Call ```cput``` on all keys that are written by the transaction conditioned on all
-   the keys that are read *or* written by the transaction remaining unchanged.
-
-## Serializable
-Because the runtime executes transactions with snapshot isolation, transactions are guaranteed to be 
-__serializable__. Serializability implies that concurrent execution has the *same effect* as 
-sequential execution. It is from this property that the runtime derives its guarantee that 
-transaction execution will be robust against race conditions.
-
-## Transaction
-A __transaction__ is an abstract syntax tree that is composed of literals and expressions. A
-__literal__ is a primitive value of type ```flag```, ```real```, ```text```, or ```none```. These
-types correspond to ```boolean```, ```double```, ```string```, and ```null``` respectively. An
-__expression__ corresponds to a transformation applied to a literal or to the result of other
-expressions. The following table enumerates all the supported expressions.
+# [Transaction](https://git.io/vFXiM)
+A __transaction__ is an abstract syntax tree, and is composed of literals and expressions. 
+A __literal__ is a primitive value of type ```flag```, ```real```, ```text```, or ```none```. These
+types correspond to ```boolean```, ```double```, ```string```, and ```null``` respectively, but they
+have different names because the common varieties are reserved keywords in most programming 
+languages. An __expression__ corresponds to a transformation applied to a literal or to the result 
+of other expressions. The following table enumerates all the supported expressions.
 
 | Expression               | Description                                                           |
 |:-------------------------|:----------------------------------------------------------------------|
@@ -68,24 +38,55 @@ expressions. The following table enumerates all the supported expressions.
 | ```sub(x, y)```          | Difference of ```x``` and ```y```.                                    |
 | ```write(k, v)```        | Writes the value ```v``` for the key ```k```.                         |
 
-## Caching
-One of the many benefits of Multiversion Concurrency Control is that it allows the runtime to cache 
-incoherently without sacrificing data integrity. The runtime may speculate about the value of a key 
-by reading a potentially stale version from cache, and then validate the cached version on commit. 
-Multilevel, write-through caching is directly integrated into the runtime. Caustic implements 
-caching on any key-value store that supports ```fetch```, which retrieves the values of a set of 
-keys, ```update```, which updates the values of a set of keys, and ```invalidate``` which removes a
-set of keys.
+# [Revision](https://git.io/vFXi7)
+Changes to keys are detected using [multiversion concurrency control][1]. Each key is associated 
+with a __revision__, or versioned value, whose version number is incremented each time that its 
+value is modified. A revision ```A``` __conflicts__ with ```B``` if ```A``` and ```B``` correspond 
+to the same key, and the version of ```A``` is greater than ```B```. Conflict is an 
+[asymmetric relation][2]; if ```A``` conflicts with ```B```, then ```B``` does not conflict with 
+```A```. 
 
-### Coherency
-Cache coherency is maintaining by modifying steps (1) and (4). 
+# [Database](https://git.io/vFXiR)
+A __database__ can ```execute``` transactions on any key-value store that supports ```get``` and 
+```cput```. A ```get``` retrieves the revisions of a set of keys and a ```cput``` *conditionally* 
+updates a set of keys if and only if the a set of dependent revisions do not conflict. 
+Given correct implementations of ```get``` and ```cput```, databases will ```execute``` 
+transactions according to the following procedure.
 
-- Whenever the values of a set of keys are retrieved, they are first fetched from cache. If 
-  ```fetch``` fails to return a value for some keys, then call ```get``` for those keys on the 
-  underlying database and ```update``` the cached keys with the returned values. 
-- Whenever a transaction is committed successfully, then call ```update``` on all keys modified by 
+1. __Retrieve__: Call ```get``` on all keys that are read and written by the transaction, and add 
+   the returned revisions to a local snapshot. In order to guarantee [snapshot isolation][3], ```get``` 
+   is only called when a key is read or written *for the first time*. By batching reads and writes 
+   and avoiding duplicate fetches, databases are guaranteed to perform a minimal number of 
+   roundtrips to and from the underlying key-value store. 
+2. __Evaluate__: Recursively replace all expressions that have literal operands with their 
+   corresponding literal result. For example, ```add(real(1), sub(real(0), real(2)))``` returns 
+   ```real(-1)```. The result of all ```write```expressions is saved to a local buffer and the 
+   result of all ```read``` expressions is the latest value of the key in either the local buffer or 
+   snapshot.  
+3. __Repeat__: Re-evaluate the transaction until it reduces to a single literal value. Because all 
+   expressions with literal operands return a literal value, all transactions eventually reduce to a 
+   literal.
+4. __Commit__: Call ```cput``` on all keys that are written by the transaction conditioned on all
+   the keys that are read *or* written by the transaction remaining unchanged. Because transactions
+   are executed with snapshot isolation, they are guaranteed to be serializable. Serializability 
+   implies that concurrent execution has the same effect as sequential execution, and, therefore,
+   that transaction execution will be robust against race conditions.
+
+# [Cache](https://git.io/vFXiV)
+A __cache__ is a non-transactional database. Multiversion concurrency controls permit the revisions
+of keys to be speculatively read from cache without sacrificing data integrity, because their 
+corresponding versions are validated on commit. Multilevel, write-through caching is directly 
+integrated into the runtime, and is compatible with any key-value store that supports ```fetch```, 
+```update```, and ```invalidate```. A ```fetch``` retrieves a set of keys, an ```update``` 
+*unconditionally* changes a set of keys, and ```invalidate``` deletes a set of keys. Cache coherency 
+is maintaining by augmenting steps (1) and (4) in the transaction execution procedure.
+
+- Whenever ```get``` is called on a set of keys, first ```fetch``` from cache. If ```fetch``` fails 
+  to return a revision for a subset of keys, then call ```get``` for those keys on the underlying 
+  database and ```update``` the keys with the returned revisions in cache.
+- Whenever a transaction is committed successfully, call ```update``` on all keys modified by 
   the transaction. Whenever a transaction is committed unsuccessfully, call ```invalidate``` on all
-  keys with conflicting versions.
+  keys with conflicting revisions.
 
 While the implementation of caching is fault tolerant and correct, it is particularly vulnerable to 
 thrashing under contention. Consider if runtime ```A``` and runtime ```B``` read a key ```K``` from 
@@ -98,3 +99,5 @@ cache will remain stale until its evicted, but a key under high contention may n
 cache. 
 
 [1]: https://en.wikipedia.org/wiki/Multiversion_concurrency_control
+[2]: https://en.wikipedia.org/wiki/Asymmetric_relation
+[3]: https://en.wikipedia.org/wiki/Snapshot_isolation
