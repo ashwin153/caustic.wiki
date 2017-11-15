@@ -21,7 +21,7 @@ it at all? Why would programmers prefer using language-specific frontends if not
 deficiencies in the SQL language?
 
 # How is conditional put implemented?
-A ``cput```, or conditional put, is a nontrivial operation for a distributed database. In general,
+A ```cput```, or conditional put, is a nontrivial operation for a distributed database. In general,
 transactions may involve keys that are physically located on different machines, and so these 
 machines must coordinate with each other in order to safely commit the transaction. Databases
 typically use one of four methods to implement conditional put.
