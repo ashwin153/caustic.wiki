@@ -49,10 +49,9 @@ or to the result of other expressions. The following table enumerates all the su
 
 Given correct implementations of ```get``` and ```cput```, the runtime will ```execute``` 
 transactions according to the following procedure. Because the runtime executes transactions with 
-[snapshot isolation][3], transactions are guaranteed to be __serializable__. Serializability implies 
-that concurrent execution has the *same effect* as sequential execution. It is from this property 
-that the runtime derives its guarantee that transaction execution will be robust against race 
-conditions.
+[snapshot isolation][3], transactions are guaranteed to be serializable. Serializability implies 
+that concurrent execution has the same effect as sequential execution. In other words, 
+serializable transactions are robust against race conditions.
 
 1. __Retrieve__: Call ```get``` on all keys that are read and written by the transaction, and add 
    the returned revisions to a local snapshot. In order to guarantee snapshot isolation, ```get``` 
