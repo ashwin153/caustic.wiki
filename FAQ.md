@@ -69,10 +69,10 @@ differentiates itself by being more programmable, performant, and interoperable.
   information, friends, news feed, etc. With Caustic, all this data will be retrieved 
   *simultaneously* instead of *sequentially*.
 
-The most similar competitor to Caustic was SQLite4, which attempted to recover a transactional SQL 
-interface over arbitrary key-value stores. However, the authors of SQLite4 [admitted defeat][15]. 
-Development of SQLite4 has been terminated, due in large part to significant performance 
-regressions.
+The most similar competitor to Caustic was [SQLite4][17], which attempted to recover a 
+transactional SQL interface over arbitrary key-value stores. However, the authors of SQLite4 
+[admitted defeat][15]. Development of SQLite4 has been terminated, due in large part to 
+significant performance regressions.
 
 [1]: https://stackoverflow.com/a/2497377/1447029
 [2]: https://dev.mysql.com/doc/refman/5.7/en/xa.html
@@ -90,3 +90,4 @@ regressions.
 [14]: https://en.wikipedia.org/wiki/Object-relational_mapping
 [15]: https://sqlite.org/src4/info/c0b7f14c0976ed5e
 [16]: https://en.wikipedia.org/wiki/Software_transactional_memory
+[17]: https://sqlite.org/src4/doc/trunk/www/index.wiki
