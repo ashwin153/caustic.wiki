@@ -79,8 +79,11 @@ by reading a potentially stale version from cache, and then validate the cached 
 Multilevel, write-through caching is directly integrated into the runtime. Caustic implements 
 caching on any key-value store that supports ```fetch```, ```update```, and ```invalidate```. A
 ```fetch``` retrieves a set of keys, an ```update``` changes a set of keys (unconditionally), and
-```invalidate``` deletes a set of keys. Cache coherency is maintaining by augmenting steps (1) and 
-(4) in transaction execution with the following procedure.
+```invalidate``` deletes a set of keys. 
+
+### Coherency
+Cache coherency is maintaining by augmenting steps (1) and (4) in the transaction execution
+procedure.
 
 1. Whenever ```get``` is called on a set of keys, first ```fetch``` from cache. If ```fetch``` fails 
    to return a revision for a subset of keys, then call ```get``` for those keys on the underlying 
@@ -89,6 +92,7 @@ caching on any key-value store that supports ```fetch```, ```update```, and ```i
    the transaction. Whenever a transaction is committed unsuccessfully, call ```invalidate``` on all
    keys with conflicting revisions.
 
+### Thrashing
 While the implementation of caching is fault tolerant and correct, it is particularly vulnerable to 
 thrashing under contention. Consider if runtime ```A``` and runtime ```B``` read a key ```K``` from 
 cache. Suppose ```A``` updates the value of ```K```, and then subsequently updates the value of 
