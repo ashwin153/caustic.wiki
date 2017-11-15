@@ -6,7 +6,7 @@ updates a set of keys if and only if a set of dependent revisions do not cause c
 Internally, the runtime tracks changes to keys using [Multiversion Concurrency Control][1]. Each
 key is associated with a __revision__, or versioned value, whose version number is incremented 
 each time that that its value is modified. A revision of a key ```A``` __conflicts__ with 
-```B``` if the version of ```A``` is greater than ```B```. Conflict is an asymmetric relation; 
+```B``` if the version of ```A``` is greater than ```B```. Conflict is an [asymmetric relation][2]; 
 if ```A``` conflicts with ```B```, then ```B``` does not conflict with ```A```. 
 
 A __transaction__ is an abstract syntax tree, and is composed of literals and expressions. 
@@ -98,5 +98,4 @@ cache will remain stale until its evicted, but a key under high contention may n
 cache. 
 
 [1]: https://en.wikipedia.org/wiki/Multiversion_concurrency_control
-[2]: https://github.com/ashwin153/caustic/wiki/Runtime#transactions
-[3]: https://github.com/ashwin153/caustic/wiki/Runtime#revisions
+[2]: https://en.wikipedia.org/wiki/Asymmetric_relation
