@@ -1,9 +1,56 @@
 # Runtime
-The __runtime__ can ```execute``` [transactions][2] on any key-value store that supports ```get``` and 
-```cput```. A ```get``` retrieves the [revisions][3] of a set of keys a ```cput``` *conditionally* 
-updates a set of keys if and only if a set of dependent revisions do not cause conflicts. Given 
-these implementations, the runtime will ```execute``` transactions according to the following
-procedure.
+The __runtime__ can ```execute``` transactions on any key-value store that supports ```get``` and 
+```cput```. A ```get``` retrieves the revisions of a set of keys and a ```cput``` *conditionally* 
+updates a set of keys if and only if a set of dependent revisions do not cause conflicts.
+Internally, the runtime tracks changes to keys using [Multiversion Concurrency Control][1]. Each
+key is associated with a __revision__, or versioned value, whose version number is incremented 
+each time that that its value is modified. A revision of a key ```A``` __conflicts__ with 
+```B``` if the version of ```A``` is greater than ```B```. Conflict is an asymmetric relation; 
+if ```A``` conflicts with ```B```, then ```B``` does not conflict with ```A```. A __transaction__
+is an abstract syntax tree, and is composed of literals and expressions. A__literal__ is a 
+primitive value of type ```flag```, ```real```, ```text```, or ```none```. These types correspond 
+to ```boolean```, ```double```, ```string```, and ```null``` respectively in most modern 
+programming languages. An __expression__ corresponds to a transformation applied to a literal or 
+to the result of other expressions. The following table enumerates all the supported expressions.
+
+| Expression               | Description                                                           |
+|:-------------------------|:----------------------------------------------------------------------|
+| ```add(x, y)```          | Sum of ```x``` and ```y```.                                           | 
+| ```both(x, y)```         | Bitwise AND of ```x``` and ```y```.                                   |
+| ```branch(c, p, f)```    | Executes ```p``` if ```c``` is true, or ```f``` otherwise.            | 
+| ```cons(a, b)```         | Executes ```a``` and then ```b```.                                    | 
+| ```contains(x, y)```     | Returns whether ```x``` contains ```y```.                             |
+| ```cos(x)```             | Cosine of ```x```.                                                    |
+| ```div(x, y)```          | Quotient of ```x``` and ```y```.                                      |
+| ```either(x, y)```       | Bitwise OR of ```x``` and ```y```.                                    |
+| ```equal(x, y)```        | Returns whether ```x``` and ```y``` are equal.                        |
+| ```floor(x)```           | Floor of ```x```.                                                     |
+| ```indexOf(x, y)```      | Returns the index of the first occurrence of ```y``` in ```x```.      | 
+| ```length(x)```          | Returns the number of characters in ```x```.                          |
+| ```less(x, y)```         | Returns whether ```x``` is strictly less than ```y```.                |
+| ```load(n)```            | Loads the value of the variable ```n```.                              |
+| ```log(x)```             | Natural log of ```x```.                                               |
+| ```matches(x, y)```      | Returns whether or not ```x``` matches the regex pattern ```y```.     |
+| ```mod(x, y)```          | Remainder of ```x``` divided by ```y```.                              |
+| ```mul(x, y)```          | Product of ```x``` and ```y```.                                       | 
+| ```negate(x)```          | Bitwise negation of ```x```.                                          |
+| ```pow(x, y)```          | Returns ```x``` raised to the power ```y```.                          | 
+| ```prefetch(k)```        | Reads the values of the common delimited list of keys ```k```.        |
+| ```read(k)```            | Reads the value of the key ```k```.                                   |
+| ```repeat(c, b)```       | Repeatedly executes ```b``` while ```c``` is true.                    |
+| ```rollback(r)```        | Discards all writes and returns ```r```.                              |
+| ```sin(x)```             | Sine of ```x```.                                                      | 
+| ```slice(x, l, h)```     | Returns the substring of ```x``` between ```[l, h)```.                |
+| ```store(n, v)```        | Stores the value ```v``` for the variable ```n```.                    |
+| ```sub(x, y)```          | Difference of ```x``` and ```y```.                                    |
+| ```write(k, v)```        | Writes the value ```v``` for the key ```k```.                         |
+
+Given correct implementations of ```get``` and ```cput```, the runtime will ```execute``` 
+transactions according to the following procedure. Because the runtime executes transactions with 
+snapshot isolation, transactions are guaranteed to be __serializable__. Serializability implies 
+that concurrent execution has the *same effect* as sequential execution. It is from this property 
+that the runtime derives its guarantee that transaction execution will be robust against race 
+conditions.
 
 1. __Retrieve__: Call ```get``` on all keys that are read and written by the transaction, and add 
    the returned revisions to a local snapshot. In order to guarantee snapshot isolation, ```get``` 
@@ -20,98 +67,6 @@ procedure.
    literal.
 4. __Commit__: Call ```cput``` on all keys that are written by the transaction conditioned on all
    the keys that are read *or* written by the transaction remaining unchanged.
-
-Because the runtime executes transactions with snapshot isolation, transactions are guaranteed to be 
-__serializable__. Serializability implies that concurrent execution has the *same effect* as 
-sequential execution. It is from this property that the runtime derives its guarantee that 
-transaction execution will be robust against race conditions.
-
-## Transactions
-A __transaction__ is an abstract syntax tree that is composed of literals and expressions. A
-__literal__ is a primitive value of type ```flag```, ```real```, ```text```, or ```none```. These
-types correspond to ```boolean```, ```double```, ```string```, and ```null``` respectively in most
-modern programming languages. An __expression__ corresponds to a transformation applied to a 
-literal or to the result of other expressions. The following table enumerates all the supported 
-expressions.
-
-| Expression               | Description                                                           |
-|:-------------------------|:----------------------------------------------------------------------|
-| ```add(x, y)```          | Sum of ```x``` and ```y```.                                           | 
-| ```both(x, y)```         | Bitwise AND of ```x``` and ```y```.                                   |
-| ```branch(c, p, f)```    | Executes ```p``` if ```c``` is true, or ```f``` otherwise.            | 
-| ```cons(a, b)```         | Executes ```a``` and then ```b```.                                    | 
-| ```contains(x, y)```     | Returns whether ```x``` contains ```y```.                             |
-| ```cos(x)```             | Cosine of ```x```.                                                    |
-| ```div(x, y)```          | Quotient of ```x``` and ```y```.                                      |
-| ```either(x, y)```       | Bitwise OR of ```x``` and ```y```.                                    |
-| ```equal(x, y)```        | Returns whether ```x``` and ```y``` are equal.                        |
-| ```floor(x)```           | Floor of ```x```.                                                     |
-| ```indexOf(x, y)```      | Returns the index of the first occurrence of ```y``` in ```x```.      | 
-| ```length(x)```          | Returns the number of characters in ```x```.                          |
-| ```less(x, y)```         | Returns whether ```x``` is strictly less than ```y```.                |
-| ```load(n)```            | Loads the value of the variable ```n```.                              |
-| ```log(x)```             | Natural log of ```x```.                                               |
-| ```matches(x, y)```      | Returns whether or not ```x``` matches the regex pattern ```y```.     |
-| ```mod(x, y)```          | Remainder of ```x``` divided by ```y```.                              |
-| ```mul(x, y)```          | Product of ```x``` and ```y```.                                       | 
-| ```negate(x)```          | Bitwise negation of ```x```.                                          |
-| ```pow(x, y)```          | Returns ```x``` raised to the power ```y```.                          | 
-| ```prefetch(k)```        | Reads the values of the common delimited list of keys ```k```.        |
-| ```read(k)```            | Reads the value of the key ```k```.                                   |
-| ```repeat(c, b)```       | Repeatedly executes ```b``` while ```c``` is true.                    |
-| ```rollback(r)```        | Discards all writes and returns ```r```.                              |
-| ```sin(x)```             | Sine of ```x```.                                                      | 
-| ```slice(x, l, h)```     | Returns the substring of ```x``` between ```[l, h)```.                |
-| ```store(n, v)```        | Stores the value ```v``` for the variable ```n```.                    |
-| ```sub(x, y)```          | Difference of ```x``` and ```y```.                                    |
-| ```write(k, v)```        | Writes the value ```v``` for the key ```k```.                         |
-
-## Revisions
-Internally, the runtime tracks changes to keys using [Multiversion Concurrency Control][1]. Each
-key is associated with a __revision__, or versioned value, whose version number is incremented 
-each time that that its value is modified. A revision of a key ```A``` __conflicts__ with 
-```B``` if the version of ```A``` is greater than ```B```. Conflict is an asymmetric relation; 
-if ```A``` conflicts with ```B```, then ```B``` does not conflict with ```A```.
-
-## Transaction
-A __transaction__ is an abstract syntax tree that is composed of literals and expressions. A
-__literal__ is a primitive value of type ```flag```, ```real```, ```text```, or ```none```. These
-types correspond to ```boolean```, ```double```, ```string```, and ```null``` respectively in most
-modern programming languages. An __expression__ corresponds to a transformation applied to a 
-literal or to the result of other expressions. The following table enumerates all the supported 
-expressions.
-
-| Expression               | Description                                                           |
-|:-------------------------|:----------------------------------------------------------------------|
-| ```add(x, y)```          | Sum of ```x``` and ```y```.                                           | 
-| ```both(x, y)```         | Bitwise AND of ```x``` and ```y```.                                   |
-| ```branch(c, p, f)```    | Executes ```p``` if ```c``` is true, or ```f``` otherwise.            | 
-| ```cons(a, b)```         | Executes ```a``` and then ```b```.                                    | 
-| ```contains(x, y)```     | Returns whether ```x``` contains ```y```.                             |
-| ```cos(x)```             | Cosine of ```x```.                                                    |
-| ```div(x, y)```          | Quotient of ```x``` and ```y```.                                      |
-| ```either(x, y)```       | Bitwise OR of ```x``` and ```y```.                                    |
-| ```equal(x, y)```        | Returns whether ```x``` and ```y``` are equal.                        |
-| ```floor(x)```           | Floor of ```x```.                                                     |
-| ```indexOf(x, y)```      | Returns the index of the first occurrence of ```y``` in ```x```.      | 
-| ```length(x)```          | Returns the number of characters in ```x```.                          |
-| ```less(x, y)```         | Returns whether ```x``` is strictly less than ```y```.                |
-| ```load(n)```            | Loads the value of the variable ```n```.                              |
-| ```log(x)```             | Natural log of ```x```.                                               |
-| ```matches(x, y)```      | Returns whether or not ```x``` matches the regex pattern ```y```.     |
-| ```mod(x, y)```          | Remainder of ```x``` divided by ```y```.                              |
-| ```mul(x, y)```          | Product of ```x``` and ```y```.                                       | 
-| ```negate(x)```          | Bitwise negation of ```x```.                                          |
-| ```pow(x, y)```          | Returns ```x``` raised to the power ```y```.                          | 
-| ```prefetch(k)```        | Reads the values of the common delimited list of keys ```k```.        |
-| ```read(k)```            | Reads the value of the key ```k```.                                   |
-| ```repeat(c, b)```       | Repeatedly executes ```b``` while ```c``` is true.                    |
-| ```rollback(r)```        | Discards all writes and returns ```r```.                              |
-| ```sin(x)```             | Sine of ```x```.                                                      | 
-| ```slice(x, l, h)```     | Returns the substring of ```x``` between ```[l, h)```.                |
-| ```store(n, v)```        | Stores the value ```v``` for the variable ```n```.                    |
-| ```sub(x, y)```          | Difference of ```x``` and ```y```.                                    |
-| ```write(k, v)```        | Writes the value ```v``` for the key ```k```.                         |
 
 ## Caching
 One of the many benefits of Multiversion Concurrency Control is that it allows the runtime to cache 
