@@ -75,15 +75,12 @@ transactions according to the following procedure.
 # [Caching](https://git.io/vFXiV)
 One of the many benefits of multiversion concurrency control is that it allows the runtime to cache 
 incoherently without sacrificing data integrity. The runtime may speculate about the value of a key 
-by reading a potentially stale version from cache, and then validate the cached version on commit. 
+by reading a potentially stale revision from cache, and then validate its version number on commit. 
 Multilevel, write-through caching is directly integrated into the runtime. Caustic implements 
 caching on any key-value store that supports ```fetch```, ```update```, and ```invalidate```. A
 ```fetch``` retrieves a set of keys, an ```update``` unconditionally changes a set of keys, and
-```invalidate``` deletes a set of keys. 
-
-## Coherency
-Cache coherency is maintaining by augmenting steps (1) and (4) in the transaction execution
-procedure.
+```invalidate``` deletes a set of keys. Cache coherency is maintaining by augmenting steps (1) 
+and (4) in the transaction execution procedure.
 
 1. Whenever ```get``` is called on a set of keys, first ```fetch``` from cache. If ```fetch``` fails 
    to return a revision for a subset of keys, then call ```get``` for those keys on the underlying 
