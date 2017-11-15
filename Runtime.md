@@ -1,6 +1,6 @@
 # Runtime
-The __runtime__ can ```execute``` transactions on any key-value store that supports ```get``` and 
-```cput```. A ```get``` retrieves the revisions of a set of keys a ```cput``` *conditionally* 
+The __runtime__ can ```execute``` [transactions][2] on any key-value store that supports ```get``` and 
+```cput```. A ```get``` retrieves the [revisions][3] of a set of keys a ```cput``` *conditionally* 
 updates a set of keys if and only if a set of dependent revisions do not cause conflicts. Given 
 these implementations, the runtime will ```execute``` transactions according to the following
 procedure.
@@ -21,12 +21,10 @@ procedure.
 4. __Commit__: Call ```cput``` on all keys that are written by the transaction conditioned on all
    the keys that are read *or* written by the transaction remaining unchanged.
 
-## Revisions
-Internally, the runtime tracks changes to keys using [Multiversion Concurrency Control][1]. Each
-key is associated with a __revision__, or versioned value, whose version number is incremented 
-each time that that its value is modified. A revision of a key ```A``` __conflicts__ with 
-```B``` if the version of ```A``` is greater than ```B```. Conflict is an asymmetric relation; 
-if ```A``` conflicts with ```B```, then ```B``` does not conflict with ```A```.
+Because the runtime executes transactions with snapshot isolation, transactions are guaranteed to be 
+__serializable__. Serializability implies that concurrent execution has the *same effect* as 
+sequential execution. It is from this property that the runtime derives its guarantee that 
+transaction execution will be robust against race conditions.
 
 ## Transactions
 A __transaction__ is an abstract syntax tree that is composed of literals and expressions. A
@@ -68,12 +66,12 @@ expressions.
 | ```sub(x, y)```          | Difference of ```x``` and ```y```.                                    |
 | ```write(k, v)```        | Writes the value ```v``` for the key ```k```.                         |
 
-
-
-Because the runtime executes transactions with snapshot isolation, transactions are guaranteed to be 
-__serializable__. Serializability implies that concurrent execution has the *same effect* as 
-sequential execution. It is from this property that the runtime derives its guarantee that 
-transaction execution will be robust against race conditions.
+## Revisions
+Internally, the runtime tracks changes to keys using [Multiversion Concurrency Control][1]. Each
+key is associated with a __revision__, or versioned value, whose version number is incremented 
+each time that that its value is modified. A revision of a key ```A``` __conflicts__ with 
+```B``` if the version of ```A``` is greater than ```B```. Conflict is an asymmetric relation; 
+if ```A``` conflicts with ```B```, then ```B``` does not conflict with ```A```.
 
 ## Transaction
 A __transaction__ is an abstract syntax tree that is composed of literals and expressions. A
@@ -143,3 +141,5 @@ cache will remain stale until its evicted, but a key under high contention may n
 cache. 
 
 [1]: https://en.wikipedia.org/wiki/Multiversion_concurrency_control
+[2]: https://github.com/ashwin153/caustic/wiki/Runtime#transactions
+[3]: https://github.com/ashwin153/caustic/wiki/Runtime#revisions
