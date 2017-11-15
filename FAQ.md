@@ -47,15 +47,31 @@ with the minimal longest path is equivalent to finding an optimal graph coloring
 [Gallai–Hasse–Roy–Vitaver Theorem][12]. Because [graph coloring is NP-Complete][13], finding the 
 schedule of operations with minimal makespan is NP-Hard.
 
-# How is this different from an [ORM][14]?
-At a high level, both Caustic and ORMs try to expose more convenient interfaces for accessing
-and modifying entries in a database. They both provide a mapping between the representation of data 
-on disk and in a programming language of choice. Unlike a traditional ORM, however, Caustic is not
-limited by deficiencies in the underlying database query language. Caustic provides a number of 
-features, including conditional branching, static types, functions, and variables, that are absent 
-in most ORMs. Caustic also performs optimizations that significantly improve the performance of 
-transaction execution. For example, Caustic batches reads and writes to minimize the number of
-roundtrips to and from the underlying database.
+# Has this been done before?
+[Software transactional memory][16] (STM) solutions have existed for a while. Caustic 
+differentiates itself by being more programmable, performant, and interoperable.
+
+- Programmability: Unlike most other STM implementations, Caustic features its own programming
+  language. Therefore, it does not suffer from the same syntactic limitations that plague STM
+  systems. Caustic provides a number of features like conditional branching, static types, 
+  functions, variables, and objects that are useful primitives for building complex 
+  applications. It's a little subjective, but Caustic programs generally tend to be much 
+  shorter and more maintainable then those written in comparable systems.
+- Interoperability: STM implementations traditionally impose significant requirements on the
+  underlying storage system. In contrast, Caustic requires the underlying key-value store to
+  support just two operations ```get``` and ```cput```. Because databases typically have their
+  own incompatible query languages, a choice of database is effectively permanent. Caustic
+  provides a robustness that is uncommon in most STM systems.
+- Performance: Caustic performs a number of optimizations to significantly improve the performance
+  of transaction execution. For example, Caustic batches *as many as possible* reads and *all*
+  writes within a transaction. Consider a simple social network application. Whenever a user logs
+  on, the system will need to fetch their information, friends, news feed, etc. With Caustic, all
+  this data will be retrieved *simultaneously* instead of *sequentially*.
+
+The most similar competitor to Caustic was SQLite4, which attempted to recover a transactional SQL 
+interface over arbitrary key-value stores. However, the authors of SQLite4 [admitted defeat][15]. 
+Development of SQLite4 has been terminated, due in large part to significant performance 
+regressions.
 
 [1]: https://stackoverflow.com/a/2497377/1447029
 [2]: https://dev.mysql.com/doc/refman/5.7/en/xa.html
@@ -71,3 +87,5 @@ roundtrips to and from the underlying database.
 [12]: https://en.wikipedia.org/wiki/Gallai%E2%80%93Hasse%E2%80%93Roy%E2%80%93Vitaver_theorem
 [13]: https://en.wikipedia.org/wiki/Graph_coloring#Computational_complexity
 [14]: https://en.wikipedia.org/wiki/Object-relational_mapping
+[15]: https://sqlite.org/src4/info/c0b7f14c0976ed5e
+[16]: https://en.wikipedia.org/wiki/Software_transactional_memory
