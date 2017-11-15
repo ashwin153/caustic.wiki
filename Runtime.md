@@ -49,7 +49,7 @@ or to the result of other expressions. The following table enumerates all the su
 
 Given correct implementations of ```get``` and ```cput```, the runtime will ```execute``` 
 transactions according to the following procedure. Because the runtime executes transactions with 
-snapshot isolation, transactions are guaranteed to be __serializable__. Serializability implies 
+[snapshot isolation][3], transactions are guaranteed to be __serializable__. Serializability implies 
 that concurrent execution has the *same effect* as sequential execution. It is from this property 
 that the runtime derives its guarantee that transaction execution will be robust against race 
 conditions.
@@ -99,3 +99,4 @@ cache.
 
 [1]: https://en.wikipedia.org/wiki/Multiversion_concurrency_control
 [2]: https://en.wikipedia.org/wiki/Asymmetric_relation
+[3]: https://en.wikipedia.org/wiki/Snapshot_isolation
