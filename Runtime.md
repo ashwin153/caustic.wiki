@@ -22,7 +22,6 @@ the value is modified. Transactions are executed according to the following proc
 4. __Commit__: Call ```cput``` on all keys that are written by the transaction conditioned on all
    the keys that are read *or* written by the transaction remaining unchanged.
 
-## Serializable
 Because the runtime executes transactions with snapshot isolation, transactions are guaranteed to be 
 __serializable__. Serializability implies that concurrent execution has the *same effect* as 
 sequential execution. It is from this property that the runtime derives its guarantee that 
