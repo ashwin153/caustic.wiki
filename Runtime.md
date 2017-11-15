@@ -78,7 +78,7 @@ incoherently without sacrificing data integrity. The runtime may speculate about
 by reading a potentially stale version from cache, and then validate the cached version on commit. 
 Multilevel, write-through caching is directly integrated into the runtime. Caustic implements 
 caching on any key-value store that supports ```fetch```, ```update```, and ```invalidate```. A
-```fetch``` retrieves a set of keys, an ```update``` changes a set of keys (unconditionally), and
+```fetch``` retrieves a set of keys, an ```update``` unconditionally changes a set of keys, and
 ```invalidate``` deletes a set of keys. 
 
 ### Coherency
