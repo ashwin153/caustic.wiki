@@ -37,7 +37,7 @@ will find a schedule such that no two conflicting transactions are ever executed
 reduction to graph coloring, that finding an optimal schedule is NP-Hard. Because the optimal
 schedule problem is intractable, most systems should be concerned with solving the much simpler
 correct schedule problem. Even then, designing an efficient, fault-tolerant, and decentralized
-solution will be extremely challenging.
+solution is extremely challenging.
 
 __Proof__: Construct a disjunctive graph *G* in which vertices represent put operations and 
 undirected edges connect conflicting operations. The schedule of put operations with minimal 
