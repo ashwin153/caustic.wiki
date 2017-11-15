@@ -67,10 +67,10 @@ transactions according to the following procedure.
    expressions with literal operands return a literal value, all transactions eventually reduce to a 
    literal.
 4. __Commit__: Call ```cput``` on all keys that are written by the transaction conditioned on all
-   the keys that are read *or* written by the transaction remaining unchanged.
-
-Because the runtime executes transactions with snapshot isolation, transactions are guaranteed to be serializable. Serializability implies that concurrent execution has the same effect as sequential 
-execution. Therefore, serializable transactions are robust against race conditions.
+   the keys that are read *or* written by the transaction remaining unchanged. Because transactions
+   are executed with snapshot isolation, they are guaranteed to be serializable. Serializability 
+   implies that concurrent execution has the same effect as sequential execution, and, therefore,
+   that transaction execution will be robust against race conditions.
 
 # Caching
 One of the many benefits of multiversion concurrency control is that it allows the runtime to cache 
