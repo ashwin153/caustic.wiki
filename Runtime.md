@@ -47,7 +47,7 @@ to the same key, and the version of ```A``` is greater than ```B```. Conflict is
 ```A```. 
 
 # Execution
-The __runtime__ can ```execute``` transactions on any key-value store that supports ```get``` and 
+The runtime can ```execute``` transactions on any key-value store that supports ```get``` and 
 ```cput```. A ```get``` retrieves the revisions of a set of keys and a ```cput``` *conditionally* 
 updates a set of keys if and only if the a set of dependent revisions do not conflict. 
 Given correct implementations of ```get``` and ```cput```, the runtime will ```execute``` 
