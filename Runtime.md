@@ -1,10 +1,55 @@
 # Runtime
 The __runtime__ can ```execute``` transactions on any key-value store that supports ```get``` and 
-```cput```. A ```get``` retrieves the values of a set of keys and a ```cput``` *conditionally* 
-updates a set of keys if and only if a set of dependent keys remain unchanged. Internally, the 
-runtime tracks changes to keys using [Multiversion Concurrency Control][1]. Each key is associated 
-with a __revision__, or versioned value, whose version number is incremented each time that that
-the value is modified. Transactions are executed according to the following procedure.
+```cput```. 
+
+Internally, the runtime tracks changes to keys using [Multiversion Concurrency Control][1]. Each
+key is associated with a __revision__, or versioned value, whose version number is incremented 
+each time that that its value is modified. A revision of a key ```A``` __conflicts__ with 
+```B``` if the version of ```A``` is greater than ```B```. Conflict is an asymmetric relation; 
+if ```A``` conflicts with ```B```, then ```B``` does not conflict with ```A```.
+
+A __transaction__ is an abstract syntax tree that is composed of literals and expressions. A
+__literal__ is a primitive value of type ```flag```, ```real```, ```text```, or ```none```. These
+types correspond to ```boolean```, ```double```, ```string```, and ```null``` respectively in most
+modern programming languages. An __expression__ corresponds to a transformation applied to a 
+literal or to the result of other expressions. The following table enumerates all the supported 
+expressions.
+
+| Expression               | Description                                                           |
+|:-------------------------|:----------------------------------------------------------------------|
+| ```add(x, y)```          | Sum of ```x``` and ```y```.                                           | 
+| ```both(x, y)```         | Bitwise AND of ```x``` and ```y```.                                   |
+| ```branch(c, p, f)```    | Executes ```p``` if ```c``` is true, or ```f``` otherwise.            | 
+| ```cons(a, b)```         | Executes ```a``` and then ```b```.                                    | 
+| ```contains(x, y)```     | Returns whether ```x``` contains ```y```.                             |
+| ```cos(x)```             | Cosine of ```x```.                                                    |
+| ```div(x, y)```          | Quotient of ```x``` and ```y```.                                      |
+| ```either(x, y)```       | Bitwise OR of ```x``` and ```y```.                                    |
+| ```equal(x, y)```        | Returns whether ```x``` and ```y``` are equal.                        |
+| ```floor(x)```           | Floor of ```x```.                                                     |
+| ```indexOf(x, y)```      | Returns the index of the first occurrence of ```y``` in ```x```.      | 
+| ```length(x)```          | Returns the number of characters in ```x```.                          |
+| ```less(x, y)```         | Returns whether ```x``` is strictly less than ```y```.                |
+| ```load(n)```            | Loads the value of the variable ```n```.                              |
+| ```log(x)```             | Natural log of ```x```.                                               |
+| ```matches(x, y)```      | Returns whether or not ```x``` matches the regex pattern ```y```.     |
+| ```mod(x, y)```          | Remainder of ```x``` divided by ```y```.                              |
+| ```mul(x, y)```          | Product of ```x``` and ```y```.                                       | 
+| ```negate(x)```          | Bitwise negation of ```x```.                                          |
+| ```pow(x, y)```          | Returns ```x``` raised to the power ```y```.                          | 
+| ```prefetch(k)```        | Reads the values of the common delimited list of keys ```k```.        |
+| ```read(k)```            | Reads the value of the key ```k```.                                   |
+| ```repeat(c, b)```       | Repeatedly executes ```b``` while ```c``` is true.                    |
+| ```rollback(r)```        | Discards all writes and returns ```r```.                              |
+| ```sin(x)```             | Sine of ```x```.                                                      | 
+| ```slice(x, l, h)```     | Returns the substring of ```x``` between ```[l, h)```.                |
+| ```store(n, v)```        | Stores the value ```v``` for the variable ```n```.                    |
+| ```sub(x, y)```          | Difference of ```x``` and ```y```.                                    |
+| ```write(k, v)```        | Writes the value ```v``` for the key ```k```.                         |
+
+A ```get``` retrieves the revisions of a set of keys a ```cput``` *conditionally* updates a set 
+of keys if and only if a set of dependent revisions do not cause conflicts. Given these 
+implementations, the runtime will ```execute``` transactions according to the following procedure.
 
 1. __Retrieve__: Call ```get``` on all keys that are read and written by the transaction, and add 
    the returned revisions to a local snapshot. In order to guarantee snapshot isolation, ```get``` 
@@ -72,19 +117,17 @@ One of the many benefits of Multiversion Concurrency Control is that it allows t
 incoherently without sacrificing data integrity. The runtime may speculate about the value of a key 
 by reading a potentially stale version from cache, and then validate the cached version on commit. 
 Multilevel, write-through caching is directly integrated into the runtime. Caustic implements 
-caching on any key-value store that supports ```fetch```, which retrieves the values of a set of 
-keys, ```update```, which updates the values of a set of keys, and ```invalidate``` which removes a
-set of keys.
+caching on any key-value store that supports ```fetch```, ```update```, and ```invalidate```. A
+```fetch``` retrieves a set of keys, an ```update``` changes a set of keys (unconditionally), and
+```invalidate``` deletes a set of keys. Cache coherency is maintaining by augmenting steps (1) and 
+(4) in transaction execution with the following procedure.
 
-### Coherency
-Cache coherency is maintaining by modifying steps (1) and (4). 
-
-- Whenever the values of a set of keys are retrieved, they are first fetched from cache. If 
-  ```fetch``` fails to return a value for some keys, then call ```get``` for those keys on the 
-  underlying database and ```update``` the cached keys with the returned values. 
-- Whenever a transaction is committed successfully, then call ```update``` on all keys modified by 
-  the transaction. Whenever a transaction is committed unsuccessfully, call ```invalidate``` on all
-  keys with conflicting versions.
+1. Whenever ```get``` is called on a set of keys, first ```fetch``` from cache. If ```fetch``` fails 
+   to return a revision for a subset of keys, then call ```get``` for those keys on the underlying 
+   database and ```update``` the keys with the returned revisions in cache.
+4. Whenever a transaction is committed successfully, call ```update``` on all keys modified by 
+   the transaction. Whenever a transaction is committed unsuccessfully, call ```invalidate``` on all
+   keys with conflicting revisions.
 
 While the implementation of caching is fault tolerant and correct, it is particularly vulnerable to 
 thrashing under contention. Consider if runtime ```A``` and runtime ```B``` read a key ```K``` from 
