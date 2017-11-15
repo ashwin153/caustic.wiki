@@ -32,7 +32,7 @@ typically use one of four methods to implement conditional put.
 - **Paxos**: [Calvin][8], [Cassandra][9]
 
 Given a set of potentially conflicting transactions, *correct* implementations of conditional put 
-will find a schedule such that no conflicting transactions are ever executed simultaneously and 
+will find a schedule such that no two conflicting transactions are ever executed simultaneously and 
 *optimal* implementations will find a schedule with minimal [makespan][10]. We show below, by a
 reduction to graph coloring, that finding an optimal schedule is NP-Hard. Because the optimal
 schedule problem is intractable, most systems should be concerned with solving the much simpler
