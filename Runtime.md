@@ -30,9 +30,10 @@ transaction execution will be robust against race conditions.
 ## Transaction
 A __transaction__ is an abstract syntax tree that is composed of literals and expressions. A
 __literal__ is a primitive value of type ```flag```, ```real```, ```text```, or ```none```. These
-types correspond to ```boolean```, ```double```, ```string```, and ```null``` respectively. An
-__expression__ corresponds to a transformation applied to a literal or to the result of other
-expressions. The following table enumerates all the supported expressions.
+types correspond to ```boolean```, ```double```, ```string```, and ```null``` respectively in most
+modern programming languages. An __expression__ corresponds to a transformation applied to a 
+literal or to the result of other expressions. The following table enumerates all the supported 
+expressions.
 
 | Expression               | Description                                                           |
 |:-------------------------|:----------------------------------------------------------------------|
