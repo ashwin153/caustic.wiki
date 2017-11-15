@@ -3,9 +3,8 @@ The __runtime__ can ```execute``` transactions on any key-value store that suppo
 ```cput```. A ```get``` retrieves the values of a set of keys and a ```cput``` *conditionally* 
 updates a set of keys if and only if a set of dependent keys remain unchanged. Internally, the 
 runtime tracks changes to keys using [Multiversion Concurrency Control][1]. Each key is associated 
-with a monotonically increasing version number that is incremented each time that a key is modified. 
-A __revision__ is a versioned value. Transactions are executed through iterative partial evaluation, 
-according to the following procedure.
+with a __revision__, or versioned value, whose version number is incremented each time that that
+the value is modified. Transactions are executed according to the following procedure.
 
 1. __Retrieve__: Call ```get``` on all keys that are read and written by the transaction, and add 
    the returned revisions to a local snapshot. In order to guarantee snapshot isolation, ```get``` 
