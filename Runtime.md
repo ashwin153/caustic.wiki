@@ -82,12 +82,12 @@ caching on any key-value store that supports ```fetch```, ```update```, and ```i
 ```invalidate``` deletes a set of keys. Cache coherency is maintaining by augmenting steps (1) 
 and (4) in the transaction execution procedure.
 
-1. Whenever ```get``` is called on a set of keys, first ```fetch``` from cache. If ```fetch``` fails 
-   to return a revision for a subset of keys, then call ```get``` for those keys on the underlying 
-   database and ```update``` the keys with the returned revisions in cache.
-4. Whenever a transaction is committed successfully, call ```update``` on all keys modified by 
-   the transaction. Whenever a transaction is committed unsuccessfully, call ```invalidate``` on all
-   keys with conflicting revisions.
+- Whenever ```get``` is called on a set of keys, first ```fetch``` from cache. If ```fetch``` fails 
+  to return a revision for a subset of keys, then call ```get``` for those keys on the underlying 
+  database and ```update``` the keys with the returned revisions in cache.
+- Whenever a transaction is committed successfully, call ```update``` on all keys modified by 
+  the transaction. Whenever a transaction is committed unsuccessfully, call ```invalidate``` on all
+  keys with conflicting revisions.
 
 ## Thrashing
 While the implementation of caching is fault tolerant and correct, it is particularly vulnerable to 
