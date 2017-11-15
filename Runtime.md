@@ -1,4 +1,4 @@
-# Transaction
+# [Transaction](https://git.io/vFXiM)
 A __transaction__ is an abstract syntax tree, and is composed of literals and expressions. 
 A __literal__ is a primitive value of type ```flag```, ```real```, ```text```, or ```none```. These
 types correspond to ```boolean```, ```double```, ```string```, and ```null``` respectively, but they
@@ -38,7 +38,7 @@ of other expressions. The following table enumerates all the supported expressio
 | ```sub(x, y)```          | Difference of ```x``` and ```y```.                                    |
 | ```write(k, v)```        | Writes the value ```v``` for the key ```k```.                         |
 
-# Revision
+# [Revision](https://git.io/vFXi7)
 Changes to keys are detected using [multiversion concurrency control][1]. Each key is associated 
 with a __revision__, or versioned value, whose version number is incremented each time that its 
 value is modified. A revision ```A``` __conflicts__ with ```B``` if ```A``` and ```B``` correspond 
@@ -46,7 +46,7 @@ to the same key, and the version of ```A``` is greater than ```B```. Conflict is
 [asymmetric relation][2]; if ```A``` conflicts with ```B```, then ```B``` does not conflict with 
 ```A```. 
 
-# Execution
+# [Execution](https://git.io/vFXiR)
 The runtime can ```execute``` transactions on any key-value store that supports ```get``` and 
 ```cput```. A ```get``` retrieves the revisions of a set of keys and a ```cput``` *conditionally* 
 updates a set of keys if and only if the a set of dependent revisions do not conflict. 
@@ -72,7 +72,7 @@ transactions according to the following procedure.
    implies that concurrent execution has the same effect as sequential execution, and, therefore,
    that transaction execution will be robust against race conditions.
 
-# Caching
+# [Caching](https://git.io/vFXiV)
 One of the many benefits of multiversion concurrency control is that it allows the runtime to cache 
 incoherently without sacrificing data integrity. The runtime may speculate about the value of a key 
 by reading a potentially stale version from cache, and then validate the cached version on commit. 
