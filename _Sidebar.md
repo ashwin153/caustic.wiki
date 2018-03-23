@@ -1,6 +1,4 @@
 - [Overview](https://github.com/ashwin153/caustic/wiki)
-- [Runtime](https://github.com/ashwin153/caustic/wiki/Runtime)
-- [Compiler](https://github.com/ashwin153/caustic/wiki/Compiler)
 - [Benchmarks](https://github.com/ashwin153/caustic/wiki/Benchmarks)
 - [Build](https://github.com/ashwin153/caustic/wiki/Build)
 - [Release](https://github.com/ashwin153/caustic/wiki/Release)
