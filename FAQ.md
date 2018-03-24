@@ -20,19 +20,19 @@ as the protocol for talking to relational databases." If SQL is just a transport
 it at all? Why would programmers prefer using language-specific frontends if not because of 
 deficiencies in the SQL language?
 
-# How is ```cput``` implemented?
-A ```cput```, or conditional put, is a nontrivial operation in a distributed database. In general,
-transactions may involve keys that are physically located on different machines, and so these 
-machines must coordinate with each other in order to safely commit the transaction. Databases
-typically use one of four methods to implement conditional put.
+# How is ```cas``` implemented?
+A ```cas``` is a nontrivial operation in a distributed database. In general, transactions may 
+involve keys that are physically located on different machines, and so these machines must 
+coordinate with each other in order to safely commit the transaction. Databases typically use
+one of four methods to implement ```cas```.
 
 - **Two-Phase Commit (2PC)**: [MySQL][2], [Oracle][3]
 - **Time**: [Spanner][4], [Percolator][5]
 - **Shared Log**: [Tango][6], [vCorfu][7]
 - **Paxos**: [Calvin][8], [Cassandra][9]
 
-Given a set of potentially conflicting transactions, *correct* implementations of conditional put 
-will find a schedule such that no two conflicting transactions are ever executed simultaneously and 
+Given a set of potentially conflicting transactions, *correct* implementations of ```cas``` will 
+find a schedule such that no two conflicting transactions are ever executed simultaneously and 
 *optimal* implementations will find a schedule with minimal [makespan][10]. We show below, by a
 reduction to graph coloring, that finding an optimal schedule is NP-Hard. Because the optimal
 schedule problem is intractable, most systems should be concerned with solving the much simpler
