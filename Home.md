@@ -1,29 +1,8 @@
-# Introduction
-Recent years have seen a rapid proliferation in databases - each featuring their own unique 
-syntax, functionality, and quirks. But these databases were not popularized because of their 
-query languages, they were *in spite of them*. While their underlying storage engines have made 
-incredible advances and are capable of operating at an unfathomable scale, similar strides are 
-glaringly absent in the development of their respective query languages. SQL is by far the most 
-dominant among them, but even it has remained more or less the same for the past 43 years. Name 
-one other ubiquitous technology that hasn't changed significantly in the past four decades. Go 
-ahead, I'll wait.
-
-__Caustic is a transactional programming language that interoperates with any key-value store, 
-and boasts a programmable syntax and a performant runtime.__
-
-# Features
-- __Uniform Interface__: While the underlying storage engine is pluggable, the external query
-  language always remains consistent. This enables developers to select a database that best
-  suits their use case, without worrying about how they will interface with it.
-- __Turing Completeness__: Arbitrary limitations of traditional query languages force 
-  developers to write two programs - one that interacts with the database and another that
-  interacts with data. Caustic provides constructs like loops, conditionals, and functions 
-  that have existed in modern programming languages for at least a few decades but are
-  absent in most common query languages, to allow developers to write a single program
-  that performs both tasks.
-- __Transactional Consistency__: Caustic guarantees that programs will be transactionally
-  executed. Therefore, programs may be distributed arbitrarily and executed concurrently
-  without any explicit synchronization.
+Concurrency is difficult, but it does not need to be. Caustic is a programming language for building
+distributed systems. It allows programmers to build concurrent system as if they were 
+single-threaded. Caustic is statically-typed, object-oriented, and backend-agnostic; Caustic programs
+may be run on any transactional key-value store from memory to MySQL and across any number of
+machines and they will never exhibit race conditions.
 
 # Contributors
 - Ashwin Madavan: <ashwin.madavan@gmail.com>
