@@ -1,5 +1,4 @@
 - [Overview](https://github.com/ashwin153/caustic/wiki)
-- [Benchmarks](https://github.com/ashwin153/caustic/wiki/Benchmarks)
 - [Build](https://github.com/ashwin153/caustic/wiki/Build)
 - [Release](https://github.com/ashwin153/caustic/wiki/Release)
 - [FAQ](https://github.com/ashwin153/caustic/wiki/FAQ)
