@@ -15,7 +15,7 @@ sudo apt update && sudo apt -y install curl build-essential python python-dev op
 #                                            Build Beaker                                          #
 #                                https://github.com/ashwin153/beaker                               #
 ####################################################################################################
-git clone https://github.com/ashwin153/beaker && cd beaker/ && ./pants compile ::
+git clone https://github.com/ashwin153/caustic && cd caustic/ && ./pants compile ::
 ```
 
 # Docker
