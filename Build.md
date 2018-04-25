@@ -3,11 +3,19 @@ automatically initialize itself the first time that it is used. Refer to the [Pa
 information about bootstrapping and using the build system. Build artifacts are published to 
 [Sonatype Nexus][3] and are synced to [Maven Central][4].
 
-# Pants
-```
-./pants compile caustic-runtime/src/main/scala
-./pants run caustic-runtime/src/main/scala:server /path/to/application.conf
-./pants repl caustic-runtime/src/main/scala
+```bash
+#!/bin/bash
+####################################################################################################
+#                                    Install Pants Dependencies                                    #
+#              https://github.com/pantsbuild/pants/blob/master/README.md#requirements              #
+####################################################################################################
+sudo apt update && sudo apt -y install curl build-essential python python-dev openjdk-8-jdk git
+
+####################################################################################################
+#                                            Build Beaker                                          #
+#                                https://github.com/ashwin153/beaker                               #
+####################################################################################################
+git clone https://github.com/ashwin153/beaker && cd beaker/ && ./pants compile ::
 ```
 
 # Docker
