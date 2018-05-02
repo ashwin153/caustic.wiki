@@ -1,6 +1,7 @@
 # Setup
 - Perform once to setup release toolchain.
 - Artifact publishing is currently incompatible with GPG 2.1.
+- [Publish python](http://peterdowns.com/posts/first-time-with-pypi.html).
 
 ```bash
 #!/bin/bash
